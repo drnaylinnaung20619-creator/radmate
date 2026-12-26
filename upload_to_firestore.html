@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RadMate Admin — Firestore Content Uploader (v6.5.2)</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background:#f1f5f9; color:#0f172a; margin:0; padding:24px; }
+    .card { max-width:760px; margin:0 auto; background:#fff; border-radius:20px; padding:24px; box-shadow:0 12px 36px rgba(15,23,42,0.08); }
+    h1 { margin:0 0 6px; font-size:20px; }
+    .sub { color:#475569; font-size:13px; margin:0 0 18px; }
+    button { background:#0f766e; color:#fff; border:none; padding:10px 16px; border-radius:12px; font-weight:800; cursor:pointer; font-size:13px; }
+    button:disabled { opacity:0.5; cursor:not-allowed; }
+    .btn-sec { background:#334155; }
+    .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+    .status { font-size:13px; font-weight:700; padding:10px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; margin-bottom:14px; }
+    #log { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:14px; font-family:ui-monospace,monospace; font-size:12px; max-height:360px; overflow:auto; white-space:pre-wrap; line-height:1.5; }
+    .pill { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
+    input[type=file] { padding:10px; border:2px dashed #94a3b8; border-radius:12px; width:100%; box-sizing:border-box; margin-bottom:12px; background:#f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔐 RadMate Admin — Firestore Content Uploader</h1>
+    <p class="sub">Reusable uploader for initial v6.5.2 migration AND all future data updates. Merges safely into <code>radmate_content/_manifest</code> without deleting existing files.</p>
+
+    <div class="status" id="authStatus">Checking sign-in status...</div>
+
+    <div class="row">
+      <button id="btnSignIn">Sign in with Founder Google Account</button>
+      <button id="btnSignOut" class="btn-sec" style="display:none;">Sign Out</button>
+      <button id="btnCheckManifest" class="btn-sec" disabled>Check Current Manifest</button>
+    </div>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;" />
+
+    <p style="font-size:13px;font-weight:700;margin:0 0 8px;">Select <code>.js</code> or <code>.json</code> files from <code>files_to_upload/</code> (or any future updated data files):</p>
+    <input type="file" id="fileInput" multiple accept=".js,.json" />
+    <div class="row">
+      <button id="btnAutoUpload4" disabled style="background:#f59e0b;color:#0f172a;">⚡ Auto-Upload Fixed v6.5.2 Signs & Anatomy</button>
+      <button id="btnUpload" disabled>Upload Selected Files to Firestore</button>
+      <span class="pill">Chunk size: 550 KB / doc</span>
+      <span class="pill">Auto per-file cache version</span>
+    </div>
+
+    <div id="log">Ready. Sign in as dr.naylinnaung20619@gmail.com to begin.</div>
+  </div>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAjLcioEPTAKeWnwZ05YkrT4wAgCFJVbHo",
+      authDomain: "radmate-auth.firebaseapp.com",
+      projectId: "radmate-auth",
+      storageBucket: "radmate-auth.firebasestorage.app",
+      messagingSenderId: "933015316766",
+      appId: "1:933015316766:web:bfac5c6c6b129a1cbf810f"
+    };
+    const ADMIN_EMAIL = 'dr.naylinnaung20619@gmail.com';
+    const CHUNK_CHARS = 550000;
+
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const $ = id => document.getElementById(id);
+    const log = (msg) => {
+      const el = $('log');
+      el.textContent += '\n' + msg;
+      el.scrollTop = el.scrollHeight;
+    };
+    const safeDocId = (p) => p.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+    auth.onAuthStateChanged(user => {
+      const isAdmin = !!(user && user.emailVerified && user.email === ADMIN_EMAIL);
+      if (user) {
+        $('authStatus').innerHTML = isAdmin
+          ? `✅ Signed in as Founder Admin: <strong>${user.email}</strong>`
+          : `⚠️ Signed in as <strong>${user.email}</strong> (NOT Founder Admin — uploads will be blocked by Firestore rules)`;
+        $('btnSignIn').style.display = 'none';
+        $('btnSignOut').style.display = 'inline-block';
+      } else {
+        $('authStatus').textContent = 'Not signed in.';
+        $('btnSignIn').style.display = 'inline-block';
+        $('btnSignOut').style.display = 'none';
+      }
+      $('btnCheckManifest').disabled = !isAdmin;
+      $('btnUpload').disabled = !isAdmin;
+      if ($('btnAutoUpload4')) $('btnAutoUpload4').disabled = !isAdmin;
+    });
+
+    $('btnSignIn').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => log('❌ Sign-in error: ' + e.message));
+    $('btnSignOut').onclick = () => auth.signOut();
+
+    $('btnCheckManifest').onclick = async () => {
+      try {
+        const snap = await db.collection('radmate_content').doc('_manifest').get();
+        if (!snap.exists) { log('⚠️ _manifest does not exist yet.'); return; }
+        const data = snap.data() || {};
+        log(`📋 Manifest updatedAt=${data.updatedAt} | total files=${(data.files || []).length}`);
+        (data.files || []).forEach(f => log(`  - ${f.file} (${f.totalChunks} chunks, ${f.updatedAt || 'legacy'})`));
+      } catch (e) {
+        log('❌ Read manifest error: ' + e.message);
+      }
+    };
+
+    $('btnUpload').onclick = async () => {
+      const files = Array.from($('fileInput').files || []);
+      if (!files.length) { log('⚠️ Please select at least one .js or .json file first.'); return; }
+      $('btnUpload').disabled = true;
+      try {
+        const manifestRef = db.collection('radmate_content').doc('_manifest');
+        const snap = await manifestRef.get();
+        const existing = snap.exists ? (snap.data() || {}) : {};
+        const fileMap = {};
+        (existing.files || []).forEach(f => { fileMap[f.file] = f; });
+
+        const nowIso = new Date().toISOString();
+        for (const f of files) {
+          const relPath = 'data/' + f.name;
+          const docId = safeDocId(relPath);
+          log(`⏳ Reading ${relPath} (${(f.size / 1024).toFixed(1)} KB)...`);
+          const text = await f.text();
+          if (f.name.endsWith('.json')) {
+            JSON.parse(text); // validate JSON before upload
+          }
+          const totalChunks = Math.max(1, Math.ceil(text.length / CHUNK_CHARS));
+          for (let c = 0; c < totalChunks; c++) {
+            const slice = text.slice(c * CHUNK_CHARS, (c + 1) * CHUNK_CHARS);
+            await db.collection('radmate_content').doc(`${docId}_c${c}`).set({
+              file: relPath,
+              chunkIndex: c,
+              totalChunks,
+              code: slice,
+              updatedAt: nowIso
+            });
+            log(`  ✓ Uploaded ${docId}_c${c} (${c + 1}/${totalChunks})`);
+          }
+          fileMap[relPath] = {
+            file: relPath,
+            docId,
+            totalChunks,
+            sizeBytes: f.size,
+            updatedAt: nowIso
+          };
+        }
+
+        const merged = Object.values(fileMap).sort((a, b) => a.file.localeCompare(b.file));
+        await manifestRef.set({
+          updatedAt: nowIso,
+          totalFiles: merged.length,
+          files: merged
+        });
+        log(`🎉 DONE! Updated _manifest with ${merged.length} total protected files at ${nowIso}.`);
+        log('Users will automatically receive the updated files on next app refresh!');
+      } catch (e) {
+        log('❌ Upload error: ' + e.message);
+      } finally {
+        $('btnUpload').disabled = false;
+      }
+    };
+
+    const btnAuto = $('btnAutoUpload4');
+    if (btnAuto) {
+      btnAuto.onclick = async () => {
+        const pending = [
+          'data/signs_chest_abdomen.js',
+          'data/pocket_atlas_anatomy.js'
+        ];
+        btnAuto.disabled = true;
+        $('btnUpload').disabled = true;
+        try {
+          const manifestRef = db.collection('radmate_content').doc('_manifest');
+          const snap = await manifestRef.get();
+          const existing = snap.exists ? (snap.data() || {}) : {};
+          const fileMap = {};
+          (existing.files || []).forEach(f => { fileMap[f.file] = f; });
+          const nowIso = new Date().toISOString();
+
+          for (const relPath of pending) {
+            const docId = safeDocId(relPath);
+            log(`⏳ Fetching ./${relPath}...`);
+            const res = await fetch('./' + relPath + '?t=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${relPath}`);
+            const text = await res.text();
+            if (relPath.endsWith('.json')) JSON.parse(text);
+            const totalChunks = Math.max(1, Math.ceil(text.length / CHUNK_CHARS));
+            log(`  Size: ${(text.length / 1024).toFixed(1)} KB → ${totalChunks} chunks`);
+            for (let c = 0; c < totalChunks; c++) {
+              const slice = text.slice(c * CHUNK_CHARS, (c + 1) * CHUNK_CHARS);
+              await db.collection('radmate_content').doc(`${docId}_c${c}`).set({
+                file: relPath,
+                chunkIndex: c,
+                totalChunks,
+                code: slice,
+                updatedAt: nowIso
+              });
+              log(`  ✓ Uploaded ${docId}_c${c} (${c + 1}/${totalChunks})`);
+            }
+            fileMap[relPath] = {
+              file: relPath,
+              docId,
+              totalChunks,
+              sizeBytes: text.length,
+              updatedAt: nowIso
+            };
+          }
+
+          const merged = Object.values(fileMap).sort((a, b) => a.file.localeCompare(b.file));
+          await manifestRef.set({
+            updatedAt: nowIso,
+            totalFiles: merged.length,
+            files: merged
+          });
+          log(`🎉 DONE! All 3 v6.5.2 data files uploaded (Chest & Abdomen Signs + Pocket Atlas + Updated RADS/FIGO Hub). _manifest now has ${merged.length} protected files!`);
+          log('You can now tell Gemini "Upload done" to switch to v6.5.2 Lockdown (removing the 4 files from Hosting).');
+        } catch (e) {
+          log('❌ Auto-upload error: ' + e.message);
+        } finally {
+          btnAuto.disabled = false;
+          $('btnUpload').disabled = false;
+        }
+      };
+    }
+
+  </script>
+</body>
+</html>

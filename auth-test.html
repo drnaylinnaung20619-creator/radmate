@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RadMate Firebase Login Test</title>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 420px; margin: 40px auto; padding: 16px; background: #f1f9f5; color: #0f172a; }
+    .card { background: #ffffff; border: 1px solid #d1fae5; border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(15,118,87,0.08); }
+    h2 { margin: 0 0 6px; color: #0f7657; }
+    .subtxt { margin: 0 0 16px; font-size: 13px; color: #475569; }
+    input, button { width: 100%; padding: 12px; margin: 6px 0; box-sizing: border-box; border-radius: 10px; font-size: 14px; }
+    input { border: 1px solid #cbd5e1; }
+    button { border: 0; background: #0f7657; color: #fff; font-weight: 700; cursor: pointer; }
+    .google { background: #1e293b; }
+    .secondary { background: #475569; }
+    .danger { background: #dc2626; }
+    .home { display: block; text-align: center; margin-top: 12px; font-size: 13px; color: #0f7657; text-decoration: none; font-weight: 600; }
+    hr { border: 0; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+    #msg { font-size: 13px; margin-top: 12px; padding: 10px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; white-space: pre-wrap; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>RadMate Sign In Test</h2>
+    <p class="subtxt">Firebase Authentication (radmate-auth)</p>
+
+    <div id="logged-out">
+      <button class="google" onclick="googleLogin()">Continue with Google</button>
+      <hr />
+      <input id="email" type="email" placeholder="Gmail address" autocomplete="email" />
+      <input id="password" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password" />
+      <button onclick="emailSignUp()">Create Account &amp; Send Verify Email</button>
+      <button class="secondary" onclick="emailSignIn()">Sign In with Email</button>
+      <button class="secondary" onclick="resetPw()">Forgot Password (Send Reset Email)</button>
+    </div>
+
+    <div id="logged-in" style="display:none">
+      <p id="user-info" style="font-size:14px;line-height:1.6"></p>
+      <button class="secondary" id="btn-resend" onclick="resendVerify()" style="display:none">Resend Verification Email</button>
+      <button class="danger" onclick="logout()">Sign Out</button>
+    </div>
+
+    <div id="msg">Ready. Choose Google Sign-In or Email below.</div>
+    <a class="home" href="/">← Back to RadMate App</a>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAjLcioEPTAKeWnwZ05YkrT4wAgCFJVbHo",
+      authDomain: "radmate-auth.firebaseapp.com",
+      projectId: "radmate-auth",
+      storageBucket: "radmate-auth.firebasestorage.app",
+      messagingSenderId: "933015316766",
+      appId: "1:933015316766:web:bfac5c6c6b129a1cbf810f"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const msg = (t) => { document.getElementById('msg').textContent = t; };
+
+    async function googleLogin() {
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        await auth.signInWithPopup(provider);
+        msg('Google Sign-In အောင်မြင်ပါပြီ!');
+      } catch (e) {
+        if (e.code === 'auth/popup-blocked') {
+          msg('Popup ပိတ်ခံထားရပါတယ်။ Redirect နဲ့ ပြန်ဝင်ပေးနေပါတယ်...');
+          await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+        } else {
+          msg('Error: ' + e.message);
+        }
+      }
+    }
+
+    async function emailSignUp() {
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      if (!email || pw.length < 6) return msg('Email နဲ့ Password (အနည်းဆုံး 6 လုံး) ထည့်ပါ။');
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, pw);
+        await cred.user.sendEmailVerification();
+        msg('အကောင့်ဖွင့်ပြီးပါပြီ! Gmail (Spam folder ပါ) ထဲက verification link ကို နှိပ်အတည်ပြုပါ။');
+      } catch (e) {
+        msg('Error: ' + e.message);
+      }
+    }
+
+    async function emailSignIn() {
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      if (!email || !pw) return msg('Email နဲ့ Password ထည့်ပါ။');
+      try {
+        const cred = await auth.signInWithEmailAndPassword(email, pw);
+        msg(cred.user.emailVerified
+          ? 'Sign In အောင်မြင်ပါပြီ!'
+          : 'Sign In ဝင်ပြီးပေမယ့် Email မအတည်ပြုရသေးပါ။ Gmail စစ်ပါ။');
+      } catch (e) {
+        msg('Error: ' + e.message);
+      }
+    }
+
+    async function resendVerify() {
+      try {
+        if (auth.currentUser) {
+          await auth.currentUser.sendEmailVerification();
+          msg('Verification email ပြန်ပို့ပြီးပါပြီ။');
+        }
+      } catch (e) {
+        msg('Error: ' + e.message);
+      }
+    }
+
+    async function resetPw() {
+      const email = document.getElementById('email').value.trim();
+      if (!email) return msg('Email အရင်ထည့်ပါ။');
+      try {
+        await auth.sendPasswordResetEmail(email);
+        msg('Password reset email ပို့ပြီးပါပြီ။');
+      } catch (e) {
+        msg('Error: ' + e.message);
+      }
+    }
+
+    async function logout() {
+      await auth.signOut();
+      msg('Sign out ထွက်ပြီးပါပြီ။');
+    }
+
+    auth.onAuthStateChanged((user) => {
+      document.getElementById('logged-out').style.display = user ? 'none' : 'block';
+      document.getElementById('logged-in').style.display = user ? 'block' : 'none';
+      if (user) {
+        document.getElementById('user-info').textContent =
+          'Signed in: ' + user.email + '\nEmail verified: ' + (user.emailVerified ? 'Yes' : 'No (check Gmail)');
+        document.getElementById('btn-resend').style.display = user.emailVerified ? 'none' : 'block';
+      }
+    });
+  </script>
+</body>
+</html>

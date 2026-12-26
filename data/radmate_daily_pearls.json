@@ -1,0 +1,808 @@
+{
+  "app": "RadMate",
+  "version": "2.0",
+  "updated_at": "2026-12-26",
+  "ui_copy": {
+    "daily_pearl_prompt": {
+      "my": "ယနေ့အတွက် Radiology Pearl တစ်ခုရှိပါတယ်။ ကြည့်ချင်ပါသလား?",
+      "en": "There is a Radiology Pearl for today. Would you like to view it?"
+    },
+    "daily_pearl_modal": {
+      "badge_label": {
+        "en": "Daily Radiology Pearl",
+        "my": "နေ့စဉ် Radiology Pearl"
+      },
+      "title_prefix": {
+        "en": "Today's Tip",
+        "my": "ယနေ့အတွက် အကြံပြုချက် (Tip)"
+      },
+      "card_style": {
+        "icon": "💡",
+        "icon_position": "top-left",
+        "background_color": "#EEF7F2",
+        "border_color": "#0F766E",
+        "text_align": "justify",
+        "deduplicate_text": true
+      },
+      "footer_tagline": "Stay sharp and keep practicing one radiology pearl inside RadMate!",
+      "greeting": {
+        "day": {
+          "start_hour": 5,
+          "end_hour": 17,
+          "my": "မင်္ဂလာရှိသော နေ့ချမ်းလေးဖြစ်ပါစေလို့ RadMate မှ ဆုမွန်ကောင်း တောင်းပေးပါတယ်",
+          "en": "Wishing you a wonderful day ahead from RadMate!"
+        },
+        "night": {
+          "start_hour": 18,
+          "end_hour": 4,
+          "my": "မင်္ဂလာရှိသော ညချမ်းလေးဖြစ်ပါစေလို့ RadMate မှ ဆုမွန်ကောင်း တောင်းပေးပါတယ်",
+          "en": "Wishing you a peaceful evening ahead from RadMate!"
+        }
+      }
+    },
+    "calculator_classification_unlock_modal": {
+      "preview_locked": true,
+      "options": [
+        {
+          "code": "0",
+          "action": "FREE_60S",
+          "session_seconds": 60,
+          "cooldown_hours": 12,
+          "label": {
+            "en": "0. Free 60 Seconds (Available every 12 hours)",
+            "my": "0. Free 60 Seconds (၁၂ နာရီတိုင်း ၁ ကြိမ် ရရှိပါမည်)"
+          },
+          "cooldown_message_template": {
+            "en": "Your 60 seconds have ended. Next free 60 seconds available in {HH}:{MM}:{SS}.",
+            "my": "60 seconds ပြည့်သွားပါပြီ။ နောက် 60 seconds အတွက် {HH}:{MM}:{SS} ပြည့်ရင် ပြန်လည်ရရှိပါမည်။"
+          }
+        },
+        {
+          "code": "1",
+          "action": "UNLOCK_PREMIUM",
+          "label": {
+            "en": "1. Unlock with Premium (Unlock)",
+            "my": "1. Unlock with Premium (Unlock)"
+          }
+        },
+        {
+          "code": "2",
+          "action": "UNLOCK_GOLD_COIN",
+          "cost_coins": 1,
+          "duration_seconds": 120,
+          "label": {
+            "en": "2. Unlock with Gold Coin (up to 2 minutes = 1 Gold Coin)",
+            "my": "2. Unlock with Gold Coin (up to 2 minutes = 1 Gold Coin)"
+          }
+        },
+        {
+          "code": "3",
+          "action": "UNLOCK_CREDIT",
+          "cost_credits_per_second": 1,
+          "label": {
+            "en": "3. Unlock with Credit (1 second = 1 credit)",
+            "my": "3. Unlock with Credit (1 second = 1 credit)"
+          }
+        },
+        {
+          "code": "back",
+          "action": "BACK",
+          "label": {
+            "en": "Back",
+            "my": "Back"
+          }
+        }
+      ]
+    }
+  },
+  "daily_pearls": [
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "category": "Abdominal / Ultrasound",
+      "title": "Ultrasound Signs of Acute Appendicitis",
+      "tip": "Non-compressible blind-ending tubular structure >6 mm in outer diameter with periappendiceal fat stranding and appendicolith.",
+      "source": "RadMate Existing Pearl"
+    },
+    {
+      "day": 2,
+      "category": "Imaging Modalities",
+      "title": "Core Diagnostic Imaging Modalities",
+      "tip": "Radiography uses x-rays to create 2D projectional images. Ultrasonography (US) uses high-frequency sound waves for real-time imaging. CT uses x-rays for tomographic images, while MRI uses magnetism and radiofrequency waves for tomographic images. Planar scintigraphy, SPECT, and PET are nuclear medicine molecular imaging techniques showing radiotracer distribution.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #1"
+    },
+    {
+      "day": 3,
+      "category": "Terminology",
+      "title": "Modality Descriptors: Brightness & Darkness",
+      "tip": "Density, echogenicity, attenuation, and signal intensity describe how bright or dark tissues appear on radiography, US, CT, and MRI, respectively. Standardized uptake value (SUV) is a quantitative measure of PET radiotracer uptake in a tissue of interest.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #2"
+    },
+    {
+      "day": 4,
+      "category": "MRI Basics",
+      "title": "Quick Rule to Identify T1 vs. T2 Weighting",
+      "tip": "If fluid has very high signal intensity on an MR image, it is likely T2-weighted. If fluid has low signal intensity, it is likely T1-weighted. An easy reference is cerebrospinal fluid (CSF): if CSF is bright, the image is likely T2-weighted.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #3"
+    },
+    {
+      "day": 5,
+      "category": "Informatics",
+      "title": "Quantitative Radiology (QR) & CAVA",
+      "tip": "Quantitative radiology (QR) uses medical images to objectively evaluate normal and disease states, severity, and degree of change. It relies on standardized acquisition protocols, computer-aided visualization and analysis (CAVA), and structured reporting.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #4"
+    },
+    {
+      "day": 6,
+      "category": "Informatics",
+      "title": "What Is an Imaging Biomarker?",
+      "tip": "A biomarker (biologic marker) is a characteristic objectively measured and evaluated as an indicator of normal biologic processes, pathogenic processes, or pharmacologic responses to a therapeutic intervention. Imaging biomarkers are extracted directly from image analysis.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #5"
+    },
+    {
+      "day": 7,
+      "category": "Physics",
+      "title": "Spatial vs. Contrast Resolution",
+      "tip": "Spatial resolution is the ability to display two separate but adjacent objects as distinct on an image. Contrast resolution is the ability to display tissues with different intensities as having distinct shades of gray.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #6"
+    },
+    {
+      "day": 8,
+      "category": "Informatics",
+      "title": "Role of PACS in Radiology",
+      "tip": "The picture archiving and communication system (PACS) is used to store, archive, retrieve, and display digital medical images across clinical workstations.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #7"
+    },
+    {
+      "day": 9,
+      "category": "Contrast Safety",
+      "title": "Physiologic vs. Allergic-Like Contrast Reactions",
+      "tip": "Distinguishing physiologic from allergic-like contrast reactions is critical: patients with physiologic reactions do not require future corticosteroid premedication, whereas those with allergic-like reactions may need premedication before future contrast exams.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #8"
+    },
+    {
+      "day": 10,
+      "category": "Contrast Safety",
+      "title": "Contrast Use in Pregnancy",
+      "tip": "Intravascular gadolinium-based contrast material is contraindicated in pregnant patients. However, iodinated contrast material can be administered to pregnant or potentially pregnant patients when needed for diagnostic purposes.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #9"
+    },
+    {
+      "day": 11,
+      "category": "Radiation Safety",
+      "title": "ALARA & Dose Optimization",
+      "tip": "Dose optimization is summarized as ALARA ('as low as reasonably achievable'). It dictates that every radiologic examination should be tailored to the clinical question, patient size, and anatomy of interest.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #10"
+    },
+    {
+      "day": 12,
+      "category": "Breast Imaging",
+      "title": "Diagnostic vs. Screening Mammography",
+      "tip": "Diagnostic mammography is indicated for women with a specific breast-related symptom or problem needing evaluation. Screening mammography is indicated for asymptomatic patients.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #11"
+    },
+    {
+      "day": 13,
+      "category": "Breast Imaging",
+      "title": "Key Indications for Breast MRI",
+      "tip": "Indications for breast MRI include screening high-risk patients, assessing extent of disease in newly diagnosed breast cancer, detecting an occult primary tumor with axillary disease, evaluating silicone implant integrity, monitoring response to neoadjuvant chemotherapy, and resolving inconclusive mammogram/US workups.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #12"
+    },
+    {
+      "day": 14,
+      "category": "Cardiothoracic",
+      "title": "Heart Borders on Frontal & Lateral Chest X-Ray",
+      "tip": "On a frontal CXR, the right atrium forms the right heart border; the aortic knob, main pulmonary artery, left atrial appendage, and left ventricle form the left heart border (superior to inferior). On a lateral CXR, the left atrium forms the posterior-superior border and the right ventricle forms the anterior border.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #13"
+    },
+    {
+      "day": 15,
+      "category": "Cardiothoracic",
+      "title": "Most Common Cardiac Masses",
+      "tip": "The most common cardiac or paracardiac mass is thrombus. The most common primary cardiac neoplasm is myxoma. The most common malignant neoplasm of the heart and pericardium is metastatic disease.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #14"
+    },
+    {
+      "day": 16,
+      "category": "Cardiothoracic",
+      "title": "Aortic Dissection Classification & Management",
+      "tip": "Aortic dissection occurs from an intimal tear creating a false lumen. Dissections involving the ascending aorta (Stanford type A, DeBakey types 1 and 2) are surgical emergencies, whereas descending aortic dissections (Stanford type B) are usually treated medically.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #15"
+    },
+    {
+      "day": 17,
+      "category": "Cardiothoracic",
+      "title": "Value of Cardiac CT",
+      "tip": "Cardiac CT provides both accurate evaluation of coronary artery luminal stenosis with high sensitivity and specificity, and valuable information about atherosclerotic plaque composition in the vessel wall.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #16"
+    },
+    {
+      "day": 18,
+      "category": "Cardiothoracic",
+      "title": "Acute vs. Chronic Pulmonary Embolus on CT",
+      "tip": "An acute PE typically appears as a centrally located hypoattenuating filling defect. A chronic PE typically appears as an eccentrically located filling defect and may be associated with calcification, intraluminal bands or webs, decreased luminal caliber, or increased bronchial arterial collaterals.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #17"
+    },
+    {
+      "day": 19,
+      "category": "Vascular",
+      "title": "Renal Artery Stenosis: Atherosclerosis vs. FMD",
+      "tip": "Atherosclerosis is the most common cause of renal artery stenosis (older adults, proximal third of the renal artery). Fibromuscular dysplasia (FMD) is the second most common cause (young/middle-aged women, distal third of the renal artery).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #18"
+    },
+    {
+      "day": 20,
+      "category": "Thoracic Imaging",
+      "title": "Major Blind Spots on Frontal Chest X-Ray",
+      "tip": "Always inspect the four major blind spots on frontal CXR where nodules and masses are easily overlooked: lung apices (clavicle/rib overlap), hilar regions, retrocardiac region, and lung bases (overlapping upper abdominal soft tissue).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #19"
+    },
+    {
+      "day": 21,
+      "category": "Thoracic Imaging",
+      "title": "Red Flags for Obstructive Lung Cancer",
+      "tip": "Lobar or segmental atelectasis without air bronchograms on CXR raises suspicion for an obstructive endobronchial lesion such as lung cancer. Any pulmonary opacity that fails to resolve despite antimicrobial treatment should also be evaluated for potential malignancy.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #20"
+    },
+    {
+      "day": 22,
+      "category": "Thoracic Imaging",
+      "title": "Opacity vs. Consolidation",
+      "tip": "Opacity is a nonspecific descriptor for any region attenuating x-rays more than surrounding tissues (within or overlying the lung). Consolidation specifically refers to an alveolar filling process that opacifies the lung.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #21"
+    },
+    {
+      "day": 23,
+      "category": "Thoracic Imaging",
+      "title": "Reactivation Tuberculosis Imaging Signs",
+      "tip": "Reactivation TB classically shows upper lung zone focal consolidation or nodular opacities, cavitation, centrilobular/acinar/tree-in-bud nodules, miliary nodules, bronchiectasis, and thoracic lymphadenopathy (often with central necrosis). Alert the referring physician immediately for possible active TB.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #22"
+    },
+    {
+      "day": 24,
+      "category": "Thoracic Imaging",
+      "title": "Most Common Interstitial Abnormality",
+      "tip": "Interstitial pulmonary edema, usually caused by congestive heart failure, is the most common interstitial abnormality encountered in daily radiology practice.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #23"
+    },
+    {
+      "day": 25,
+      "category": "Thoracic Imaging",
+      "title": "Anterior vs. Posterior Mediastinal Tumors",
+      "tip": "Thymoma is the most common primary tumor of the anterior mediastinum and thymus. Neurogenic tumor is the most common mass of the posterior mediastinum.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #24"
+    },
+    {
+      "day": 26,
+      "category": "Emergency Radiology",
+      "title": "Tension Pneumothorax Warning Signs",
+      "tip": "A pneumothorax with contralateral mediastinal shift and inferior displacement of the ipsilateral hemidiaphragm is very worrisome for tension pneumothorax. Notify the caring physician immediately—emergent decompression is usually required.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #25"
+    },
+    {
+      "day": 27,
+      "category": "Tubes & Lines",
+      "title": "Malpositioned Enteric Tube in the Airway",
+      "tip": "If an NGT, OGT, or feeding tube extends into a distal bronchus, lung, or pleural space, notify clinical staff immediately and recommend removing the tube only after a thoracostomy tube set is at the bedside in case a significant pneumothorax develops.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #26"
+    },
+    {
+      "day": 28,
+      "category": "Interventional / Emergency",
+      "title": "Suspected Air Embolism Positioning",
+      "tip": "When air embolism is suspected during line placement or use, immediately place the patient in the left lateral decubitus position to trap air in the right heart chambers, administer supplemental oxygen, and monitor vital signs.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #27"
+    },
+    {
+      "day": 29,
+      "category": "GI Imaging",
+      "title": "Linear Pneumatosis Sign",
+      "tip": "Linear pneumatosis (linear streaks of gas within the bowel wall) is highly suggestive of bowel ischemia.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #28"
+    },
+    {
+      "day": 30,
+      "category": "GI Imaging",
+      "title": "Single- vs. Double-Contrast GI Studies",
+      "tip": "Single-contrast GI exams use 'thin barium' or water-soluble contrast (no gas) and are easier in sick patients to detect obstruction, perforation, or fistulas. Double-contrast exams use high-density barium and gas for superior mucosal detail but require patients to turn into multiple positions.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #29"
+    },
+    {
+      "day": 31,
+      "category": "GI Imaging",
+      "title": "Hallmark of GI Tract Pathology",
+      "tip": "Wall (mural) thickening is the hallmark of GI tract pathology. Greater degree of thickening, asymmetric thickening, and focal thickening all increase the likelihood of malignancy.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #30"
+    },
+    {
+      "day": 32,
+      "category": "GI Imaging",
+      "title": "The 'Target' Sign (Mural Stratification)",
+      "tip": "The 'target' sign (mural stratification) is highly specific for nonneoplastic disease in the small or large bowel. However, this specificity does not hold in the stomach, where scirrhous carcinoma can mimic it.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #31"
+    },
+    {
+      "day": 33,
+      "category": "Liver Imaging",
+      "title": "T1 Signal of Hepatocellular Lesions",
+      "tip": "Most hepatic lesions are hypointense relative to liver parenchyma on T1-weighted MRI. Lesion isointensity on T1-weighted images suggests hepatocellular origin.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #32"
+    },
+    {
+      "day": 34,
+      "category": "Liver Imaging",
+      "title": "T2 Signal of Liver Lesions vs. Spleen",
+      "tip": "On T2-weighted MRI, malignant hepatic lesions tend to have similar signal intensity to the spleen, whereas hepatic cysts and hemangiomas are hyperintense relative to the spleen and stay bright on heavily T2-weighted images.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #33"
+    },
+    {
+      "day": 35,
+      "category": "Liver Imaging",
+      "title": "Focal Lesion in a Cirrhotic Liver",
+      "tip": "Metastatic disease to a cirrhotic liver is extremely rare. A focal hepatic lesion in a cirrhotic liver showing arterial phase enhancement or isointensity to spleen on T2-weighted images is considered HCC until proven otherwise.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #34"
+    },
+    {
+      "day": 36,
+      "category": "Hepatobiliary",
+      "title": "MRI vs. CT for Gallstones & Biliary Calculi",
+      "tip": "MRI has higher sensitivity than CT for detecting and localizing calculi within the gallbladder and biliary tree.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #35"
+    },
+    {
+      "day": 37,
+      "category": "Trauma / Spleen",
+      "title": "Splenic Laceration vs. Developmental Cleft",
+      "tip": "A splenic laceration is associated with trauma, has an irregular or branching configuration, and shows adjacent fluid. A developmental splenic cleft is smooth without surrounding fluid.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #36"
+    },
+    {
+      "day": 38,
+      "category": "Pancreas",
+      "title": "Unresectability Criteria for Pancreatic Adenocarcinoma",
+      "tip": "Pancreatic adenocarcinoma is generally unresectable when there is encasement of the mesenteric vasculature, invasion of organs other than the duodenum, or distant metastatic disease.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #37"
+    },
+    {
+      "day": 39,
+      "category": "Emergency / Pelvis",
+      "title": "Early Sign of Pelvic Inflammatory Disease (PID)",
+      "tip": "Whenever you see visceral pelvic fat stranding on CT or MRI in a woman with an acute abdomen or pelvis, consider early PID and notify the clinical team to enable timely treatment.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #38"
+    },
+    {
+      "day": 40,
+      "category": "Emergency / GI",
+      "title": "Always Exclude Closed Loop Obstruction",
+      "tip": "Whenever imaging shows bowel obstruction on CT or MRI, evaluate the etiology at the transition zone and explicitly exclude a closed loop obstruction, which is a true surgical emergency.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #39"
+    },
+    {
+      "day": 41,
+      "category": "Emergency Radiology",
+      "title": "Critical Vascular Findings on CT/MRI",
+      "tip": "If you visualize active arterial contrast extravasation, shock, or abdominal aortic aneurysm (AAA) rupture on CT or MRI, immediately check the patient's status, start resuscitation if needed, and summon clinical help right away.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #40"
+    },
+    {
+      "day": 42,
+      "category": "GU Imaging",
+      "title": "Evaluating Anterior vs. Posterior Male Urethra",
+      "tip": "In men, the anterior urethra is better evaluated on retrograde urethrography (RUG), whereas the posterior urethra is better evaluated on voiding cystourethrography (VCUG).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #41"
+    },
+    {
+      "day": 43,
+      "category": "GU Imaging",
+      "title": "Renal Mass Fat Rule: RCC vs. AML",
+      "tip": "An enhancing renal mass without macroscopic fat is considered renal cell carcinoma (RCC) until proven otherwise. Thick/irregular walls, septations, or enhancing nodules in a cystic renal lesion suggest cystic RCC. Macroscopic fat within a renal mass is diagnostic of a benign angiomyolipoma (AML).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #42"
+    },
+    {
+      "day": 44,
+      "category": "Adrenal Imaging",
+      "title": "Adrenal Incidentalomas: Adenoma, Myelolipoma, or Malignant?",
+      "tip": "Most adrenal incidentalomas are benign nonhyperfunctional adenomas. Microscopic lipid in a small (≤3 cm) homogeneous nodule is diagnostic of adenoma; macroscopic fat is characteristic of myelolipoma. Size >4–5 cm, interval growth, heterogeneity, or irregular margins suggest malignancy.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #43"
+    },
+    {
+      "day": 45,
+      "category": "Retroperitoneum",
+      "title": "Most Common Retroperitoneal Tumors",
+      "tip": "Retroperitoneal tumors are usually malignant and are most commonly due to lymphoma, retroperitoneal sarcoma, or metastatic disease.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #44"
+    },
+    {
+      "day": 46,
+      "category": "Female Pelvis",
+      "title": "Most Common Uterine Anomaly & GU Neoplasm",
+      "tip": "Septate uterus is the most common congenital uterine anomaly. Leiomyoma (fibroid) is the most common neoplasm of the female genitourinary tract.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #45"
+    },
+    {
+      "day": 47,
+      "category": "Male Pelvis",
+      "title": "Intratesticular vs. Extratesticular Masses",
+      "tip": "Most intratesticular masses are malignant, whereas most extratesticular scrotal masses are benign. Spermatoceles and epididymal cysts are the most common causes of a scrotal mass.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #46"
+    },
+    {
+      "day": 48,
+      "category": "Neuroradiology",
+      "title": "Modality of Choice for Acute Head Trauma",
+      "tip": "Unenhanced (noncontrast) brain CT is the imaging modality of choice for evaluating patients with acute head trauma.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #47"
+    },
+    {
+      "day": 49,
+      "category": "Neuroradiology",
+      "title": "Time Is Brain: Most Sensitive Stroke Sequence",
+      "tip": "Rapid diagnosis and prompt treatment of ischemic stroke are critical for good outcomes. Diffusion-weighted imaging (DWI) is the most sensitive MRI sequence for detecting acute ischemic stroke.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #48"
+    },
+    {
+      "day": 50,
+      "category": "Neuroradiology",
+      "title": "Epidural vs. Subdural Hematoma",
+      "tip": "An epidural hematoma is biconvex (lenticular), limited by dural sutures, and associated with skull fractures (e.g., temporal bone). A subdural hematoma is crescentic, crosses sutures, does not cross the falx or tentorium, and may occur with or without skull fracture.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #49"
+    },
+    {
+      "day": 51,
+      "category": "Neuroradiology",
+      "title": "Most Common Adult Brain Tumors",
+      "tip": "In adults: most common primary intra-axial brain tumor is glioblastoma multiforme (GBM); most common posterior fossa/infratentorial neoplasm is metastasis; most common extra-axial tumor is meningioma.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #50"
+    },
+    {
+      "day": 52,
+      "category": "Head & Neck",
+      "title": "Head & Neck Modality Selection",
+      "tip": "MRI is preferred for suprahyoid neck lesions and adult-onset sensorineural hearing loss. CT is the initial modality for infrahyoid neck lesions and conductive hearing loss.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #51"
+    },
+    {
+      "day": 53,
+      "category": "Head & Neck",
+      "title": "Cystic Neck Mass in an Adult",
+      "tip": "The most common cause of a cystic neck mass in an adult is metastatic lymphadenopathy (e.g., papillary thyroid cancer or oropharyngeal SCC).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #52"
+    },
+    {
+      "day": 54,
+      "category": "Head & Neck",
+      "title": "Best CT Predictor of Acute Sinusitis",
+      "tip": "In the appropriate clinical setting (facial pain, nasal drainage, fever), the best predictor of acute sinusitis on CT is an air-fluid level.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #53"
+    },
+    {
+      "day": 55,
+      "category": "MSK",
+      "title": "Fatigue vs. Insufficiency Fractures",
+      "tip": "Fatigue fractures result from abnormal stress on normal bone. Insufficiency fractures result from normal stress on abnormal (weakened) bone.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #54"
+    },
+    {
+      "day": 56,
+      "category": "MSK",
+      "title": "Most Common Shoulder & Hip Dislocations",
+      "tip": "The most common shoulder dislocation is anterior, whereas the most common hip dislocation is posterior.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #55"
+    },
+    {
+      "day": 57,
+      "category": "MSK",
+      "title": "Lipohemarthrosis = Intraarticular Fracture",
+      "tip": "A fat-fluid level seen inside a joint space after trauma represents lipohemarthrosis and is indicative of an intraarticular fracture.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #56"
+    },
+    {
+      "day": 58,
+      "category": "Metabolic Bone Disease",
+      "title": "Osteoporosis vs. Osteomalacia/Rickets",
+      "tip": "Osteoporosis has diminished bone density with normal architecture. Osteomalacia (adults) and rickets (children) have normal bone density with abnormal bone quality. Both can manifest as osteopenia on x-ray or CT.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #57"
+    },
+    {
+      "day": 59,
+      "category": "Metabolic Bone Disease",
+      "title": "Two Pathognomonic Metabolic Bone Signs",
+      "tip": "Subperiosteal bone resorption is pathognomonic for hyperparathyroidism. A Looser zone fracture is pathognomonic for osteomalacia.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #58"
+    },
+    {
+      "day": 60,
+      "category": "MSK",
+      "title": "Metastatic vs. Dystrophic Calcification",
+      "tip": "Metastatic calcification results from abnormal calcium or phosphorus metabolism. Dystrophic calcification occurs from local tissue injury.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #59"
+    },
+    {
+      "day": 61,
+      "category": "MSK Infection",
+      "title": "Confirming Suspected Septic Arthritis",
+      "tip": "A large complex monoarticular joint effusion with thick synovial enhancement and periarticular bone marrow edema suggests septic arthritis. Always confirm or exclude clinically suspected septic arthritis with joint aspiration.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #60"
+    },
+    {
+      "day": 62,
+      "category": "Emergency / MSK",
+      "title": "Necrotizing Fasciitis Key Finding",
+      "tip": "Necrotizing fasciitis is a surgical emergency. While diagnosis is primarily clinical, identifying soft tissue emphysema (gas), fascial thickening/edema/enhancement, or subjacent muscle involvement strongly supports the diagnosis.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #61"
+    },
+    {
+      "day": 63,
+      "category": "MSK",
+      "title": "Tennis Elbow vs. Golfer's Elbow",
+      "tip": "Tennis elbow (lateral epicondylitis) involves inflammation of the common extensor tendon. Golfer's elbow (medial epicondylitis) involves inflammation of the common flexor tendon.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #62"
+    },
+    {
+      "day": 64,
+      "category": "MSK MRI",
+      "title": "Ligament & Tendon Injury Signal",
+      "tip": "Ligament and tendon injuries appear as full- or partial-thickness high signal intensity foci within normally low-signal structures on T2-weighted MRI.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #63"
+    },
+    {
+      "day": 65,
+      "category": "MSK MRI",
+      "title": "Occult Hip Fracture Imaging",
+      "tip": "MRI is the examination of choice for suspected hip fractures when radiography is negative—it is highly sensitive/specific for occult fractures and superior to CT for soft tissue injuries.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #64"
+    },
+    {
+      "day": 66,
+      "category": "MSK MRI",
+      "title": "Two Criteria for Meniscal Tear on MRI",
+      "tip": "A meniscal tear is diagnosed when either abnormal signal intensity inside the meniscus extends to the articular surface on two contiguous slices, or abnormal meniscal morphology is visualized.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #65"
+    },
+    {
+      "day": 67,
+      "category": "MSK",
+      "title": "Ankle Inversion Ligament Tear Sequence",
+      "tip": "Ankle inversion injuries are far more common than eversion injuries and tear the lateral ligaments in sequence: anterior talofibular ligament (ATFL) first, then calcaneofibular (CFL), then posterior talofibular ligament (PTFL).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #66"
+    },
+    {
+      "day": 68,
+      "category": "Obstetric US",
+      "title": "First-Trimester Viability Thresholds",
+      "tip": "For a viable intrauterine gestation, an embryo should be visible by a mean gestational sac diameter of 25 mm, and an embryonic heart rate should be detected by a crown-rump length (CRL) of 7 mm.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #67"
+    },
+    {
+      "day": 69,
+      "category": "Obstetric US",
+      "title": "Most Common US Sign of Ectopic Pregnancy",
+      "tip": "The most common sonographic finding of an ectopic pregnancy is an adnexal mass.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #68"
+    },
+    {
+      "day": 70,
+      "category": "Thyroid US",
+      "title": "High-Risk vs. Very-Low-Risk Thyroid Nodules",
+      "tip": "High-risk features: microcalcifications, coarse/dystrophic calcifications, marked hypoechogenicity, infiltrative/microlobulated margins, and taller-than-wide shape. Very-low-risk features: nearly entirely cystic or spongiform appearance (<2 cm) without marked vascularity, calcifications, or irregular margins.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #69"
+    },
+    {
+      "day": 71,
+      "category": "Interventional Safety",
+      "title": "Conscious Sedation Readiness",
+      "tip": "Proper monitoring/resuscitation equipment and qualified personnel must always be readily available before administering conscious sedation to any patient.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #70"
+    },
+    {
+      "day": 72,
+      "category": "Resuscitation",
+      "title": "BLS Sequence: C-A-B",
+      "tip": "Basic life support resuscitation follows C-A-B: assess Circulation (heart rate and blood pressure), establish an Airway, and assess Breathing (ventilation).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #71"
+    },
+    {
+      "day": 73,
+      "category": "Interventional Radiology",
+      "title": "Optimal IVC Filter Placement",
+      "tip": "In most cases, inferior vena cava (IVC) filters should be placed below the lowest renal vein when possible.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #72"
+    },
+    {
+      "day": 74,
+      "category": "Vascular / IR",
+      "title": "AAA Repair Size Threshold",
+      "tip": "AAA rupture is often fatal. Intervention is typically indicated when an abdominal aortic aneurysm reaches 5.5 cm, though many clinicians treat at the 5 cm threshold.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #73"
+    },
+    {
+      "day": 75,
+      "category": "Interventional Oncology",
+      "title": "TACE vs. RFA",
+      "tip": "TACE (transarterial chemoembolization) is a liver-directed therapy for HCC, hepatic metastases, and occasionally adenomas. RFA (radiofrequency ablation) uses alternating electrical currents to generate heat and coagulation necrosis in liver, kidney, bone, and lung tumors.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #74"
+    },
+    {
+      "day": 76,
+      "category": "Interventional Radiology",
+      "title": "Front-and-Back-Door Embolization Rule",
+      "tip": "Embolization on both sides of a pseudoaneurysm, aneurysm, or AVF is required to prevent collateral reconstitution of flow and lesion recurrence.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #75"
+    },
+    {
+      "day": 77,
+      "category": "Emergency / Biliary",
+      "title": "Infected Obstructed Biliary System",
+      "tip": "An obstructed, infected biliary system (acute cholangitis) constitutes a medical emergency requiring prompt decompression.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #76"
+    },
+    {
+      "day": 78,
+      "category": "Biliary Imaging",
+      "title": "Benign vs. Malignant Biliary Strictures",
+      "tip": "Benign biliary strictures tend to taper gradually with smooth borders. Malignant biliary strictures end abruptly, often with irregular borders.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #77"
+    },
+    {
+      "day": 79,
+      "category": "Emergency / GU",
+      "title": "Emergent Indication for PCN",
+      "tip": "Urosepsis (in the setting of infected urinary obstruction / pyonephrosis) is an indication for emergent percutaneous nephrostomy (PCN).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #78"
+    },
+    {
+      "day": 80,
+      "category": "Nuclear Medicine / PET",
+      "title": "Impact of FDG PET in Oncology",
+      "tip": "FDG PET is used for lesion characterization, staging, pretreatment planning, prognostication, response assessment, and restaging. It changes management in up to 40% of cancer patients, most often by detecting distant metastases.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #79"
+    },
+    {
+      "day": 81,
+      "category": "Nuclear Medicine / PET",
+      "title": "Suspicious Focal FDG Uptake Sites",
+      "tip": "Focal FDG uptake in the uterus/adnexa of a postmenopausal woman, in the thyroid gland, or in the bowel is considered suspicious for malignancy until proven otherwise. Decreased FDG uptake after therapy correlates with histopathologic response and improved survival.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #80"
+    },
+    {
+      "day": 82,
+      "category": "Nuclear Medicine",
+      "title": "Causes of Increased Bone Scan Uptake",
+      "tip": "Any cause of increased bone turnover—primary bone tumors, metastases, osteoid osteoma, osteomyelitis, trauma, degenerative change, metabolic bone disease, or Paget's disease—causes increased uptake on bone scan or 18F-NaF PET.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #81"
+    },
+    {
+      "day": 83,
+      "category": "Nuclear Medicine",
+      "title": "What Causes a 'Superscan'?",
+      "tip": "A 'superscan' shows diffusely increased bone uptake (with absent renal/soft-tissue visualization) and is most commonly caused by widespread osseous metastases, metabolic bone disease, or widespread Paget's disease.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #82"
+    },
+    {
+      "day": 84,
+      "category": "Nuclear Medicine",
+      "title": "V/Q Scan Sign of Pulmonary Embolism",
+      "tip": "One or more wedge-shaped segmental or subsegmental perfusion defects unmatched to ventilation scan or chest radiograph findings are suspicious for pulmonary embolism (PE).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #83"
+    },
+    {
+      "day": 85,
+      "category": "Nuclear Medicine",
+      "title": "Hot vs. Cold Thyroid Nodules",
+      "tip": "Hot nodules on radioiodine thyroid scintigraphy are most often benign, whereas cold nodules may represent thyroid cancer.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #84"
+    },
+    {
+      "day": 86,
+      "category": "Nuclear Medicine",
+      "title": "Criteria for a Positive GI Bleeding Scan",
+      "tip": "A GI bleeding scan is positive when there is a focus of growing radiotracer activity that moves along the course of the bowel.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #85"
+    },
+    {
+      "day": 87,
+      "category": "Cardiac Nuclear Medicine",
+      "title": "Reversible vs. Fixed Defect on SMPI",
+      "tip": "A reversible stress perfusion defect implies coronary artery disease with ≥70% stenosis. A fixed (nonreversible) defect implies prior myocardial infarction scarring or chronically ischemic but viable hibernating myocardium.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #86"
+    },
+    {
+      "day": 88,
+      "category": "Neuro Nuclear Medicine",
+      "title": "Classic Alzheimer's FDG PET Pattern",
+      "tip": "Symmetric hypometabolism in the bilateral temporoparietal regions of the brain is a classic FDG PET finding in Alzheimer's disease.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #87"
+    },
+    {
+      "day": 89,
+      "category": "Neuro Nuclear Medicine",
+      "title": "Ictal vs. Interictal Seizure Foci",
+      "tip": "Seizure foci demonstrate increased perfusion/metabolism on ictal CBF and FDG PET scans, and decreased perfusion/metabolism on interictal scans.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #88"
+    },
+    {
+      "day": 90,
+      "category": "Nuclear Therapy",
+      "title": "Dose-Limiting Toxicity of Radiopharmaceuticals",
+      "tip": "The dose-limiting toxicity of most radiopharmaceutical therapies is bone marrow suppression.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #89"
+    },
+    {
+      "day": 91,
+      "category": "Pediatric Airway",
+      "title": "Acute Epiglottitis 'Thumb' Sign",
+      "tip": "A normal epiglottis is triangular or flat on lateral neck x-ray. A bulbous or thumblike epiglottis indicates acute epiglottitis, which is a medical emergency.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #90"
+    },
+    {
+      "day": 92,
+      "category": "Pediatric Airway",
+      "title": "Croup 'Steeple' Sign",
+      "tip": "Croup (acute laryngotracheobronchitis) shows symmetric subglottic narrowing on frontal neck radiograph, producing the classic 'steeple' sign from subglottic edema.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #91"
+    },
+    {
+      "day": 93,
+      "category": "Pediatric Cardiac",
+      "title": "Tetralogy of Fallot Four Features",
+      "tip": "Tetralogy of Fallot is the most common cyanotic congenital heart disease of childhood: right ventricular outflow tract obstruction, overriding aorta, VSD, and right ventricular hypertrophy.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #92"
+    },
+    {
+      "day": 94,
+      "category": "Cardiac CT",
+      "title": "Malignant Anomalous Coronary Course",
+      "tip": "An 'interarterial' (malignant) course of an anomalous coronary artery between the aortic root and pulmonary arterial trunk can cause extrinsic compression and sudden death.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #93"
+    },
+    {
+      "day": 95,
+      "category": "Pediatric GI",
+      "title": "Necrotizing Enterocolitis (NEC) Signs",
+      "tip": "NEC predominantly affects premature infants and presents with diffuse gaseous distention, asymmetric bowel gas, persistent focal dilation, ascites, pneumatosis intestinalis, portal venous gas, or pneumoperitoneum. Pneumoperitoneum means perforation and requires surgery.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #94"
+    },
+    {
+      "day": 96,
+      "category": "Pediatric Chest",
+      "title": "Coin in Esophagus vs. Trachea",
+      "tip": "On a frontal chest radiograph, an ingested coin in the esophagus appears en face (flat circle), whereas an aspirated coin in the trachea appears end-on (vertical line).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #95"
+    },
+    {
+      "day": 97,
+      "category": "Pediatric GU",
+      "title": "Weigert-Meyer Rule",
+      "tip": "In complete duplication of the kidney, the lower pole ureter inserts normally at the trigone, while the upper pole ureter inserts ectopically—medial and caudal to the lower pole insertion.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #96"
+    },
+    {
+      "day": 98,
+      "category": "Pediatric Oncology",
+      "title": "Common Pediatric Renal & Bone Tumors",
+      "tip": "Most common solid renal mass in infants: mesoblastic nephroma (fetal renal hamartoma). Most common childhood abdominal malignancy: Wilms tumor. Most common primary pediatric bone tumors: Ewing sarcoma and osteosarcoma.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #97"
+    },
+    {
+      "day": 99,
+      "category": "Pediatric MSK",
+      "title": "Elbow Ossification Mnemonic: CRITOE",
+      "tip": "Remember secondary elbow ossification order with CRITOE: Capitellum (1 yr), Radial head (3 yrs), Internal/medial epicondyle (5 yrs), Trochlea (7 yrs), Olecranon (9 yrs), External/lateral epicondyle (11 yrs).",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #98"
+    },
+    {
+      "day": 100,
+      "category": "Pediatric Trauma / NAT",
+      "title": "High-Specificity Signs of Child Abuse",
+      "tip": "Metaphyseal corner (bucket-handle) fractures have high specificity for child abuse. Posterior rib, scapular, spinous process, sternal, vertebral compression, complex skull fractures, multiple fractures of different ages, and interhemispheric/posterior fossa subdural hematomas are also highly suspicious.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #99"
+    },
+    {
+      "day": 101,
+      "category": "Medicolegal",
+      "title": "Top Reasons Radiologists Are Sued",
+      "tip": "Malpractice requires physician-patient relationship, breach of duty, adverse outcome/injury, and direct causality. Top reasons radiologists are sued: failure to diagnose, failure to communicate findings appropriately/timely, and failure to suggest the next appropriate procedure.",
+      "source": "Radiology Secrets Plus (4th Ed., 2017) - Secret #100"
+    }
+  ]
+}
