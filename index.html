@@ -8,8 +8,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="RadMate (Pro) — Radiology Learning Platform" />
   <meta property="og:description" content="Standalone Web &amp; PWA radiology learning platform offering MCQs, clinical tools, calculators, TNM staging, videos, and reporting resources." />
-  <meta property="og:url" content="https://radmate-auth.web.app/" />
-  <meta property="og:image" content="https://radmate-auth.web.app/icon-512.png" />
+  <meta property="og:url" content="https://drnaylinnaung20619-creator.github.io/radmate/" />
+  <meta property="og:image" content="https://drnaylinnaung20619-creator.github.io/radmate/icon-512.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RadMate (Pro) — Radiology Learning Platform" />
   <meta name="twitter:description" content="Standalone Web &amp; PWA radiology learning platform offering MCQs, clinical tools, calculators, TNM staging, videos, and reporting resources." />
@@ -10467,7 +10467,7 @@
     }
 
     function getAppShareUrl() {
-      return 'https://radmate-auth.web.app/';
+      return 'https://drnaylinnaung20619-creator.github.io/radmate/';
     }
 
     function openShareChoiceModal() {
@@ -10562,8 +10562,8 @@
 
     function getProfileShareUrl(name) {
       const base = (window.location && window.location.protocol && window.location.protocol.startsWith('http'))
-        ? (window.location.origin + '/')
-        : 'https://radmate-auth.web.app/';
+        ? (window.location.origin + window.location.pathname.replace(/[^/]*$/, ''))
+        : 'https://drnaylinnaung20619-creator.github.io/radmate/';
       return `${base}?profile=${encodeURIComponent(name || (state.user && state.user.name) || 'RadMate User')}`;
     }
 
@@ -10861,7 +10861,7 @@
         // Footer app URL
         ctx.fillStyle = '#e2e8f0';
         ctx.font = '600 22px system-ui, sans-serif';
-        ctx.fillText('Join on RadMate: https://radmate-auth.web.app', 68, 526);
+        ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
         ctx.fillText('v6.5.3', 915, 526);
@@ -10871,7 +10871,7 @@
           const file = new File([blob], 'RadMate_Profile_Card.png', { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try {
-              await navigator.share({ title: 'RadMate Profile', text: `${u.name} on RadMate — https://radmate-auth.web.app`, files: [file] });
+              await navigator.share({ title: 'RadMate Profile', text: `${u.name} on RadMate — https://drnaylinnaung20619-creator.github.io/radmate/`, files: [file] });
               return;
             } catch (e) {}
           }
@@ -11650,7 +11650,7 @@
     }
 
     // ==================== PWA MANIFEST, INSTALL & SHARE ====================
-    const RADMATE_PUBLIC_URL = 'https://radmate-auth.web.app';
+    const RADMATE_PUBLIC_URL = 'https://drnaylinnaung20619-creator.github.io/radmate/';
     window._deferredPwaPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -11701,7 +11701,7 @@
     })();
 
     function getShareableAppUrl() {
-      return window.location.protocol.startsWith('http') ? (window.location.origin + '/') : 'https://radmate-auth.web.app/';
+      return window.location.protocol.startsWith('http') ? (window.location.origin + window.location.pathname.replace(/[^/]*$/, '')) : 'https://drnaylinnaung20619-creator.github.io/radmate/';
     }
 
     function shareRadMateApp() {
@@ -16003,12 +16003,12 @@
 
   // -------- C. INSTALL GUIDE MODAL (Android / iPhone / Desktop) --------
   window.openInstallGuideModal = function() {
-    const _installQr = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent('https://radmate-auth.web.app');
+    const _installQr = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent('https://drnaylinnaung20619-creator.github.io/radmate/');
     openModal('📲 How to Install RadMate App', `
       <div class="space-y-3 text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-white border border-slate-200 text-center space-y-1.5">
           <img src="${_installQr}" alt="RadMate Install QR Code" class="w-32 h-32 mx-auto rounded-lg" />
-          <p class="text-[11px] font-bold text-slate-700">Scan to open <strong>radmate-auth.web.app</strong></p>
+          <p class="text-[11px] font-bold text-slate-700">Scan to open <strong>drnaylinnaung20619-creator.github.io/radmate</strong></p>
         </div>
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
           <p class="font-extrabold text-emerald-900">🤖 Android (Chrome)</p>
@@ -16020,7 +16020,7 @@
         </div>
         <div class="p-3 rounded-xl bg-violet-50 border border-violet-200">
           <p class="font-extrabold text-violet-900">💻 Windows / Mac (Chrome or Edge)</p>
-          <p class="text-slate-700 mt-1">1. Open <strong>radmate-auth.web.app</strong>.<br/>2. Click the <strong>Install icon (⊕)</strong> inside the address bar.<br/>3. Click <strong>Install</strong> to add RadMate as a desktop app.</p>
+          <p class="text-slate-700 mt-1">1. Open <strong>drnaylinnaung20619-creator.github.io/radmate</strong>.<br/>2. Click the <strong>Install icon (⊕)</strong> inside the address bar.<br/>3. Click <strong>Install</strong> to add RadMate as a desktop app.</p>
         </div>
       </div>
     `);
