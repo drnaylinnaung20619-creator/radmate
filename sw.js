@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radmate-pwa-v654n-r2';
+const CACHE_NAME = 'radmate-pwa-v654n-r3';
 const PRECACHE_URLS = [
   './',
   './index.html',

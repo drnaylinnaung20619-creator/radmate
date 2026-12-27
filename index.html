@@ -305,22 +305,14 @@
       border-color: #475569 !important;
     }
     html, body {
-      position: relative;
       width: 100%;
-      overflow-x: clip !important;
-      overflow-y: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-      max-width: 100vw !important;
-      overscroll-behavior: none !important;
-      overscroll-behavior-y: none !important;
-      overscroll-behavior-x: none !important;
-      touch-action: pan-y pinch-zoom;
+      max-width: 100vw;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
     }
     #app-shell, main, #tab-content-area {
-      max-width: 100vw !important;
-      overflow-x: clip !important;
-      overflow-y: visible !important;
-      touch-action: pan-y pinch-zoom;
+      max-width: 100%;
+      overflow: visible;
     }
     main, #tab-content, .glass-card { max-width: 100%; min-width: 0; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -547,8 +539,8 @@
   html, body {
     top: 0px !important;
     margin-top: 0px !important;
-    position: relative !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
   }
   #google_translate_element,
   .skiptranslate > iframe.goog-te-banner-frame {
@@ -563,7 +555,7 @@
 <style id="rm-v643-ui-center-fix">
   html, body {
     overflow-x: clip !important;
-    overflow-y: auto !important;
+    overflow-y: visible !important;
     max-width: 100vw !important;
   }
   main {
