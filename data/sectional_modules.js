@@ -1,0 +1,111 @@
+// RadMate v6.5.4n — Interactive Sectional Anatomy Modules
+// BP Segments, Couinaud Liver Segments, Thoracic (IASLC) & Cervical Lymph Nodes, CNS Arterial Territories
+// Bundled offline images in images/sectional/*.jpg — interactive pins with transparent labels + top Pearl note!
+window.SECTIONAL_ANATOMY_MODULES = [
+  {
+    id: 'sec_liver_couinaud',
+    isPocketAtlas: true,
+    isSectionalModule: true,
+    modality: 'CT',
+    section: 'Liver Segments (Couinaud)',
+    plane: 'Coronal',
+    bookPage: 'CT / MRI / USG',
+    title: 'Couinaud Liver Segments (I–VIII) — Hepatic & Portal Veins',
+    imageRx: 'images/sectional/liver_couinaud.jpg',
+    imageLbl: 'images/sectional/liver_couinaud.jpg',
+    hasVerifiedPins: true,
+    labels: [
+      { num: 1, name: 'Segment I (Caudate Lobe)', layer: 'soft', lblX: 48, lblY: 31, rxX: 48, rxY: 31, pearl: 'Posterior between IVC and ligamentum venosum. Has dual portal supply & drains directly into the IVC — often spared/hypertrophied in cirrhosis and Budd-Chiari syndrome.' },
+      { num: 2, name: 'Segment II (Left Lateral Superior)', layer: 'soft', lblX: 78, lblY: 30, rxX: 78, rxY: 30, pearl: 'Lateral to the falciform ligament / umbilical fissure and superior to the left portal vein plane.' },
+      { num: 3, name: 'Segment III (Left Lateral Inferior)', layer: 'soft', lblX: 75, lblY: 48, rxX: 75, rxY: 48, pearl: 'Lateral to the falciform ligament and inferior to the left portal vein plane. Commonly biopsied/visible on subcostal USG.' },
+      { num: 4, name: 'Segment IVa (Left Medial Superior)', layer: 'soft', lblX: 57, lblY: 32, rxX: 57, rxY: 32, pearl: 'Between middle hepatic vein (Cantlie’s line) and falciform ligament / left hepatic vein, superior to left portal vein.' },
+      { num: 5, name: 'Segment IVb (Left Medial Inferior)', layer: 'soft', lblX: 57, lblY: 54, rxX: 57, rxY: 54, pearl: 'Quadrate region adjacent to the gallbladder fossa & falciform ligament; inferior to portal vein plane.' },
+      { num: 6, name: 'Segment V (Right Anterior Inferior)', layer: 'soft', lblX: 36, lblY: 60, rxX: 36, rxY: 60, pearl: 'Between middle and right hepatic veins, inferior to right portal vein plane; sits directly adjacent to the gallbladder fossa.' },
+      { num: 7, name: 'Segment VI (Right Posterior Inferior)', layer: 'soft', lblX: 19, lblY: 67, rxX: 19, rxY: 67, pearl: 'Lateral/posterior to the right hepatic vein, inferior to right portal vein. Closest to right kidney (Hepatorenal / Morison pouch).' },
+      { num: 8, name: 'Segment VII (Right Posterior Superior)', layer: 'soft', lblX: 20, lblY: 38, rxX: 20, rxY: 38, pearl: 'Lateral/posterior to right hepatic vein, superior to right portal vein. Hardest to see anteriorly; check posterior subdiaphragmatic zone.' },
+      { num: 9, name: 'Segment VIII (Right Anterior Superior)', layer: 'soft', lblX: 36, lblY: 34, rxX: 36, rxY: 34, pearl: 'Between middle and right hepatic veins, superior to right portal vein. Forms the high dome of the right liver lobe.' },
+      { num: 10, name: 'IVC & Hepatic Veins (RHV/MHV/LHV)', layer: 'vessels', lblX: 48, lblY: 16, rxX: 48, rxY: 16, pearl: 'Vertical dividing planes! Middle hepatic vein marks Cantlie’s line (gallbladder fossa to IVC), separating functional Right vs Left liver.' },
+      { num: 11, name: 'Main Portal Vein Bifurcation', layer: 'vessels', lblX: 54, lblY: 74, rxX: 54, rxY: 74, pearl: 'Horizontal dividing plane! Splits superior segments (II, IVa, VII, VIII) from inferior segments (III, IVb, V, VI). Note: left PV runs slightly higher than right PV.' },
+      { num: 12, name: 'Gallbladder Fossa', layer: 'soft', lblX: 37, lblY: 73, rxX: 37, rxY: 73, pearl: 'Key anatomical landmark for Cantlie’s line (mid-GB fossa to IVC) separating Segment IVb (left) from Segment V (right).' }
+    ]
+  },
+  {
+    id: 'sec_bp_segments',
+    isPocketAtlas: true,
+    isSectionalModule: true,
+    modality: 'CT',
+    section: 'Bronchopulmonary Segments',
+    plane: 'Coronal',
+    bookPage: 'CT / CXR / SPECT',
+    title: 'Bronchopulmonary Segments — Right (10) & Left (8) Lung Zones',
+    imageRx: 'images/sectional/bp_segments.jpg',
+    imageLbl: 'images/sectional/bp_segments.jpg',
+    hasVerifiedPins: true,
+    labels: [
+      { num: 1, name: 'Trachea & Carina', layer: 'air', lblX: 50, lblY: 22, rxX: 50, rxY: 22, pearl: 'Trachea bifurcates into right and left main bronchi at the carina (T4–T5 / sternal angle). Right main bronchus is wider, shorter, and more vertical.' },
+      { num: 2, name: 'RUL Apical (S1)', layer: 'air', lblX: 35, lblY: 20, rxX: 35, rxY: 20, pearl: 'Forms the right lung apex above the clavicle on CXR and at the thoracic inlet on axial CT.' },
+      { num: 3, name: 'RUL Posterior (S2)', layer: 'air', lblX: 28, lblY: 32, rxX: 28, rxY: 32, pearl: 'Classic site for aspiration pneumonia in supine patients and post-primary reactivation TB.' },
+      { num: 4, name: 'RUL Anterior (S3)', layer: 'air', lblX: 40, lblY: 34, rxX: 40, rxY: 34, pearl: 'Borders the minor (horizontal) fissure inferiorly and right anterior chest wall.' },
+      { num: 5, name: 'RML Lateral (S4) & Medial (S5)', layer: 'air', lblX: 30, lblY: 48, rxX: 30, rxY: 48, pearl: 'Right middle lobe borders the RIGHT heart border (Silhouette sign!). S4 is lateral, S5 is medial abutting the right atrium.' },
+      { num: 6, name: 'RLL Superior (S6)', layer: 'air', lblX: 20, lblY: 60, rxX: 20, rxY: 60, pearl: 'Apical/superior segment of the lower lobe — classic site for supine aspiration & extends quite superiorly behind the oblique fissure.' },
+      { num: 7, name: 'RLL Lateral Basal (S9)', layer: 'air', lblX: 18, lblY: 79, rxX: 18, rxY: 79, pearl: 'Projects into the lateral right costophrenic angle on frontal chest radiograph.' },
+      { num: 8, name: 'RLL Anterior / Medial Basal (S7/S8)', layer: 'air', lblX: 33, lblY: 72, rxX: 33, rxY: 72, pearl: 'RLL S7 (medial basal/cardiac) is unique to the right lung and absent as a separate segment on the left.' },
+      { num: 9, name: 'LUL Apicoposterior (S1+2)', layer: 'air', lblX: 65, lblY: 22, rxX: 65, rxY: 22, pearl: 'On the left, apical (1) and posterior (2) share a common segmental bronchus (LB1+2), forming the left lung apex.' },
+      { num: 10, name: 'LUL Anterior (S3)', layer: 'air', lblX: 74, lblY: 34, rxX: 74, rxY: 34, pearl: 'Anterior upper lobe territory above the lingula on the left side.' },
+      { num: 11, name: 'Lingula — Superior (S4) & Inferior (S5)', layer: 'air', lblX: 76, lblY: 49, rxX: 76, rxY: 49, pearl: 'Left counterpart of the right middle lobe! Borders the LEFT heart border (loss of left heart border = lingular silhouette sign).' },
+      { num: 12, name: 'LLL Anteromedial Basal (S7+8)', layer: 'air', lblX: 67, lblY: 72, rxX: 67, rxY: 72, pearl: 'On the left, anterior & medial basal share one bronchus (S7+8). Total left lung segments = 8 (vs 10 on right).' },
+      { num: 13, name: 'LLL Posterior / Lateral Basal (S9/S10)', layer: 'air', lblX: 82, lblY: 78, rxX: 82, rxY: 78, pearl: 'Fills the deep posterior and lateral costophrenic sulci behind the left hemidiaphragm.' }
+    ]
+  },
+  {
+    id: 'sec_lymph_nodes',
+    isPocketAtlas: true,
+    isSectionalModule: true,
+    modality: 'CT',
+    section: 'Lymph Node Regions (IASLC + Neck)',
+    plane: 'Coronal',
+    bookPage: 'CT / PET-CT / USG',
+    title: 'Cervical Levels (I–VI) & Thoracic IASLC Stations (1–14)',
+    imageRx: 'images/sectional/lymph_nodes_map.jpg',
+    imageLbl: 'images/sectional/lymph_nodes_map.jpg',
+    hasVerifiedPins: true,
+    labels: [
+      { num: 1, name: 'Level I — Submental (Ia) & Submandibular (Ib)', layer: 'soft', lblX: 54, lblY: 16, rxX: 54, rxY: 16, pearl: 'Drains oral cavity, anterior nasal cavity, mid-face & submandibular gland. Ia is midline between anterior bellies of digastric.' },
+      { num: 2, name: 'Level II — Upper Jugular Chain', layer: 'soft', lblX: 43, lblY: 22, rxX: 43, rxY: 22, pearl: 'From skull base to inferior border of hyoid bone. Classic site for oropharyngeal, tonsillar, base of tongue & nasopharyngeal metastasis.' },
+      { num: 3, name: 'Level III — Mid Jugular Chain', layer: 'soft', lblX: 44, lblY: 30, rxX: 44, rxY: 30, pearl: 'Between inferior border of hyoid bone and inferior border of cricoid cartilage along internal jugular vein.' },
+      { num: 4, name: 'Level IV — Lower Jugular / Medial Supraclavicular', layer: 'soft', lblX: 43, lblY: 37, rxX: 43, rxY: 37, pearl: 'From cricoid to clavicle. Drains hypopharynx, larynx, thyroid & cervical esophagus (left IV = Virchow node for GI malignancy!).' },
+      { num: 5, name: 'Level V — Posterior Triangle', layer: 'soft', lblX: 60, lblY: 32, rxX: 60, rxY: 32, pearl: 'Posterior to sternocleidomastoid muscle & anterior to trapezius. Strongly associated with nasopharyngeal carcinoma (NPC).' },
+      { num: 6, name: 'Level VI — Anterior Central Compartment', layer: 'soft', lblX: 50, lblY: 36, rxX: 50, rxY: 36, pearl: 'Between medial borders of both common carotid arteries (prelaryngeal/Delphian, pretracheal, paratracheal). Key nodal station for thyroid cancer.' },
+      { num: 7, name: 'IASLC Station 1 — Low Cervical / Sternal Notch', layer: 'soft', lblX: 37, lblY: 39, rxX: 37, rxY: 39, pearl: 'From lower border of cricoid to clavicles/manubrium. Midline of trachea divides 1R from 1L (N3 if contralateral in lung cancer!).' },
+      { num: 8, name: 'IASLC Stations 2/4R — Right Paratracheal', layer: 'soft', lblX: 47, lblY: 52, rxX: 47, rxY: 52, pearl: '2R/4R extend to the LEFT lateral border of the trachea (remember: tracheal midline does NOT separate R/L here—the left tracheal wall does!).' },
+      { num: 9, name: 'IASLC Stations 2/4L — Left Paratracheal', layer: 'soft', lblX: 53, lblY: 52, rxX: 53, rxY: 52, pearl: 'Located strictly lateral to the left lateral border of the trachea, from superior border of aortic arch to upper rim of left main PA.' },
+      { num: 10, name: 'IASLC Station 5 — Subaortic (AP Window)', layer: 'soft', lblX: 56, lblY: 58, rxX: 56, rxY: 58, pearl: 'Located in the aortopulmonary window lateral to ligamentum arteriosum; enlargement can compress the left recurrent laryngeal nerve (hoarseness).' },
+      { num: 11, name: 'IASLC Station 7 — Subcarinal', layer: 'soft', lblX: 50, lblY: 62, rxX: 50, rxY: 62, pearl: 'Directly beneath the tracheal carina. Normal short-axis cutoff < 10 mm on CT (slightly up to 12 mm occasionally in subcarinal location).' },
+      { num: 12, name: 'IASLC Stations 10–14 — Hilar & Lobar', layer: 'soft', lblX: 41, lblY: 67, rxX: 41, rxY: 67, pearl: 'Station 10 (hilar), 11 (interlobar), 12 (lobar), 13 (segmental), 14 (subsegmental). Ipsilateral = N1; contralateral = N3.' },
+      { num: 13, name: 'IASLC Station 8/9 — Paraesophageal / Pulm Ligament', layer: 'soft', lblX: 53, lblY: 77, rxX: 53, rxY: 77, pearl: 'Below the carina adjacent to the esophagus (8) or within the inferior pulmonary ligaments (9).' }
+    ]
+  },
+  {
+    id: 'sec_cns_blood',
+    isPocketAtlas: true,
+    isSectionalModule: true,
+    modality: 'MRI',
+    section: 'CNS Blood Supply (Territories)',
+    plane: 'Axial',
+    bookPage: 'CT / MRI DWI / MRA',
+    title: 'CNS Arterial Territories — ACA, MCA, PCA & Deep Perforators',
+    imageRx: 'images/sectional/cns_territories.jpg',
+    imageLbl: 'images/sectional/cns_territories.jpg',
+    hasVerifiedPins: true,
+    labels: [
+      { num: 1, name: 'Anterior Cerebral Artery (ACA) Territory', layer: 'vessels', lblX: 50, lblY: 18, rxX: 50, rxY: 18, pearl: 'Supplies medial frontal & parietal lobes and anterior corpus callosum. Infarct causes contralateral LOWER limb weakness/sensory loss.' },
+      { num: 2, name: 'Middle Cerebral Artery (MCA) Territory (Right)', layer: 'vessels', lblX: 33, lblY: 45, rxX: 33, rxY: 45, pearl: 'Supplies most of lateral cerebral convexity (frontal, parietal, temporal). Infarct causes contralateral face/arm weakness > leg, gaze deviation & neglect.' },
+      { num: 3, name: 'Middle Cerebral Artery (MCA) Territory (Left)', layer: 'vessels', lblX: 67, lblY: 45, rxX: 67, rxY: 45, pearl: 'Dominant hemisphere MCA infarct classically produces aphasia (Broca/Wernicke/global) plus contralateral face/arm hemiparesis.' },
+      { num: 4, name: 'Deep Perforators (Lenticulostriate / Thalamoperf.)', layer: 'vessels', lblX: 43, lblY: 49, rxX: 43, rxY: 49, pearl: 'Supplies basal ganglia, internal capsule & thalamus. Common site for hypertensive lacunar infarcts & basal ganglia hemorrhage.' },
+      { num: 5, name: 'Posterior Cerebral Artery (PCA) Territory', layer: 'vessels', lblX: 50, lblY: 79, rxX: 50, rxY: 79, pearl: 'Supplies occipital lobe, inferomedial temporal lobe & splenium. Infarct causes contralateral homonymous hemianopia (often with macular sparing).' },
+      { num: 6, name: 'ACA / MCA Watershed Borderzone', layer: 'nerve', lblX: 39, lblY: 26, rxX: 39, rxY: 26, pearl: 'Cortical borderzone between ACA & MCA — classic site for "string-of-pearls" / watershed infarcts in severe hypotension or carotid stenosis.' },
+      { num: 7, name: 'MCA / PCA Watershed Borderzone', layer: 'nerve', lblX: 69, lblY: 66, rxX: 69, rxY: 66, pearl: 'Posterior borderzone vulnerable to global hypoperfusion; can present with visual-spatial deficits & Balint syndrome if bilateral.' },
+      { num: 8, name: 'Thalamus & Splenium (PCA Perforators)', layer: 'vessels', lblX: 56, lblY: 54, rxX: 56, rxY: 54, pearl: 'Bilateral thalamic infarcts suggest occlusion of the Artery of Percheron (rare single trunk arising from P1 segment of PCA).' }
+    ]
+  }
+];

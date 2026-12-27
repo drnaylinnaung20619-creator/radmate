@@ -1,6 +1,6 @@
 {
-  "version": "6.5.4m",
+  "version": "6.5.4n",
   "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4m",
-  "notes": "Deduplicated Grainger (952 -> 476) & Dacie (1000 -> 500) MCQs in Auto Answer Mode by skipping duplicate gr_*/dc_* copies from external Firestore files when UNIFIED_MCQS already contains ga_*/aq_*; added normalized content-key deduplication for both MCQs and SBAs. Includes all v6.5.4l-e fixes."
+  "name": "RadMate (Pro) v6.5.4n",
+  "notes": "Fixed Workmate vertical scrolling (overflow-x: clip), fully removed JS pull-down-to-refresh gesture, added Hollow Organs/Ducts/Vessels Calculator with Radiology pearls/references + Full-Screen Back/Close/Reset controls, added Reset/Full-Screen to USG Organ Volume Calculator, added interactive BP Segments, Couinaud Liver Segments, Lymph Node Regions & CNS Blood Supply modules to Sectional Anatomy, made Radiographic Anatomy labels transparent with crisp outlined text & larger viewer images, and fixed drifted Pocket Atlas schematic pins & white margins (moeller_89, moeller_189). Includes all v6.5.4m-e fixes."
 }

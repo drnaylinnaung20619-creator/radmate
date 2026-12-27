@@ -387,6 +387,10 @@
           <div>
             <h3 style="margin:0;font-size:15px;font-weight:900;color:#0f172a;">📏 Organ Volume &amp; Reference Calculator (USG)</h3>
             <p style="margin:2px 0 0;font-size:11px;color:#475569;">Adult / Pediatric • Male / Female • Organomegaly Grading &amp; Radiology Facts</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <button type="button" id="ov-btn-reset" style="padding:4px 10px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:11px;font-weight:800;cursor:pointer;">↺ Reset</button>
+              <button type="button" id="ov-btn-full" style="padding:4px 10px;border-radius:9px;border:none;background:#0d9488;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">⛶ Full Screen</button>
+            </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
             <select id="ov-age-group" style="padding:5px 8px;border-radius:9px;border:1px solid #cbd5e1;font-size:11.5px;font-weight:800;background:#fff;color:#0f172a;">
@@ -461,6 +465,21 @@
     });
     const cb = root.querySelector('#ov-copy-btn');
     if (cb) cb.onclick = () => copyText(spec.reportText);
+    const rb = root.querySelector('#ov-btn-reset');
+    if (rb) rb.onclick = () => {
+      st.vals = {};
+      renderOrganVolumeCalc();
+      if (typeof showToast === 'function') showToast('↺ Organ Volume values reset!', 'info');
+    };
+    const fb = root.querySelector('#ov-btn-full');
+    if (fb) fb.onclick = () => {
+      if (typeof window.rmOpenCalcFullscreen === 'function') {
+        window.rmOpenCalcFullscreen('rm-organ-vol-calc-root', 'Organ Volume & Reference Calculator (USG)', () => {
+          st.vals = {};
+          renderOrganVolumeCalc();
+        });
+      }
+    };
   }
 
   function copyText(t) {

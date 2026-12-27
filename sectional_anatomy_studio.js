@@ -4,7 +4,7 @@
   const STORE_KEY = 'rm_sectional_anatomy_atlas_v1';
   const PA_PINS_KEY = 'rm_pocket_atlas_custom_pins_v1';
   const ADMIN_EMAIL = 'dr.naylinnaung20619@gmail.com';
-  const IMG_CACHE_V = '?v=652r8';
+  const IMG_CACHE_V = '?v=654n';
 
   const MODALITIES = ['XR', 'Special XR', 'USG', 'Color Doppler', 'Mammogram', 'CT', 'MRI', 'Normal Anatomy'];
   const PLANES = ['All', 'AP', 'PA', 'Lateral', 'Oblique', 'Axial', 'Coronal', 'Sagittal'];
@@ -108,13 +108,15 @@
 
   function getCombinedAtlas() {
     const custom = loadCustomAtlas();
+    const secMods = Array.isArray(window.SECTIONAL_ANATOMY_MODULES) ? window.SECTIONAL_ANATOMY_MODULES : [];
     const pa = Array.isArray(window.RADMATE_POCKET_ATLAS_ANATOMY) ? window.RADMATE_POCKET_ATLAS_ANATOMY : [];
-    const paMapped = pa.map(v => ({
+    const paMapped = [...secMods, ...pa].map(v => ({
       id: v.id,
       modality: v.modality || 'XR',
       plane: v.plane || 'Standard',
       section: v.section || 'Pocket Atlas',
       title: v.title,
+      isSectionalModule: !!v.isSectionalModule,
       bookPage: v.bookPage,
       source: v.source || 'Pocket Atlas of Radiographic Anatomy (Moeller & Reif, 3rd Ed.)',
       image: (v.imageLbl || v.imageRx || '') + ((v.imageLbl || v.imageRx) ? IMG_CACHE_V : ''),
@@ -211,7 +213,8 @@
           <div style="font-size:11px;color:#94a3b8;margin-top:4px;">${isAdmin ? 'Click <strong>➕ Upload Slice</strong> below to add an anonymized image &amp; tap-to-label pins.' : 'Select XR or Special XR to browse the Pocket Atlas!'}</div>
         </div>`;
       } else if (slice.isPocketAtlas) {
-        if (mode === 'radiograph' || mode === 'quiz') mode = 'dual';
+        if (slice.isSectionalModule && mode === 'dual') mode = 'schematic';
+        if (!slice.isSectionalModule && (mode === 'radiograph' || mode === 'quiz')) mode = 'dual';
         const showRx = (mode === 'dual');
         const showLbl = (mode === 'schematic' || mode === 'dual');
         const filteredLabels = (slice.labels || []).filter(lb => selLayer === 'all' || lb.layer === selLayer);
@@ -235,7 +238,7 @@
                 : 'left:calc(100% + 8px);top:50%;transform:translateY(-50%);';
               items.push(`<div data-pa-pin="${lb.num}" class="sa-pa-pin-dot" title="#${lb.num} ${escHtml(lb.name)}" style="position:absolute;left:${lb.lblX}%;top:${lb.lblY}%;transform:translate(-50%,-50%);z-index:${isAct?35:20};cursor:pointer;">
                 <div style="width:${isAct?24:19}px;height:${isAct?24:19}px;border-radius:999px;background:${isAct?col:'rgba(15,23,42,0.82)'};color:${isAct?'#0f172a':'#fff'};font-weight:900;font-size:${isAct?11.5:9.5}px;border:2px solid ${isAct?'#fff':col};display:flex;align-items:center;justify-content:center;box-shadow:0 0 ${isAct?16:6}px ${col};transition:all 0.15s ease;">${lb.num}</div>
-                ${isAct ? `<div style="position:absolute;${popStyle}background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:2px solid ${col};color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:9px;max-width:190px;min-width:96px;white-space:normal;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,0.95),0 0 6px rgba(0,0,0,0.85);box-shadow:0 6px 18px rgba(0,0,0,0.55);pointer-events:none;z-index:40;">#${lb.num} ${escHtml(lb.name)}</div>` : ''}
+                ${isAct ? `<div style="position:absolute;${popStyle}background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;color:#ffffff;font-size:12px;font-weight:900;padding:2px 4px;border-radius:6px;max-width:210px;min-width:96px;white-space:normal;line-height:1.22;text-shadow:0 0 3px #000,0 0 6px #000,0 0 10px #000,1px 1px 2px #000,-1px -1px 2px #000,1px -1px 2px #000,-1px 1px 2px #000;box-shadow:none;pointer-events:none;z-index:40;">#${lb.num} ${escHtml(lb.name)}</div>` : ''}
               </div>`);
             });
           } else if (side === 'rx' && hasVer && activeLabel && activeLabel.rxX != null && activeLabel.rxY != null) {
@@ -255,7 +258,7 @@
               const isAct = (activeLabelNum === num);
               items.push(`<div data-pa-pin="${num}" class="sa-pa-pin-dot" style="position:absolute;left:${pos.x}%;top:${pos.y}%;transform:translate(-50%,-50%);z-index:${isAct?30:18};cursor:pointer;">
                 <div style="width:${isAct?26:20}px;height:${isAct?26:20}px;border-radius:999px;background:${col};color:#0f172a;font-weight:900;font-size:${isAct?12:10}px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 ${isAct?18:8}px ${col};">${num}</div>
-                ${isAct ? `<div style="position:absolute;left:50%;top:-28px;transform:translateX(-50%);background:rgba(15,23,42,0.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1.5px solid ${col};color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:7px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,0.95);box-shadow:0 4px 14px rgba(0,0,0,0.45);pointer-events:none;">#${num} ${escHtml(lb.name)}</div>` : ''}
+                ${isAct ? `<div style="position:absolute;left:50%;top:-28px;transform:translateX(-50%);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;color:#ffffff;font-size:11.5px;font-weight:900;padding:1px 4px;white-space:nowrap;text-shadow:0 0 3px #000,0 0 6px #000,1px 1px 2px #000,-1px -1px 2px #000,1px -1px 2px #000,-1px 1px 2px #000;box-shadow:none;pointer-events:none;">#${num} ${escHtml(lb.name)}</div>` : ''}
               </div>`);
             });
           }
@@ -298,14 +301,14 @@
           : 'display:flex;justify-content:center;';
 
         const imgZoomStyle = `transform:scale(${zoom});transform-origin:center center;transition:transform 0.18s ease;`;
-        const maxImgH = (mode === 'dual') ? '68vh' : '76vh';
+        const maxImgH = (mode === 'dual') ? '78vh' : '84vh';
 
         const rxImgHtml = (showRx && slice.imageRx)
           ? `<div style="background:#000;border-radius:14px;border:1.5px solid #334155;padding:6px;overflow:auto;width:100%;">
               <div style="font-size:10px;font-weight:800;color:#94a3b8;text-align:center;margin-bottom:4px;">📷 Radiograph (Image Only)</div>
               <div style="display:flex;justify-content:center;align-items:center;min-height:300px;">
                 <div class="sa-tap-stage" data-side="rx" style="position:relative;display:inline-block;cursor:crosshair;${imgZoomStyle}">
-                  <img src="${slice.imageRx}" alt="${escHtml(slice.title)} Radiograph" style="max-height:${maxImgH};max-width:100%;width:auto;object-fit:contain;border-radius:8px;display:block;" />
+                  <img src="${slice.imageRx}" alt="${escHtml(slice.title)} Radiograph" style="max-height:${maxImgH};width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:8px;display:block;" />
                   ${pinOverlayFor('rx')}
                 </div>
               </div>
@@ -316,7 +319,7 @@
               <div style="font-size:10px;font-weight:800;color:#0f172a;text-align:center;margin-bottom:4px;">🗺️ Schematic Diagram (Tap any number to reveal)</div>
               <div style="display:flex;justify-content:center;align-items:center;min-height:300px;">
                 <div class="sa-tap-stage" data-side="lbl" style="position:relative;display:inline-block;cursor:crosshair;${imgZoomStyle}">
-                  <img src="${slice.imageLbl}" alt="${escHtml(slice.title)} Schematic" style="max-height:${maxImgH};max-width:100%;width:auto;object-fit:contain;border-radius:8px;display:block;" />
+                  <img src="${slice.imageLbl}" alt="${escHtml(slice.title)} Schematic" style="max-height:${maxImgH};width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:8px;display:block;" />
                   ${pinOverlayFor('lbl')}
                 </div>
               </div>
@@ -439,7 +442,7 @@
       }
 
       ov.innerHTML = `
-        <div style="background:linear-gradient(170deg,#020617,#0f172a);border:2px solid #1e293b;border-radius:20px;max-width:1120px;width:98vw;max-height:96vh;overflow-y:auto;padding:12px 14px;box-shadow:0 24px 64px rgba(0,0,0,0.75);">
+        <div style="background:linear-gradient(170deg,#020617,#0f172a);border:2px solid #1e293b;border-radius:20px;max-width:1360px;width:99vw;max-height:97vh;overflow-y:auto;padding:10px 12px;box-shadow:0 24px 64px rgba(0,0,0,0.75);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
             <div>
               <h3 style="margin:0;font-size:15.5px;font-weight:900;color:#67e8f9;">🧠 Interactive Anatomy Studio</h3>
@@ -448,6 +451,12 @@
             <button id="sa-close" style="border:none;background:#1e293b;color:#fff;border-radius:10px;padding:6px 11px;font-weight:900;cursor:pointer;">✕</button>
           </div>
           <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:5px;">${modBtns}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">
+            <button type="button" data-sec-jump="sec_bp_segments" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #0ea5e9;background:#082f49;color:#bae6fd;font-size:10.5px;font-weight:800;cursor:pointer;">🫁 BP Segments</button>
+            <button type="button" data-sec-jump="sec_liver_couinaud" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #14b8a6;background:#042f2e;color:#99f6e4;font-size:10.5px;font-weight:800;cursor:pointer;">🫀 Liver Segments</button>
+            <button type="button" data-sec-jump="sec_lymph_nodes" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #a855f7;background:#2e1065;color:#e9d5ff;font-size:10.5px;font-weight:800;cursor:pointer;">🟣 Lymph Nodes</button>
+            <button type="button" data-sec-jump="sec_cns_blood" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #f59e0b;background:#451a03;color:#fde68a;font-size:10.5px;font-weight:800;cursor:pointer;">🧠 CNS Blood Supply</button>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
             <select id="sa-section-sel" style="padding:4px 9px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:11px;font-weight:700;">${secOpts}</select>
             <select id="sa-plane-sel" style="padding:4px 9px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:11px;font-weight:700;">${planeOpts}</select>
@@ -467,6 +476,25 @@
       `;
 
       document.getElementById('sa-close').onclick = (e) => { e.stopPropagation(); ov.remove(); };
+      ov.querySelectorAll('.sa-sec-jump').forEach(btn => {
+        btn.onclick = () => {
+          const tid = btn.dataset.secJump;
+          const target = getCombinedAtlas().find(x => x.id === tid);
+          if (target) {
+            selMod = target.modality || 'CT';
+            selSection = target.section || 'All';
+            selPlane = 'All';
+            searchQ = '';
+            onlyPinned = false;
+            mode = 'schematic';
+            sliceIdx = 0;
+            activeLabelNum = null;
+            tapMarker = null;
+            revealedNums = new Set();
+            render();
+          }
+        };
+      });
       const pinOnlyBtn = document.getElementById('sa-pinned-only');
       if (pinOnlyBtn) pinOnlyBtn.onclick = () => {
         onlyPinned = !onlyPinned;
