@@ -304,7 +304,18 @@
       color: #f8fafc !important;
       border-color: #475569 !important;
     }
-    html, body { overflow-x: hidden !important; max-width: 100vw !important; overscroll-behavior-x: none; }
+    html, body {
+      position: relative;
+      width: 100%;
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+    }
+    #app-shell, main, #tab-content-area {
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+    }
     main, #tab-content, .glass-card { max-width: 100%; min-width: 0; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
@@ -1066,8 +1077,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.4b',
-        latestVersion: 'v6.5.4b',
+        appVersion: 'v6.5.4c',
+        latestVersion: 'v6.5.4c',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -6581,6 +6592,7 @@
           { id: 'msk', label: isMm ? '🦴 အရိုးနှင့် အဆစ်' : '🦴 MSK & Spine' }
         ];
         const items = RAD_CLASSIFICATIONS.filter(c => (regFilter === 'all' || c.region === regFilter) && (!qFilter || c.name.toLowerCase().includes(qFilter) || c.summary.toLowerCase().includes(qFilter)));
+        window._rmLastClassItems = items;
         body = `
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -6639,9 +6651,12 @@
           </div>
 
             <div class="space-y-2 text-xs">
-              ${items.length ? items.map(c => `
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-med-300 transition space-y-2">
-                  <div class="font-extrabold text-navy-900 text-xs sm:text-sm">${c.name}</div>
+              ${items.length ? items.map((c, ci) => `
+                <div onclick="window._rmOpenClassificationCalc(${ci})" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-med-500 hover:shadow-md transition space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-extrabold text-navy-900 text-xs sm:text-sm">${c.name}</div>
+                    <span class="shrink-0 px-2.5 py-1 rounded-full bg-med-600 text-white text-[10px] font-bold shadow-xs">🧮 Calculate</span>
+                  </div>
                   <div class="text-slate-600 leading-relaxed text-xs">${c.summary}</div>
                   ${typeof renderClassificationDiagram === 'function' ? renderClassificationDiagram(c.name) : ''}
                 </div>
@@ -9099,7 +9114,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4b'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4c'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -10974,7 +10989,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.4b', 915, 526);
+        ctx.fillText('v6.5.4c', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12391,7 +12406,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4b', latestVersion: 'v6.5.4b', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4c', latestVersion: 'v6.5.4c', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12422,7 +12437,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.4b';
+    window.RADMATE_APP_VERSION = 'v6.5.4c';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12482,7 +12497,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4b'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4c'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -14127,7 +14142,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4b'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4c'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14869,7 +14884,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.4b';
+    const LIVE_VER = 'v6.5.4c';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15196,8 +15211,8 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.4b';
-  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4b'; state.appMeta.currentVersion = 'v6.5.4b'; } } catch (_) {}
+  window.RADMATE_LIVE_VERSION = 'v6.5.4c';
+  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4c'; state.appMeta.currentVersion = 'v6.5.4c'; } } catch (_) {}
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -18373,8 +18388,148 @@ function _renderBontStudyModal() {
   <script src="auto_quiz_mode.js?v=653r3"></script>
   <script src="radmate_economy_and_admin_tools.js?v=646"></script>
   <script src="radmate_admin_sync.js?v=654b"></script>
-  <script src="sectional_anatomy_studio.js?v=6.5.3r39"></script>
+  <script src="sectional_anatomy_studio.js?v=6.5.4c"></script>
 <script src="firebase_auth_bridge.js"></script>
 <script src="content_protection.js?v=6.5.3r39"></script>
+<script id="rm-v654c-upgrades">
+(function () {
+  // Prevent accidental pinch-zoom drift on phone/tablet outside scrollable media stages
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1) {
+      const target = e.target;
+      if (target && target.closest && target.closest('.sa-tap-stage, #rm-sec-anat-modal')) return;
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  window._rmCopyCalcReport = function (text) {
+    try {
+      navigator.clipboard.writeText(text);
+      if (typeof showToast === 'function') showToast('📋 Report line copied!', 'success');
+    } catch (_) {
+      if (typeof showToast === 'function') showToast('Copied: ' + text, 'info');
+    }
+  };
+
+  function openTiradsCalc(title) {
+    const groups = [
+      { id: 'comp', label: 'Composition', opts: [['Cystic / almost completely cystic (0)', 0], ['Spongiform (0)', 0], ['Mixed cystic & solid (1)', 1], ['Solid or almost completely solid (2)', 2]] },
+      { id: 'echo', label: 'Echogenicity', opts: [['Anechoic (0)', 0], ['Hyperechoic or isoechoic (1)', 1], ['Hypoechoic (2)', 2], ['Very hypoechoic (3)', 3]] },
+      { id: 'shape', label: 'Shape', opts: [['Wider-than-tall (0)', 0], ['Taller-than-wide (3)', 3]] },
+      { id: 'margin', label: 'Margin', opts: [['Smooth / ill-defined (0)', 0], ['Lobulated or irregular (2)', 2], ['Extra-thyroidal extension (3)', 3]] }
+    ];
+    const foci = [['Punctate echogenic foci', 3], ['Peripheral (rim) calcifications', 2], ['Macrocalcifications', 1]];
+    const update = () => {
+      let pts = 0;
+      groups.forEach(g => { const el = document.getElementById('tr-' + g.id); if (el) pts += Number(el.value) || 0; });
+      foci.forEach((_, i) => { const el = document.getElementById('tr-f-' + i); if (el && el.checked) pts += Number(el.value) || 0; });
+      let tr = 'TR1 (Benign — 0 pts)', rec = 'No FNA required.';
+      if (pts >= 7) { tr = `TR5 (Highly Suspicious — ${pts} pts)`; rec = 'FNA if ≥ 1.0 cm; follow if ≥ 0.5 cm.'; }
+      else if (pts >= 4) { tr = `TR4 (Moderately Suspicious — ${pts} pts)`; rec = 'FNA if ≥ 1.5 cm; follow if ≥ 1.0 cm.'; }
+      else if (pts === 3) { tr = `TR3 (Mildly Suspicious — ${pts} pts)`; rec = 'FNA if ≥ 2.5 cm; follow if ≥ 1.5 cm.'; }
+      else if (pts === 2) { tr = `TR2 (Not Suspicious — ${pts} pts)`; rec = 'No FNA required.'; }
+      const out = document.getElementById('tr-out');
+      const rep = document.getElementById('tr-rep');
+      if (out) out.textContent = tr;
+      if (rep) rep.textContent = rec;
+      window._rmLastCalcLine = `${title}: ${tr}. ${rec}`;
+    };
+    window._rmUpdateTirads = update;
+    openModal('🧮 ' + title, `
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-med-50 border border-med-200 text-center">
+          <div id="tr-out" class="text-sm font-black text-med-800">TR1 (Benign — 0 pts)</div>
+          <div id="tr-rep" class="text-[11px] text-slate-600 mt-0.5">No FNA required.</div>
+        </div>
+        ${groups.map(g => `<div><label class="block font-bold text-slate-700 mb-1">${g.label}</label><select id="tr-${g.id}" onchange="window._rmUpdateTirads()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-white">${g.opts.map(o => `<option value="${o[1]}">${o[0]}</option>`).join('')}</select></div>`).join('')}
+        <div><label class="block font-bold text-slate-700 mb-1">Echogenic Foci (check all present)</label>
+          <div class="space-y-1">${foci.map((f, i) => `<label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer"><input id="tr-f-${i}" type="checkbox" value="${f[1]}" onchange="window._rmUpdateTirads()" class="accent-med-600" /><span>${f[0]} (+${f[1]} pts)</span></label>`).join('')}</div>
+        </div>
+        <button type="button" onclick="window._rmCopyCalcReport(window._rmLastCalcLine || '')" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">📋 Copy Report Summary</button>
+      </div>
+    `);
+    setTimeout(update, 0);
+  }
+
+  function openAspectsCalc(title) {
+    const zones = ['Caudate (C)', 'Lentiform (L)', 'Internal Capsule (IC)', 'Insula (I)', 'M1 (Anterior MCA)', 'M2 (Lateral to Insula)', 'M3 (Posterior MCA)', 'M4 (Anterior superior)', 'M5 (Lateral superior)', 'M6 (Posterior superior)'];
+    const update = () => {
+      let early = 0;
+      zones.forEach((_, i) => { const el = document.getElementById('asp-' + i); if (el && el.checked) early++; });
+      const score = 10 - early;
+      const interp = score <= 7 ? 'Larger infarct core (ASPECTS ≤7) — higher hemorrhagic risk.' : 'Small early ischemic change (ASPECTS 8–10).';
+      const out = document.getElementById('asp-out');
+      const rep = document.getElementById('asp-rep');
+      if (out) out.textContent = `ASPECTS Score: ${score} / 10`;
+      if (rep) rep.textContent = interp;
+      window._rmLastCalcLine = `${title}: ${score}/10 (${early} region(s) involved). ${interp}`;
+    };
+    window._rmUpdateAspects = update;
+    openModal('🧮 ' + title, `
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-med-50 border border-med-200 text-center">
+          <div id="asp-out" class="text-sm font-black text-med-800">ASPECTS Score: 10 / 10</div>
+          <div id="asp-rep" class="text-[11px] text-slate-600 mt-0.5">Select affected MCA territories below.</div>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">${zones.map((z, i) => `<label class="flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer"><input id="asp-${i}" type="checkbox" onchange="window._rmUpdateAspects()" class="accent-rose-600" /><span class="text-[11px] font-semibold">${z}</span></label>`).join('')}</div>
+        <button type="button" onclick="window._rmCopyCalcReport(window._rmLastCalcLine || '')" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">📋 Copy Report Summary</button>
+      </div>
+    `);
+    setTimeout(update, 0);
+  }
+
+  window._rmOpenClassificationCalc = function (idx) {
+    const list = window._rmLastClassItems || [];
+    const c = list[idx];
+    if (!c || typeof openModal !== 'function') return;
+    const nm = String(c.name || '');
+    if (/ti-rads/i.test(nm)) return openTiradsCalc(nm);
+    if (/aspects/i.test(nm)) return openAspectsCalc(nm);
+
+    const tiers = String(c.summary || '').split(/\s*•\s*/).map(t => t.trim()).filter(Boolean);
+    const isStaging = /staging|figo|tnm/i.test(nm);
+    window._rmSelectCalcTier = function (i) {
+      const sel = tiers[i] || '';
+      document.querySelectorAll('.rm-calc-tier-btn').forEach((b, bi) => {
+        b.className = 'rm-calc-tier-btn w-full text-left p-2.5 rounded-xl border text-xs font-semibold transition ' +
+          (bi === i ? 'bg-med-600 text-white border-med-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-med-400');
+      });
+      const out = document.getElementById('rm-calc-selected');
+      if (out) out.textContent = sel;
+      const tVal = document.getElementById('rm-tnm-t')?.value || '';
+      const nVal = document.getElementById('rm-tnm-n')?.value || '';
+      const mVal = document.getElementById('rm-tnm-m')?.value || '';
+      const suffix = (isStaging && (tVal || nVal || mVal)) ? ` (${tVal}${nVal}${mVal})` : '';
+      window._rmLastCalcLine = `${nm}: ${sel}${suffix}`;
+    };
+    window._rmLastCalcLine = `${nm}: ${tiers[0] || c.summary}`;
+    openModal('🧮 ' + nm, `
+      <div class="space-y-3 text-xs">
+        <div class="p-3 rounded-xl bg-med-50 border border-med-200">
+          <div class="text-[10px] font-bold uppercase text-med-700">Selected Category / Stage</div>
+          <div id="rm-calc-selected" class="text-xs sm:text-sm font-black text-navy-900 mt-0.5">${esc(tiers[0] || c.summary)}</div>
+        </div>
+        ${isStaging ? `
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="block text-[10px] font-bold text-slate-600 mb-1">T (Tumor)</label><select id="rm-tnm-t" onchange="window._rmSelectCalcTier(window._rmCurTierIdx||0)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white"><option value="">-</option><option>Tis</option><option>T1</option><option>T2</option><option>T3</option><option>T4</option></select></div>
+          <div><label class="block text-[10px] font-bold text-slate-600 mb-1">N (Nodes)</label><select id="rm-tnm-n" onchange="window._rmSelectCalcTier(window._rmCurTierIdx||0)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white"><option value="">-</option><option>N0</option><option>N1</option><option>N2</option><option>N3</option></select></div>
+          <div><label class="block text-[10px] font-bold text-slate-600 mb-1">M (Metastasis)</label><select id="rm-tnm-m" onchange="window._rmSelectCalcTier(window._rmCurTierIdx||0)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white"><option value="">-</option><option>M0</option><option>M1</option></select></div>
+        </div>` : ''}
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-bold text-slate-500 uppercase">Tap a criteria / grade to calculate:</div>
+          ${tiers.map((t, ti) => `<button type="button" onclick="window._rmCurTierIdx=${ti};window._rmSelectCalcTier(${ti})" class="rm-calc-tier-btn w-full text-left p-2.5 rounded-xl border text-xs font-semibold transition ${ti === 0 ? 'bg-med-600 text-white border-med-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-med-400'}">${esc(t)}</button>`).join('')}
+        </div>
+        <button type="button" onclick="window._rmCopyCalcReport(window._rmLastCalcLine || '')" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">📋 Copy Report Summary</button>
+      </div>
+    `);
+  };
+})();
+</script>
+
 </body>
 </html>

@@ -183,6 +183,10 @@
       const pool = currentPool();
       if (sliceIdx >= pool.length) sliceIdx = Math.max(0, pool.length - 1);
       const slice = pool[sliceIdx] || null;
+      if (slice && slice.isPocketAtlas && activeLabelNum == null && Array.isArray(slice.labels) && slice.labels.length > 0) {
+        const firstPinned = slice.labels.find(lb => lb.rxX != null && lb.lblX != null);
+        activeLabelNum = firstPinned ? firstPinned.num : slice.labels[0].num;
+      }
       const isAdmin = isVerifiedAdmin();
       const sections = sectionsForMod();
       const allCount = getCombinedAtlas().filter(s => s.modality === selMod).length;
@@ -228,7 +232,7 @@
                 : 'left:calc(100% + 8px);top:50%;transform:translateY(-50%);';
               items.push(`<div data-pa-pin="${lb.num}" class="sa-pa-pin-dot" title="#${lb.num} ${escHtml(lb.name)}" style="position:absolute;left:${lb.lblX}%;top:${lb.lblY}%;transform:translate(-50%,-50%);z-index:${isAct?35:20};cursor:pointer;">
                 <div style="width:${isAct?24:19}px;height:${isAct?24:19}px;border-radius:999px;background:${isAct?col:'rgba(15,23,42,0.82)'};color:${isAct?'#0f172a':'#fff'};font-weight:900;font-size:${isAct?11.5:9.5}px;border:2px solid ${isAct?'#fff':col};display:flex;align-items:center;justify-content:center;box-shadow:0 0 ${isAct?16:6}px ${col};transition:all 0.15s ease;">${lb.num}</div>
-                ${isAct ? `<div style="position:absolute;${popStyle}background:rgba(15,23,42,0.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1.5px solid ${col};color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:9px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,0.95),0 0 6px rgba(0,0,0,0.85);box-shadow:0 4px 14px rgba(0,0,0,0.45);pointer-events:none;z-index:40;">#${lb.num} ${escHtml(lb.name)}</div>` : ''}
+                ${isAct ? `<div style="position:absolute;${popStyle}background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:2px solid ${col};color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:9px;max-width:190px;min-width:96px;white-space:normal;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,0.95),0 0 6px rgba(0,0,0,0.85);box-shadow:0 6px 18px rgba(0,0,0,0.55);pointer-events:none;z-index:40;">#${lb.num} ${escHtml(lb.name)}</div>` : ''}
               </div>`);
             });
           } else if (side === 'rx' && hasVer && activeLabel && activeLabel.rxX != null && activeLabel.rxY != null) {
@@ -236,8 +240,8 @@
             const col = layerColor(activeLabel.layer);
             const tx = activeLabel.rxX;
             const ty = activeLabel.rxY;
-            items.push(`<div style="position:absolute;left:${tx}%;top:${ty}%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:999px;border:2.5px solid ${col};background:${col}26;box-shadow:0 0 14px ${col};pointer-events:none;z-index:31;animation:rmPulseRing 1.5s ease-out infinite;"></div>
-            <div style="position:absolute;left:${tx}%;top:${ty}%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:999px;background:#fff;border:1.5px solid ${col};pointer-events:none;z-index:33;"></div>`);
+            items.push(`<div style="position:absolute;left:${tx}%;top:${ty}%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:999px;border:3px solid ${col};background:${col}33;box-shadow:0 0 18px ${col},0 0 6px rgba(0,0,0,0.8);pointer-events:none;z-index:31;animation:rmPulseRing 1.35s ease-out infinite;"></div>
+            <div style="position:absolute;left:${tx}%;top:${ty}%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:999px;background:#fff;border:2px solid ${col};box-shadow:0 0 8px #000;pointer-events:none;z-index:33;"></div>`);
           } else {
             // Custom user-dropped pins fallback
             Object.entries(viewPinMap).forEach(([numStr, pos]) => {

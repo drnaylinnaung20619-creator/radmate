@@ -1,6 +1,6 @@
 {
-  "version": "6.5.4b",
+  "version": "6.5.4c",
   "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4b",
-  "notes": "Sapphire Theme high-contrast readability fixes for all cards/badges/text; full Cloud->Device live user sync (coins, name, membership, expiry, verified, frame); appMeta version auto-sync fix."
+  "name": "RadMate (Pro) v6.5.4c",
+  "notes": "Anatomy Studio auto-selects first pinned label (Pearl box, label popup & left pulsing pointer ring always visible); strict mobile/tablet viewport lock (no pinch/shift); interactive Calculator modal for all Classifications & Staging (incl. TI-RADS, ASPECTS, TNM)."
 }
