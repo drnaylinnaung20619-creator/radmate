@@ -620,6 +620,23 @@
         if (data.premiumAccess === true && !state.user.premiumAccess) {
           state.user.premiumAccess = true; state.role = 'paid'; ch = true;
         }
+        if (typeof data.coins === 'number' && Number.isFinite(data.coins) && data.coins !== Number(state.user.coins) && data.updatedAtMs && data.updatedAtMs > (Number(state.user.lastLocalCoinSyncMs) || 0)) {
+          state.user.coins = data.coins;
+          state.user.lastLocalCoinSyncMs = data.updatedAtMs;
+          ch = true;
+        }
+        if (data.name && typeof data.name === 'string' && state.user.name !== data.name) {
+          state.user.name = data.name; ch = true;
+        }
+        if (data.membership && typeof data.membership === 'string' && state.user.membership !== data.membership && data.membership !== 'Free') {
+          state.user.membership = data.membership; ch = true;
+        }
+        if (data.membershipExpiry && state.user.membershipExpiry !== data.membershipExpiry) {
+          state.user.membershipExpiry = data.membershipExpiry; ch = true;
+        }
+        if (data.verified === true && !state.user.verified) {
+          state.user.verified = true; ch = true;
+        }
         if ((state.user.premiumAccess || state.role === 'paid') && (!state.user.adminFrameChoice || state.user.adminFrameChoice === 'free')) {
           state.user.adminFrameChoice = 'premium'; ch = true;
         }

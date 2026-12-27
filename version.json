@@ -1,6 +1,6 @@
 {
-  "version": "6.5.4a",
+  "version": "6.5.4b",
   "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4a",
-  "notes": "Pure white background (#ffffff) with Jade Green transparency (#0f7b5d) & gold line borders; new Sapphire Theme (💎 Sapphire); verified Firestore protected module hooks & 101 Radiology Secrets intact."
+  "name": "RadMate (Pro) v6.5.4b",
+  "notes": "Sapphire Theme high-contrast readability fixes for all cards/badges/text; full Cloud->Device live user sync (coins, name, membership, expiry, verified, frame); appMeta version auto-sync fix."
 }

@@ -248,7 +248,55 @@
       background: linear-gradient(135deg, #1d4ed8, #0f52ba) !important;
       border: 1px solid rgba(191, 219, 254, 0.45) !important;
       box-shadow: 0 4px 16px rgba(37, 99, 235, 0.38) !important;
+      color: #ffffff !important;
     }
+    /* High-contrast Sapphire Theme readability overrides */
+    body.sapphire-theme .text-slate-900,
+    body.sapphire-theme .text-slate-950,
+    body.sapphire-theme .text-black { color: #f8fbff !important; }
+    body.sapphire-theme .text-slate-400 { color: #b6d0f5 !important; }
+    body.sapphire-theme .text-med-600,
+    body.sapphire-theme .text-med-700,
+    body.sapphire-theme .text-med-800,
+    body.sapphire-theme .text-med-900 { color: #93c5fd !important; }
+    body.sapphire-theme .text-emerald-600,
+    body.sapphire-theme .text-emerald-700,
+    body.sapphire-theme .text-emerald-800,
+    body.sapphire-theme .text-emerald-900,
+    body.sapphire-theme .text-teal-700,
+    body.sapphire-theme .text-teal-800 { color: #6ee7b7 !important; }
+    body.sapphire-theme .text-amber-700,
+    body.sapphire-theme .text-amber-800,
+    body.sapphire-theme .text-amber-900,
+    body.sapphire-theme .text-amber-950 { color: #fde68a !important; }
+    body.sapphire-theme .text-rose-700,
+    body.sapphire-theme .text-rose-800,
+    body.sapphire-theme .text-rose-900,
+    body.sapphire-theme .text-rose-950 { color: #fda4af !important; }
+    body.sapphire-theme .text-blue-700,
+    body.sapphire-theme .text-blue-800,
+    body.sapphire-theme .text-sky-700,
+    body.sapphire-theme .text-sky-800,
+    body.sapphire-theme .text-indigo-700,
+    body.sapphire-theme .text-indigo-800,
+    body.sapphire-theme .text-purple-700,
+    body.sapphire-theme .text-purple-800 { color: #bfdbfe !important; }
+    body.sapphire-theme .bg-slate-100,
+    body.sapphire-theme .bg-slate-200 { background-color: rgba(30, 64, 115, 0.72) !important; color: #f1f5f9 !important; }
+    body.sapphire-theme .bg-med-100,
+    body.sapphire-theme .bg-med-200 { background-color: rgba(37, 99, 235, 0.28) !important; color: #dbeafe !important; }
+    body.sapphire-theme .bg-emerald-50,
+    body.sapphire-theme .bg-emerald-100,
+    body.sapphire-theme .bg-teal-50,
+    body.sapphire-theme .bg-teal-100 { background-color: rgba(6, 78, 59, 0.45) !important; border-color: rgba(110, 231, 183, 0.35) !important; }
+    body.sapphire-theme .bg-amber-50,
+    body.sapphire-theme .bg-amber-100 { background-color: rgba(120, 53, 15, 0.42) !important; border-color: rgba(253, 230, 138, 0.35) !important; }
+    body.sapphire-theme .bg-rose-50,
+    body.sapphire-theme .bg-rose-100 { background-color: rgba(136, 19, 55, 0.42) !important; border-color: rgba(253, 164, 175, 0.35) !important; }
+    body.sapphire-theme .bg-sky-50,
+    body.sapphire-theme .bg-blue-50,
+    body.sapphire-theme .bg-indigo-50,
+    body.sapphire-theme .bg-purple-50 { background-color: rgba(30, 58, 138, 0.45) !important; border-color: rgba(147, 197, 253, 0.35) !important; }
     body.dark-theme input,
     body.dark-theme select,
     body.dark-theme textarea {
@@ -1018,8 +1066,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.4a',
-        latestVersion: 'v6.5.4a',
+        appVersion: 'v6.5.4b',
+        latestVersion: 'v6.5.4b',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -9051,7 +9099,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4a'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4b'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -10926,7 +10974,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.4a', 915, 526);
+        ctx.fillText('v6.5.4b', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12343,7 +12391,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4a', latestVersion: 'v6.5.4a', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4b', latestVersion: 'v6.5.4b', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12374,7 +12422,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.4a';
+    window.RADMATE_APP_VERSION = 'v6.5.4b';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12434,7 +12482,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4a'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4b'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -14079,7 +14127,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4a'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4b'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14821,7 +14869,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.4a';
+    const LIVE_VER = 'v6.5.4b';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15148,7 +15196,8 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.4a';
+  window.RADMATE_LIVE_VERSION = 'v6.5.4b';
+  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4b'; state.appMeta.currentVersion = 'v6.5.4b'; } } catch (_) {}
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -18323,7 +18372,7 @@ function _renderBontStudyModal() {
   <script src="firestore_content_manager.js?v=6.5.3r39"></script>
   <script src="auto_quiz_mode.js?v=653r3"></script>
   <script src="radmate_economy_and_admin_tools.js?v=646"></script>
-  <script src="radmate_admin_sync.js?v=652r14"></script>
+  <script src="radmate_admin_sync.js?v=654b"></script>
   <script src="sectional_anatomy_studio.js?v=6.5.3r39"></script>
 <script src="firebase_auth_bridge.js"></script>
 <script src="content_protection.js?v=6.5.3r39"></script>
