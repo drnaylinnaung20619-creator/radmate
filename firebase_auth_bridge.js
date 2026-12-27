@@ -1024,6 +1024,7 @@
           } else {
             msg = (err && err.message) || String(err);
           }
+          try { if (typeof window.rmLogSecurityEvent === 'function') window.rmLogSecurityEvent(code === 'auth/too-many-requests' ? 'LOGIN_TOO_MANY' : 'LOGIN_FAIL', 'Sign-in failed (' + (code || 'unknown') + ')', { email: email || '' }); } catch (_) {}
           setBoxMessage(formSignin, 'signin-error', msg, 'error');
           notify(msg, 'error');
         } finally {

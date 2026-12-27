@@ -1,6 +1,6 @@
 {
-  "version": "6.5.4g",
+  "version": "6.5.4k",
   "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4g",
-  "notes": "Cropped white side/edge border strips across 410 Radiology Sign images (Ho & Eisenberg), 3 Chest/Abdomen sign images, and 327 Pathology Picture Test images. Fixed 580 PDF ligature splits (e.g., 'fi lling' -> 'filling', 'fl uoroscopy' -> 'fluoroscopy'), 64 broken hyphen line-wraps, and 39 mid-word space typos in Radiology Signs."
+  "name": "RadMate (Pro) v6.5.4k",
+  "notes": "Added Security Alerts & Logging (radmate_security_logs): logs failed logins, too-many-requests lockouts, watermark tampering, DevTools/view-source/save/print attempts (60s per-type throttle) to Admin Live Inbox with real-time alerts & Mark Seen. Includes all verified v6.5.4j/i/h/g/f/e fixes."
 }

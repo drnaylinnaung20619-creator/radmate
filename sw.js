@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radmate-pwa-v654g-r1';
+const CACHE_NAME = 'radmate-pwa-v654k-r1';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -16,7 +16,9 @@ const PRECACHE_URLS = [
   './data/avatar_badges.js',
   './data/radmate_daily_pearls.json',
   './data/rads_figo_hub.js',
-  './data/signs_chest_abdomen.js'
+  './data/signs_chest_abdomen.js',
+  './data/pocket_atlas_anatomy.js',
+  './data/pathology_pic_cases.js'
 ];
 
 self.addEventListener('install', (event) => {

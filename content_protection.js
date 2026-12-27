@@ -118,7 +118,12 @@
 
     // Re-inject watermark immediately if removed or altered in DOM
     try {
-      const obs = new MutationObserver(() => ensureWatermark());
+      const obs = new MutationObserver(() => {
+        if (lastText && !document.getElementById(WM_ID)) {
+          try { if (typeof window.rmLogSecurityEvent === 'function') window.rmLogSecurityEvent('WATERMARK_TAMPER', 'Watermark element was removed from DOM'); } catch (_) {}
+        }
+        ensureWatermark();
+      });
       obs.observe(document.body, { childList: true, subtree: false });
     } catch (_) {}
 
@@ -152,15 +157,22 @@
       const k = String(e.key || '').toLowerCase();
       if (k === 'f12') {
         e.preventDefault();
+        try { if (typeof window.rmLogSecurityEvent === 'function') window.rmLogSecurityEvent('DEVTOOLS_ATTEMPT', 'Pressed F12'); } catch (_) {}
         return;
       }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) {
         e.preventDefault();
+        try { if (typeof window.rmLogSecurityEvent === 'function') window.rmLogSecurityEvent('DEVTOOLS_ATTEMPT', 'Pressed Ctrl/Cmd+Shift+' + k.toUpperCase()); } catch (_) {}
         return;
       }
       if (isEditableTarget(e.target)) return;
       if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's' || k === 'c' || k === 'p')) {
         e.preventDefault();
+        if (k === 'p') {
+          try { if (typeof window.rmLogSecurityEvent === 'function') window.rmLogSecurityEvent('PRINT_ATTEMPT', 'Pressed Ctrl/Cmd+P'); } catch (_) {}
+        } else if (k === 'u' || k === 's') {
+          try { if (typeof window.rmLogSecurityEvent === 'function') window.rmLogSecurityEvent('SOURCE_OR_SAVE_ATTEMPT', 'Pressed Ctrl/Cmd+' + k.toUpperCase()); } catch (_) {}
+        }
       }
     }, false);
   }

@@ -123,6 +123,7 @@
 
   function triggerAppHooks() {
     try { if (typeof mergeDdxQuizIntoQuestions === 'function') mergeDdxQuizIntoQuestions(); } catch (_) {}
+    try { if (typeof window.mergeTextbookMcqs === 'function') window.mergeTextbookMcqs(); } catch (_) {}
     if (isStudyOverlayActive()) return;
     try { if (typeof refreshWorkmatePreserveFocus === 'function' && typeof state !== 'undefined' && state.activeTab === 'workmate') refreshWorkmatePreserveFocus(); } catch (_) {}
     try { if (typeof renderTabContent === 'function' && typeof state !== 'undefined' && state.activeTab) renderTabContent(); } catch (_) {}
@@ -154,6 +155,9 @@
       let fromCache = 0;
 
       for (const relPath of PROTECTED_FILES) {
+        // v6.5.4j: Do not overwrite freshly bundled local data files with older Firestore copies
+        if (relPath === 'data/signs_chest_abdomen.js' && Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN) && window.RADMATE_SIGNS_CHEST_ABDOMEN.length > 0) continue;
+        if (relPath === 'data/pocket_atlas_anatomy.js' && Array.isArray(window.RADMATE_POCKET_ATLAS_ANATOMY) && window.RADMATE_POCKET_ATLAS_ANATOMY.length > 0) continue;
         const meta = entryMap[relPath];
         if (!meta) continue;
         const docId = meta.docId || safeDocId(relPath);

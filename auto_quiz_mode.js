@@ -304,9 +304,7 @@
 
     // 5. Radiology Signs (with optional System & Modality filter matching original UI)
     if (wantAll || source === 'signs') {
-      const allPathPics = Array.isArray(window.RADMATE_PATHOLOGY_PIC_CASES) ? window.RADMATE_PATHOLOGY_PIC_CASES : [];
-    const pathSystems = ['All', 'MSK', 'Chest', 'CVS', 'GI & HB', 'GU', 'OB/GYN & Breast', 'Head & Neck / Neuro', 'Scrotum'].filter(s => s === 'All' || allPathPics.some(x => x && x.system === s));
-    const allSigns = getAllSigns();
+      const allSigns = getAllSigns();
       const imgsMap = window.RADMATE_SIGNS_IMAGES || {};
       const filtered = (source === 'signs')
         ? allSigns.filter(s => s && (signSystem === 'All' || s.system === signSystem) && matchSignModality(s, signModality))
@@ -441,6 +439,8 @@
     const cPhysics = collectUniqueMcqs('physics').length;
     const cEntrance = collectUniqueMcqs('entrance').length;
     const cSba = collectUniqueSbas().length;
+    const allPathPics = Array.isArray(window.RADMATE_PATHOLOGY_PIC_CASES) ? window.RADMATE_PATHOLOGY_PIC_CASES : [];
+    const pathSystems = ['All', 'MSK', 'Chest', 'CVS', 'GI & HB', 'GU', 'OB/GYN & Breast', 'Head & Neck / Neuro', 'Scrotum'].filter(s => s === 'All' || allPathPics.some(x => x && x.system === s));
     const allSigns = getAllSigns();
     const signSystems = ['All', ...Array.from(new Set(allSigns.map(s => s && s.system).filter(Boolean)))];
     const signMods = ['All', 'XR', 'Special XR', 'CT', 'MR', 'USG', 'Color Doppler', 'Mammogram'];

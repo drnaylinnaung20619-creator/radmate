@@ -6,9 +6,16 @@
   let db = null;
   let unsubOrders = null;
   let unsubBugQa = null;
+  let unsubUser = null;
+  let unsubSec = null;
   let startedForUid = null;
+  let startedAsAdmin = null;
   let lastOrderIds = null;
   let lastBugIds = null;
+  let lastSecIds = null;
+  const SEC_LOGS_KEY = 'radmate_security_logs_v1';
+  const SEC_SEEN_KEY = 'rm_admin_sec_seen_ms_v1';
+  const _secThrottle = new Map();
 
   function getDb() {
     if (db) return db;
@@ -104,6 +111,42 @@
     }
   }
   window.rmSyncOrderNow = pushOrderToFirestore;
+  async function logSecurityEvent(type, detail, meta) {
+    try {
+      const evtType = String(type || 'SUSPICIOUS').toUpperCase();
+      const now = Date.now();
+      const prevTs = _secThrottle.get(evtType) || 0;
+      if (now - prevTs < 60000) return; // max 1 log per event type per 60s
+      _secThrottle.set(evtType, now);
+
+      const u = currentFbUser();
+      const stUser = (typeof state !== 'undefined' && state.user) ? state.user : null;
+      const rec = {
+        id: 'sec_' + now + '_' + Math.floor(Math.random() * 10000),
+        type: evtType,
+        detail: String(detail || '').slice(0, 260),
+        userUid: (u && u.uid) ? u.uid : 'anon',
+        userEmail: String((meta && meta.email) || (u && u.email) || (stUser && stUser.email) || 'guest').toLowerCase(),
+        userName: String((stUser && stUser.name) || (u && u.displayName) || 'Guest/Unknown'),
+        userAgent: (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent.slice(0, 140) : '',
+        createdAt: new Date(now).toLocaleString(),
+        createdAtMs: now
+      };
+      // Store locally immediately (capped at 80)
+      try {
+        const local = JSON.parse(localStorage.getItem(SEC_LOGS_KEY) || '[]');
+        local.unshift(rec);
+        safeSetLS(SEC_LOGS_KEY, local.slice(0, 80));
+      } catch (_) {}
+
+      const d = getDb();
+      if (d && u) {
+        await d.collection('radmate_security_logs').doc(rec.id).set(rec, { merge: false });
+      }
+    } catch (_) {}
+  }
+  window.rmLogSecurityEvent = logSecurityEvent;
+
 
   async function pushBugQaToFirestore(thread) {
     const d = getDb();
@@ -185,17 +228,20 @@
 
     if (!window._rmOrderSyncTick) {
       window._rmOrderSyncTick = true;
-      let lastOrderSig = '';
+      const lastOrderSigs = new Map();
       setInterval(() => {
         try {
           if (typeof state === 'undefined' || !Array.isArray(state.orders) || !state.orders.length) return;
-          const top = state.orders[0];
-          const ssLen = (top.screenshotUrl || '').length;
-          const sig = `${top.id}|${top.status}|${(top.messages || []).length}|${ssLen}|${top.adminEta || ''}`;
-          if (sig !== lastOrderSig) {
-            lastOrderSig = sig;
-            pushOrderToFirestore(top);
-          }
+          state.orders.slice(0, 20).forEach(ord => {
+            if (!ord || !ord.id) return;
+            const ssLen = (ord.screenshotUrl || '').length;
+            const sig = `${ord.status}|${(ord.messages || []).length}|${ssLen}|${ord.adminEta || ''}`;
+            const prev = lastOrderSigs.get(String(ord.id));
+            if (sig !== prev) {
+              lastOrderSigs.set(String(ord.id), sig);
+              if (prev !== undefined) pushOrderToFirestore(ord);
+            }
+          });
         } catch (_) {}
       }, 2000);
     }
@@ -278,6 +324,22 @@
             <button id="rm-bot-save" type="button" style="flex:1;padding:8px 12px;border-radius:10px;border:none;background:#0f766e;color:#fff;font-weight:800;cursor:pointer;">💾 Save Settings</button>
           </div>
         </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;gap:8px;">
+          <h4 style="margin:0;font-size:13px;font-weight:900;color:#be123c;">🛡️ Security Alerts (${secLogs.length}${secUnread ? ` • ${secUnread} new` : ''})</h4>
+          ${secLogs.length ? `<button id="rm-sec-mark-seen" style="border:none;background:#ffe4e6;color:#9f1239;border-radius:8px;padding:3px 9px;font-size:10px;font-weight:800;cursor:pointer;">Mark Seen</button>` : ''}
+        </div>
+        <div style="display:grid;gap:6px;margin-bottom:6px;">
+          ${secLogs.slice(0, 25).map(s => {
+            const isHigh = /TAMPER|DEVTOOLS|TOO_MANY/.test(s.type || '');
+            return `<div style="padding:8px 10px;border-radius:10px;border:1px solid ${isHigh ? '#fda4af' : '#fed7aa'};background:${isHigh ? '#fff1f2' : '#fff7ed'};font-size:11px;">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <span style="font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;background:${isHigh ? '#be123c' : '#c2410c'};color:#fff;">${escHtml(s.type || 'ALERT')}</span>
+                <span style="font-size:9.5px;color:#64748b;">${escHtml(s.createdAt || '')}</span>
+              </div>
+              <div style="margin-top:3px;color:#0f172a;font-weight:700;">${escHtml(s.userEmail || 'guest')} — ${escHtml(s.detail || '')}</div>
+            </div>`;
+          }).join('') || '<p style="font-size:11px;color:#94a3b8;">No security alerts recorded.</p>'}
+        </div>
       </div>
     `;
     document.body.appendChild(ov);
@@ -301,6 +363,9 @@
   function openAdminLiveInboxModal() {
     const orders = (typeof state !== 'undefined' && Array.isArray(state.orders)) ? state.orders : [];
     const bugs = (() => { try { return JSON.parse(localStorage.getItem('radmate_bug_qa_threads_v1') || '[]'); } catch (_) { return []; } })();
+    const secLogs = (() => { try { return JSON.parse(localStorage.getItem(SEC_LOGS_KEY) || '[]'); } catch (_) { return []; } })();
+    const secSeenMs = Number(localStorage.getItem(SEC_SEEN_KEY) || '0') || 0;
+    const secUnread = secLogs.filter(x => (x.createdAtMs || 0) > secSeenMs).length;
 
     let ov = document.getElementById('rm-admin-live-inbox');
     if (ov) ov.remove();
@@ -357,6 +422,12 @@
     document.body.appendChild(ov);
     document.getElementById('rm-ai-close').onclick = () => ov.remove();
     document.getElementById('rm-ai-bot').onclick = () => { ov.remove(); openAdminBotSettingsModal(); };
+    const secSeenBtn = document.getElementById('rm-sec-mark-seen');
+    if (secSeenBtn) secSeenBtn.onclick = () => {
+      try { localStorage.setItem(SEC_SEEN_KEY, String(Date.now())); } catch (_) {}
+      updateAdminNavBadge((orders.filter(o => o.status === 'Pending' || o.status === 'Draft').length) + (bugs.filter(t => t.status === 'Open').length));
+      openAdminLiveInboxModal();
+    };
     ov.querySelectorAll('[data-open-ord]').forEach(b => {
       b.onclick = () => { ov.remove(); if (typeof viewOrderChat === 'function') viewOrderChat(b.dataset.openOrd); };
     });
@@ -374,6 +445,7 @@
         const o = orders.find(x => String(x.id) === String(oid));
         if (!o) return;
         o.adminEta = eta;
+        o.updatedAtMs = Date.now();
         o.messages = Array.isArray(o.messages) ? o.messages : [];
         o.messages.push({ sender: 'admin', text: `📅 Admin ခန့်မှန်းရရှိမည့်အချိန် (ETA): ${eta}` });
         safeSetLS('radmate_orders_v1', orders);
@@ -393,6 +465,7 @@
           bugs[idx].replies = Array.isArray(bugs[idx].replies) ? bugs[idx].replies : [];
           bugs[idx].replies.push({ sender: 'Admin', text: txt, createdAt: new Date().toLocaleString() });
           bugs[idx].status = 'Replied';
+          bugs[idx].updatedAtMs = Date.now();
           safeSetLS('radmate_bug_qa_threads_v1', bugs);
           await pushBugQaToFirestore(bugs[idx]);
           notify('✅ Reply sent to user!', 'success');
@@ -543,12 +616,15 @@
   function startListeners() {
     const d = getDb();
     const u = currentFbUser();
-    if (!d || !u || startedForUid === u.uid) return;
-    startedForUid = u.uid;
-    if (unsubOrders) { try { unsubOrders(); } catch (_) {} }
-    if (unsubBugQa) { try { unsubBugQa(); } catch (_) {} }
-
+    if (!d || !u) return;
     const admin = isFounderAdmin();
+    if (startedForUid === u.uid && startedAsAdmin === admin) return;
+    startedForUid = u.uid;
+    startedAsAdmin = admin;
+    if (unsubOrders) { try { unsubOrders(); } catch (_) {} unsubOrders = null; }
+    if (unsubBugQa) { try { unsubBugQa(); } catch (_) {} unsubBugQa = null; }
+    if (unsubUser) { try { unsubUser(); } catch (_) {} unsubUser = null; }
+    if (unsubSec) { try { unsubSec(); } catch (_) {} unsubSec = null; }
     const ordRef = admin ? d.collection('radmate_orders') : d.collection('radmate_orders').where('userUid', '==', u.uid);
     const bugRef = admin ? d.collection('radmate_bug_qa') : d.collection('radmate_bug_qa').where('userUid', '==', u.uid);
 
@@ -599,8 +675,31 @@
       const pending = (typeof state !== 'undefined' && Array.isArray(state.orders)) ? state.orders.filter(o => o.status === 'Pending' || o.status === 'Draft').length : 0;
       updateAdminNavBadge(pending + openBugs);
     }, err => console.warn('[RadMate Sync] bugqa listen error:', err && err.message));
+    if (admin) {
+      unsubSec = d.collection('radmate_security_logs').orderBy('createdAtMs', 'desc').limit(80).onSnapshot(snap => {
+        const remote = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        const curIds = new Set(remote.map(x => x.id));
+        if (lastSecIds !== null) {
+          for (const r of remote) {
+            if (!lastSecIds.has(r.id)) {
+              playAlertChime();
+              notify(`🛡️ Security Alert (${r.type || 'ALERT'}): ${r.userEmail || 'guest'}`, 'error');
+              pushDesktopAlert('RadMate Security Alert', `${r.type}: ${r.userEmail || 'guest'} — ${r.detail || ''}`);
+              break;
+            }
+          }
+        }
+        lastSecIds = curIds;
+        safeSetLS(SEC_LOGS_KEY, remote.slice(0, 80));
+        const seenMs = Number(localStorage.getItem(SEC_SEEN_KEY) || '0') || 0;
+        const secUnread = remote.filter(x => (x.createdAtMs || 0) > seenMs).length;
+        const pending = (typeof state !== 'undefined' && Array.isArray(state.orders)) ? state.orders.filter(o => o.status === 'Pending' || o.status === 'Draft').length : 0;
+        const openBugs = (() => { try { return JSON.parse(localStorage.getItem('radmate_bug_qa_threads_v1') || '[]').filter(t => t.status === 'Open').length; } catch (_) { return 0; } })();
+        updateAdminNavBadge(pending + openBugs + secUnread);
+      }, err => console.warn('[RadMate Sync] sec logs listen error:', err && err.message));
+    }
     if (!admin) {
-      d.collection('users').doc(u.uid).onSnapshot(docSnap => {
+      unsubUser = d.collection('users').doc(u.uid).onSnapshot(docSnap => {
         if (!docSnap.exists || typeof state === 'undefined' || !state.user) return;
         const data = docSnap.data() || {};
         let ch = false;

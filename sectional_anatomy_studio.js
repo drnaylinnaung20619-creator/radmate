@@ -372,6 +372,15 @@
             </div>
           </div>` : ''}
           ${mode === 'quiz' ? `<div style="margin-top:8px;text-align:right;"><button id="sa-reveal-all" style="border:none;background:#0f766e;color:#fff;border-radius:8px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;">Reveal All Labels</button></div>` : ''}
+          ${filteredLabels.length > 0 ? `<div style="margin-top:10px;padding:10px;border-radius:12px;background:#020617;border:1px solid #1e293b;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:11.5px;font-weight:900;color:#67e8f9;">🔢 Numbered Anatomy Labels (${filteredLabels.length})</span>
+              <span style="font-size:10px;color:#94a3b8;">Tap any number to highlight &amp; view Pearl</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;">
+              ${labelsHtml}
+            </div>
+          </div>` : ''}
           <div style="font-size:10px;color:#64748b;margin-top:6px;">Source: ${escHtml(slice.source)}</div>
         `;
       } else {
