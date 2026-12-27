@@ -29,10 +29,8 @@
 
   function isFounderAdmin() {
     const u = currentFbUser();
-    return Boolean(
-      (typeof state !== 'undefined' && state.role === 'admin') ||
-      (u && u.emailVerified && String(u.email || '').toLowerCase() === ADMIN_EMAIL)
-    );
+    const verifiedFounder = Boolean(u && u.emailVerified && String(u.email || '').toLowerCase() === ADMIN_EMAIL);
+    return Boolean(verifiedFounder && typeof state !== 'undefined' && state.role === 'admin');
   }
 
   function loadBotCfg() {

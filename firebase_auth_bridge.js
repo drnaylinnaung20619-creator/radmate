@@ -1,6 +1,9 @@
-// RadMate v6.1.11 — Verified Firebase Auth + 2-Layer Admin Security
+// RadMate v6.5.3 (r38) — Hardened Firebase Auth + Cloud-Locked 2-Layer Admin Security
 // Layer 1: Must be signed in via Firebase with verified Founder Gmail.
-// Layer 2: Normal sign-in stays non-Admin; tap RadMate logo 6x -> private Admin Password (SHA-256 hash).
+// Layer 2: PBKDF2-SHA256 (120,000 iterations, random salt) stored in Firestore + cached locally.
+//          Once set, the Admin Password is permanently locked across devices/browsers/incognito.
+//          No arbitrary "New Password" setup when localStorage is empty or offline (fail-closed).
+//          Resetting requires verified Founder re-auth + Recovery Confirmation Code (or Gmail reset link).
 (function () {
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyB0Vh4ITmYlWmqZJUzvgXB10wUBuA3R6Js",
@@ -11,13 +14,22 @@
     appId: "1:933015316766:web:bfac5c6c6b129a1cbf810f"
   };
   const ADMIN_EMAILS = ['dr.naylinnaung20619@gmail.com'];
-  const ADMIN_HASH_KEY = 'rm_admin_pw_sha256_v1';
+  const ADMIN_SEC_COL = 'radmate_admin_security';
+  const ADMIN_SEC_DOC = 'config';
+  const ADMIN_HASH_KEY_V2 = 'rm_admin_pw_pbkdf2_v2';
+  const LEGACY_HASH_KEY_V1 = 'rm_admin_pw_sha256_v1';
+  const ADMIN_LOCK_KEY = 'rm_admin_pw_lock_v2';
+  const PBKDF2_ITERS = 120000;
+  const MAX_FAILS = 5;
+  const LOCK_MS = 5 * 60 * 1000; // 5 minutes lockout
 
   const isAdminEmail = (em) => ADMIN_EMAILS.includes(String(em || '').trim().toLowerCase());
   const isMM = () => (typeof state !== 'undefined' && state.lang === 'mm');
   const notify = (text, type) => {
     if (typeof showToast === 'function') showToast(text, type || 'info');
   };
+  const escHtml = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
   if (typeof firebase === 'undefined' || !firebase.auth) {
     console.warn('[RadMate Auth] Firebase SDK not loaded.');
@@ -29,9 +41,212 @@
   const fbAuth = firebase.auth();
   window._rmFbAuth = fbAuth;
 
+  function getDb() {
+    try {
+      return (typeof firebase !== 'undefined' && firebase.firestore) ? firebase.firestore() : null;
+    } catch (_) { return null; }
+  }
+
+  function bytesToHex(bytes) {
+    return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function hexToBytes(hex) {
+    const clean = String(hex || '').trim();
+    const out = new Uint8Array(Math.floor(clean.length / 2));
+    for (let i = 0; i < out.length; i++) {
+      out[i] = parseInt(clean.substr(i * 2, 2), 16);
+    }
+    return out;
+  }
+
+  function timingSafeEqualHex(a, b) {
+    const sa = String(a || '');
+    const sb = String(b || '');
+    if (sa.length !== sb.length || !sa.length) return false;
+    let diff = 0;
+    for (let i = 0; i < sa.length; i++) {
+      diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+    }
+    return diff === 0;
+  }
+
   async function sha256Hex(str) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    return bytesToHex(new Uint8Array(buf));
+  }
+
+  async function pbkdf2Hex(secret, saltHex, iterations) {
+    const enc = new TextEncoder();
+    const keyMat = await crypto.subtle.importKey(
+      'raw', enc.encode(String(secret)), { name: 'PBKDF2' }, false, ['deriveBits']
+    );
+    const bits = await crypto.subtle.deriveBits(
+      {
+        name: 'PBKDF2',
+        salt: hexToBytes(saltHex),
+        iterations: Number(iterations) || PBKDF2_ITERS,
+        hash: 'SHA-256'
+      },
+      keyMat,
+      256
+    );
+    return bytesToHex(new Uint8Array(bits));
+  }
+
+  function randomSaltHex(len) {
+    const arr = new Uint8Array(len || 16);
+    crypto.getRandomValues(arr);
+    return bytesToHex(arr);
+  }
+
+  async function makePasswordRecord(plain) {
+    const saltHex = randomSaltHex(16);
+    const hashHex = await pbkdf2Hex(plain, saltHex, PBKDF2_ITERS);
+    return { algo: 'PBKDF2-SHA256', iterations: PBKDF2_ITERS, saltHex, hashHex };
+  }
+
+  async function verifySecretAgainstRecord(plain, rec) {
+    if (!rec) return false;
+    if (rec.algo === 'PBKDF2-SHA256' && rec.saltHex && rec.hashHex) {
+      const h = await pbkdf2Hex(plain, rec.saltHex, rec.iterations || PBKDF2_ITERS);
+      return timingSafeEqualHex(h, rec.hashHex);
+    }
+    if (typeof rec.legacySha256 === 'string' && rec.legacySha256.length === 64) {
+      const h = await sha256Hex(plain);
+      return timingSafeEqualHex(h, rec.legacySha256);
+    }
+    return false;
+  }
+
+  // Brute-force lockout helpers
+  function readLockState() {
+    try {
+      const raw = localStorage.getItem(ADMIN_LOCK_KEY);
+      if (raw) return JSON.parse(raw) || { fails: 0, lockedUntil: 0 };
+    } catch (_) {}
+    return { fails: 0, lockedUntil: 0 };
+  }
+
+  function writeLockState(st) {
+    try { localStorage.setItem(ADMIN_LOCK_KEY, JSON.stringify(st)); } catch (_) {}
+  }
+
+  function getLockRemainingMs() {
+    const st = readLockState();
+    const rem = (Number(st.lockedUntil) || 0) - Date.now();
+    return rem > 0 ? rem : 0;
+  }
+
+  function recordFailedAttempt() {
+    const st = readLockState();
+    const fails = (Number(st.fails) || 0) + 1;
+    if (fails >= MAX_FAILS) {
+      writeLockState({ fails: 0, lockedUntil: Date.now() + LOCK_MS });
+      return { locked: true, remaining: LOCK_MS, left: 0 };
+    }
+    writeLockState({ fails, lockedUntil: 0 });
+    return { locked: false, remaining: 0, left: MAX_FAILS - fails };
+  }
+
+  function resetLockState() {
+    try { localStorage.removeItem(ADMIN_LOCK_KEY); } catch (_) {}
+  }
+
+  function readCachedRecord() {
+    try {
+      const raw = localStorage.getItem(ADMIN_HASH_KEY_V2);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.hashHex && parsed.saltHex) return parsed;
+      }
+    } catch (_) {}
+    const legacy = localStorage.getItem(LEGACY_HASH_KEY_V1) || '';
+    if (legacy && legacy.length === 64) {
+      return { algo: 'LEGACY-SHA256', legacySha256: legacy };
+    }
+    return null;
+  }
+
+  function saveCachedRecord(rec) {
+    try {
+      if (rec && rec.hashHex && rec.saltHex) {
+        localStorage.setItem(ADMIN_HASH_KEY_V2, JSON.stringify(rec));
+        localStorage.removeItem(LEGACY_HASH_KEY_V1);
+      }
+    } catch (_) {}
+  }
+
+  // Returns { status: 'configured' | 'unconfigured' | 'offline_locked', record, remoteExists, hasRecoveryCode }
+  async function loadAdminSecurityConfig() {
+    const cached = readCachedRecord();
+    const db = getDb();
+    if (!db || !isVerifiedFounderSignedIn()) {
+      return cached
+        ? { status: 'configured', record: cached, remoteExists: false, hasRecoveryCode: false }
+        : { status: 'offline_locked', record: null, remoteExists: false, hasRecoveryCode: false };
+    }
+    try {
+      const snap = await db.collection(ADMIN_SEC_COL).doc(ADMIN_SEC_DOC).get();
+      if (snap.exists) {
+        const data = snap.data() || {};
+        if (data.hashHex && data.saltHex) {
+          const rec = {
+            algo: data.algo || 'PBKDF2-SHA256',
+            iterations: Number(data.iterations) || PBKDF2_ITERS,
+            saltHex: data.saltHex,
+            hashHex: data.hashHex,
+            updatedAt: data.updatedAt || '',
+            recoveryHashHex: data.recoveryHashHex || '',
+            recoverySaltHex: data.recoverySaltHex || '',
+            recoveryIterations: Number(data.recoveryIterations) || PBKDF2_ITERS
+          };
+          saveCachedRecord(rec);
+          return {
+            status: 'configured',
+            record: rec,
+            remoteExists: true,
+            hasRecoveryCode: Boolean(rec.recoveryHashHex && rec.recoverySaltHex)
+          };
+        }
+      }
+      // Firestore responded cleanly and document does NOT exist yet.
+      if (cached) {
+        return { status: 'configured', record: cached, remoteExists: false, hasRecoveryCode: false };
+      }
+      return { status: 'unconfigured', record: null, remoteExists: false, hasRecoveryCode: false };
+    } catch (_) {
+      // Fail-closed: if Firestore cannot be reached and no local hash exists, DO NOT allow arbitrary setup!
+      if (cached) {
+        return { status: 'configured', record: cached, remoteExists: false, hasRecoveryCode: false };
+      }
+      return { status: 'offline_locked', record: null, remoteExists: false, hasRecoveryCode: false };
+    }
+  }
+
+  async function saveAdminSecurityToFirestore(rec) {
+    const db = getDb();
+    if (!db || !isVerifiedFounderSignedIn()) return { ok: false, error: 'Database unavailable or unauthorized.' };
+    try {
+      const u = fbAuth.currentUser;
+      await db.collection(ADMIN_SEC_COL).doc(ADMIN_SEC_DOC).set({
+        algo: rec.algo || 'PBKDF2-SHA256',
+        iterations: Number(rec.iterations) || PBKDF2_ITERS,
+        saltHex: rec.saltHex,
+        hashHex: rec.hashHex,
+        updatedAt: new Date().toISOString(),
+        updatedBy: String(u.email || '').toLowerCase(),
+        ...(rec.recoveryHashHex ? {
+          recoveryHashHex: rec.recoveryHashHex,
+          recoverySaltHex: rec.recoverySaltHex,
+          recoveryIterations: Number(rec.recoveryIterations) || PBKDF2_ITERS
+        } : {})
+      }, { merge: true });
+      saveCachedRecord(rec);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: (err && err.message) ? err.message : String(err) };
+    }
   }
 
   function isVerifiedFounderSignedIn() {
@@ -41,6 +256,7 @@
 
   function activateAdminMode(fbUser) {
     if (typeof state === 'undefined' || !state || !state.user) return;
+    resetLockState();
     state.role = 'admin';
     state.user.role = 'admin';
     state.user.isAdmin = true;
@@ -50,15 +266,46 @@
     state.user.membership = 'Founder / Admin';
     state.user.premiumAccess = true;
     state.user.honorableGranted = true;
+    window.__RM_ADMIN_SESSION_UNLOCKED__ = true;
     if (typeof saveState === 'function') saveState(true);
     if (typeof closeModal === 'function') closeModal();
     if (typeof renderApp === 'function' && state.authScreen === 'app') renderApp();
     notify(isMM() ? '🛡️ Admin Control ဖွင့်ပြီးပါပြီ!' : '🛡️ Admin Control unlocked!', 'success');
   }
 
-  // Override 6-tap Logo modal with 2-Layer Verified Web Admin Security (no Telegram ID required)
+  // Expose secure verifier for Maintenance Lock Screen and Security Modal
+  window._rmVerifyAdminPasswordPlain = async function (plain) {
+    if (!isVerifiedFounderSignedIn()) {
+      return { ok: false, reason: isMM() ? 'Verified Founder Google Account ဖြင့် အရင် Sign In ဝင်ထားရပါမည်။' : 'Verified Founder Google Account required.' };
+    }
+    const rem = getLockRemainingMs();
+    if (rem > 0) {
+      const mins = Math.ceil(rem / 60000);
+      return { ok: false, reason: isMM() ? `အကြိမ်များစွာ မှားယွင်းသဖြင့် ${mins} မိနစ် ပိတ်ထားပါသည်။` : `Too many failed attempts. Locked for ${mins} min.` };
+    }
+    const cfg = await loadAdminSecurityConfig();
+    if (cfg.status !== 'configured' || !cfg.record) {
+      return { ok: false, reason: isMM() ? 'Admin Password မသတ်မှတ်ရသေးပါ (သို့) Internet မရှိသဖြင့် စစ်ဆေး၍မရပါ။' : 'Admin Password is not configured or cannot be verified offline.' };
+    }
+    const matched = await verifySecretAgainstRecord(String(plain || '').trim(), cfg.record);
+    if (!matched) {
+      const st = recordFailedAttempt();
+      if (st.locked) {
+        return { ok: false, reason: isMM() ? '၅ ကြိမ် မှားယွင်းသဖြင့် ၅ မိနစ် ပိတ်လိုက်ပါသည်။' : '5 failed attempts. Locked for 5 minutes.' };
+      }
+      return { ok: false, reason: isMM() ? `Admin Password မှားနေပါသည်။ (${st.left} ကြိမ်ကျန်)` : `Incorrect Admin Password. (${st.left} attempts left)` };
+    }
+    // Transparently upgrade legacy SHA-256 to salted PBKDF2-SHA256 in Firestore
+    if (cfg.record.algo === 'LEGACY-SHA256') {
+      const upgraded = await makePasswordRecord(String(plain || '').trim());
+      await saveAdminSecurityToFirestore(upgraded);
+    }
+    resetLockState();
+    return { ok: true };
+  };
+
   function installAdmin2LayerModal() {
-    window.openFounderLoginModal = function () {
+    window.openFounderLoginModal = async function () {
       if (typeof openModal !== 'function') return;
       if (!isVerifiedFounderSignedIn()) {
         openModal('🛡️ Admin Access Control', `
@@ -75,57 +322,93 @@
       }
 
       const fbUser = fbAuth.currentUser;
-      const savedHash = localStorage.getItem(ADMIN_HASH_KEY) || '';
-      const isFirstSetup = !savedHash;
+      const safeEmail = escHtml(fbUser.email || '');
 
-      if (isFirstSetup) {
-        openModal('🛡️ Admin Access Control (Setup)', `
+      openModal('🛡️ Admin Access Control', `
+        <div class="py-6 text-center text-xs text-slate-600 font-semibold">
+          ${isMM() ? '🔐 Admin Security အချက်အလက်ကို စစ်ဆေးနေပါသည်...' : '🔐 Checking Admin Security lock status...'}
+        </div>
+      `);
+
+      const cfg = await loadAdminSecurityConfig();
+
+      if (cfg.status === 'offline_locked') {
+        openModal('🛡️ Admin Access Control (Locked)', `
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-semibold leading-relaxed">
+              ${isMM()
+                ? '⚠️ Internet/Firestore ချိတ်ဆက်မှု မရှိသဖြင့် Admin Password အခြေအနေကို စစ်ဆေး၍ မရပါ။ လုံခြုံရေးအရ Password အသစ် သတ်မှတ်ခွင့်ကို ပိတ်ထားပါသည်။ Internet ချိတ်ပြီး ပြန်စမ်းပါ။'
+                : '⚠️ Could not verify Admin Password lock status from Cloud (Firestore). For security, creating a new password is blocked while offline. Please reconnect and retry.'}
+            </div>
+            <button type="button" onclick="window.openFounderLoginModal()" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">Retry Verification</button>
+            <button type="button" onclick="if(typeof closeModal==='function')closeModal();" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Close</button>
+          </div>
+        `);
+        return;
+      }
+
+      if (cfg.status === 'unconfigured') {
+        openModal('🛡️ Admin Access Control (Initial Setup)', `
           <form onsubmit="window._rmSetAdminPass(event)" class="space-y-3 text-xs">
             <p class="text-slate-600 leading-relaxed">
               ${isMM()
-                ? 'Layer 1 အောင်မြင်ပါပြီ ✅ ယခု <strong>သီးသန့် Admin Password</strong> တစ်ခု သတ်မှတ်ပါ။ (Password ကို SHA-256 hash အဖြစ်သာ လုံခြုံစွာ သိမ်းထားပါမည်။)'
-                : 'Layer 1 verified ✅ Set your <strong>private Admin Password</strong>. Only a SHA-256 hash is stored.'}
+                ? 'Layer 1 အောင်မြင်ပါပြီ ✅ <strong>တစ်ကြိမ်သာ</strong> သတ်မှတ်ရမည့် <strong>Admin Password</strong> (အနည်းဆုံး ၈ လုံး) နှင့် <strong>6-digit Recovery Confirmation Code</strong> ကို သတ်မှတ်ပါ။ Cloud (Firestore) တွင် PBKDF2-SHA256 hash အဖြစ် လုံခြုံစွာ သော့ခတ်သိမ်းထားပါမည်။'
+                : 'Layer 1 verified ✅ Set your one-time <strong>Admin Password</strong> (min 8 chars) and a <strong>6-digit Recovery Confirmation Code</strong>. Stored locked in Cloud (Firestore) as PBKDF2-SHA256 hashes.'}
             </p>
-            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
-              Verified Account: ${fbUser.email}
+            <div class="p-2.5 rounded-xl bg-med-50 border border-med-200 text-med-800 font-bold">
+              Verified Account: ${safeEmail}
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">New Admin Password (min 6 chars)</label>
-              <input id="fl-new-code" type="password" minlength="6" required placeholder="Create Admin Password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+              <label class="block font-bold text-slate-700 mb-1">New Admin Password (min 8 chars)</label>
+              <input id="fl-new-code" type="password" minlength="8" autocomplete="new-password" required placeholder="Create strong Admin Password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Confirm Admin Password</label>
-              <input id="fl-confirm-code" type="password" minlength="6" required placeholder="Re-enter Admin Password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white font-bold">
-              Save Password &amp; Open Admin Control
-            </button>
-          </form>
-        `);
-      } else {
-        openModal('🛡️ Admin Access Control', `
-          <form onsubmit="verifyFounderPasscode(event)" class="space-y-3 text-xs">
-            <p class="text-slate-600 leading-relaxed">
-              ${isMM()
-                ? '2-Layer Security: Verified Google Account အောင်မြင်ပြီးပါပြီ။ ဆက်ဝင်ရန် သီးသန့် <strong>Admin Password</strong> ရိုက်ထည့်ပါ။'
-                : '2-Layer Security: Verified Google Account confirmed. Enter your private <strong>Admin Password</strong> to unlock Admin Tools.'}
-            </p>
-            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
-              Verified Account: ${fbUser.email}
+              <input id="fl-confirm-code" type="password" minlength="8" autocomplete="new-password" required placeholder="Re-enter Admin Password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">Admin Password</label>
-              <input id="fl-code" type="password" required placeholder="Enter Admin Password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+              <label class="block font-bold text-slate-700 mb-1">6-digit Recovery Confirmation Code (Save safely!)</label>
+              <input id="fl-recovery-code" type="password" pattern="\\d{6}" maxlength="6" inputmode="numeric" required placeholder="e.g. 6-digit code for password reset" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+              <p class="text-[11px] text-slate-500 mt-1">
+                ${isMM() ? 'Password မေ့သွားပါက ဤ 6-digit Code ကို ထည့်သွင်းမှသာ Password အသစ် ပြင်ခွင့်ရှိပါမည်။' : 'Required to reset your Admin Password if forgotten.'}
+              </p>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white font-bold">
-              Verify &amp; Open Admin Control
-            </button>
-            <button type="button" onclick="window._rmResetAdminPassViaGoogle()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
-              Forgot Admin Password? Re-verify with Google
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">
+              🔒 Lock Password &amp; Open Admin Control
             </button>
           </form>
         `);
+        return;
       }
+
+      const rem = getLockRemainingMs();
+      const lockBanner = rem > 0
+        ? `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-bold">🔒 ${isMM() ? `အကြိမ်များစွာ မှားယွင်းသဖြင့် ${Math.ceil(rem / 60000)} မိနစ် ပိတ်ထားပါသည်။` : `Locked for ${Math.ceil(rem / 60000)} min due to failed attempts.`}</div>`
+        : '';
+
+      openModal('🛡️ Admin Access Control', `
+        <form onsubmit="verifyFounderPasscode(event)" class="space-y-3 text-xs">
+          <p class="text-slate-600 leading-relaxed">
+            ${isMM()
+              ? '2-Layer Security 🔒 မူလသတ်မှတ်ထားသော <strong>Admin Password</strong> ကို ရိုက်ထည့်မှသာ Admin Control ဝင်ရောက်နိုင်ပါမည်။'
+              : '2-Layer Security 🔒 Enter your original locked <strong>Admin Password</strong> to unlock Admin Tools.'}
+          </p>
+          ${lockBanner}
+          <div class="p-2.5 rounded-xl bg-med-50 border border-med-200 text-med-800 font-bold">
+            Verified Account: ${safeEmail}
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Admin Password</label>
+            <input id="fl-code" type="password" autocomplete="current-password" required ${rem > 0 ? 'disabled' : ''} placeholder="Enter Admin Password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <button type="submit" ${rem > 0 ? 'disabled' : ''} class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 disabled:opacity-50 text-white font-bold">
+            Verify &amp; Open Admin Control
+          </button>
+          <button type="button" onclick="window._rmOpenForgotAdminPassModal()" class="w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold">
+            ${isMM() ? 'Password မေ့သွားပါသလား? (Recovery Verification)' : 'Forgot Admin Password? (Recovery Verification)'}
+          </button>
+        </form>
+      `);
     };
 
     window._rmSetAdminPass = async function (e) {
@@ -134,56 +417,251 @@
         notify('Verified Founder Google Account required.', 'error');
         return;
       }
+      // Double-check Firestore to prevent overwriting an already-configured password
+      const current = await loadAdminSecurityConfig();
+      if (current.status === 'configured') {
+        notify(isMM() ? 'Admin Password သတ်မှတ်ပြီးသားဖြစ်ပါသည်။ မူလ Password ဖြင့်သာ ဝင်ပါ။' : 'Admin Password is already set and locked.', 'error');
+        window.openFounderLoginModal();
+        return;
+      }
+      if (current.status === 'offline_locked') {
+        notify(isMM() ? 'Internet/Firestore မချိတ်ထားသဖြင့် သိမ်းဆည်း၍ မရပါ။' : 'Cannot save while offline.', 'error');
+        return;
+      }
       const p1 = (document.getElementById('fl-new-code')?.value || '').trim();
       const p2 = (document.getElementById('fl-confirm-code')?.value || '').trim();
-      if (p1.length < 6) {
-        notify(isMM() ? 'Password ကို အနည်းဆုံး ၆ လုံး ထားပါ။' : 'Password must be at least 6 characters.', 'error');
+      const recCode = (document.getElementById('fl-recovery-code')?.value || '').trim();
+      if (p1.length < 8) {
+        notify(isMM() ? 'Password ကို အနည်းဆုံး ၈ လုံး ထားပါ။' : 'Password must be at least 8 characters.', 'error');
         return;
       }
       if (p1 !== p2) {
         notify(isMM() ? 'Password နှစ်ခု မတူပါ။' : 'Passwords do not match.', 'error');
         return;
       }
-      const hash = await sha256Hex(p1);
-      localStorage.setItem(ADMIN_HASH_KEY, hash);
+      if (!/^\d{6}$/.test(recCode)) {
+        notify(isMM() ? 'Recovery Confirmation Code ကို ဂဏန်း ၆ လုံး အတိအကျ ထည့်ပါ။' : 'Recovery code must be exactly 6 digits.', 'error');
+        return;
+      }
+      const pwRec = await makePasswordRecord(p1);
+      const rcRec = await makePasswordRecord(recCode);
+      const fullRec = {
+        ...pwRec,
+        recoveryHashHex: rcRec.hashHex,
+        recoverySaltHex: rcRec.saltHex,
+        recoveryIterations: rcRec.iterations
+      };
+      const saved = await saveAdminSecurityToFirestore(fullRec);
+      if (!saved.ok) {
+        notify((isMM() ? 'Cloud သို့ သိမ်းဆည်း၍ မရပါ: ' : 'Failed to lock password in Cloud: ') + (saved.error || ''), 'error');
+        return;
+      }
       activateAdminMode(fbAuth.currentUser);
     };
 
     window.verifyFounderPasscode = async function (e) {
       e.preventDefault();
-      if (!isVerifiedFounderSignedIn()) {
-        notify('Access denied — Verified Founder account required.', 'error');
-        return;
-      }
-      const savedHash = localStorage.getItem(ADMIN_HASH_KEY) || '';
       const code = (document.getElementById('fl-code')?.value || '').trim();
-      if (!savedHash) {
-        window.openFounderLoginModal();
-        return;
-      }
-      const enteredHash = await sha256Hex(code);
-      if (enteredHash !== savedHash) {
-        notify(isMM() ? 'Admin Password မှားနေပါသည်။' : 'Incorrect Admin Password!', 'error');
+      const res = await window._rmVerifyAdminPasswordPlain(code);
+      if (!res.ok) {
+        notify(res.reason || 'Incorrect Admin Password!', 'error');
+        if (getLockRemainingMs() > 0) window.openFounderLoginModal();
         return;
       }
       activateAdminMode(fbAuth.currentUser);
     };
 
-    window._rmResetAdminPassViaGoogle = async function () {
+    window._rmOpenForgotAdminPassModal = async function () {
+      if (!isVerifiedFounderSignedIn()) {
+        notify('Verified Founder Google Account required.', 'error');
+        return;
+      }
+      const cfg = await loadAdminSecurityConfig();
+      const hasRec = Boolean(cfg && cfg.hasRecoveryCode);
+      const safeEmail = escHtml((fbAuth.currentUser && fbAuth.currentUser.email) || ADMIN_EMAILS[0]);
+      openModal('🔑 Reset Admin Password (Verification)', `
+        <form onsubmit="window._rmConfirmResetAdminPass(event)" class="space-y-3 text-xs">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 leading-relaxed space-y-1">
+            <div class="font-bold">⚠️ ${isMM() ? 'လုံခြုံရေး အတည်ပြုချက် လိုအပ်ပါသည်' : 'Security Verification Required'}</div>
+            <p>${isMM()
+              ? `Admin Password အသစ် ပြင်ရန် (၁) <strong>${safeEmail}</strong> သို့ Reset Email ပို့/အတည်ပြုခြင်း သို့မဟုတ် (၂) သတ်မှတ်ထားသော <strong>6-digit Recovery Confirmation Code</strong> ကို ရိုက်ထည့်ရပါမည်။`
+              : `To reset your Admin Password, verify your Founder Gmail (${safeEmail}) and enter your <strong>6-digit Recovery Confirmation Code</strong>.`}</p>
+          </div>
+          <button type="button" onclick="window._rmSendAdminGmailReset()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold">
+            📧 Send Password Reset Link to ${safeEmail}
+          </button>
+          ${hasRec ? `
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">6-digit Recovery Confirmation Code</label>
+            <input id="fr-recovery-code" type="password" pattern="\\d{6}" maxlength="6" inputmode="numeric" required placeholder="Enter 6-digit code" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">New Admin Password (min 8 chars)</label>
+            <input id="fr-new-pass" type="password" minlength="8" autocomplete="new-password" required placeholder="New strong password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Confirm New Password</label>
+            <input id="fr-confirm-pass" type="password" minlength="8" autocomplete="new-password" required placeholder="Re-enter new password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">
+            Verify Code &amp; Update Admin Password
+          </button>
+          ` : `
+          <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-semibold leading-relaxed">
+            ${isMM()
+              ? 'Recovery Code မသတ်မှတ်ရသေးပါ။ Password အသစ် ပြင်ခွင့်မပြုမီ Firebase Console → Firestore (<code>radmate_admin_security/config</code>) မှ Admin ကိုယ်တိုင် အတည်ပြု ဖျက်သိမ်းပြီးမှ Setup ပြန်လုပ်နိုင်ပါသည်။'
+              : 'No Recovery Confirmation Code is configured yet. For security, an unauthorized reset is blocked. To recover, remove <code>radmate_admin_security/config</code> directly inside your private Firebase Console.'}
+          </div>
+          `}
+          <button type="button" onclick="window.openFounderLoginModal()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">← Back to Login</button>
+        </form>
+      `);
+    };
+
+    window._rmSendAdminGmailReset = async function () {
+      try {
+        await fbAuth.sendPasswordResetEmail(ADMIN_EMAILS[0]);
+        notify(isMM() ? `📧 ${ADMIN_EMAILS[0]} သို့ Reset Email ပို့လိုက်ပါပြီ။` : `📧 Reset email sent to ${ADMIN_EMAILS[0]}.`, 'success');
+      } catch (err) {
+        notify('Email reset failed: ' + (err && err.message ? err.message : err), 'error');
+      }
+    };
+
+    window._rmConfirmResetAdminPass = async function (e) {
+      e.preventDefault();
+      if (!isVerifiedFounderSignedIn()) {
+        notify('Verified Founder Google Account required.', 'error');
+        return;
+      }
+      const rem = getLockRemainingMs();
+      if (rem > 0) {
+        notify(isMM() ? `${Math.ceil(rem / 60000)} မိနစ် စောင့်ပြီးမှ ပြန်စမ်းပါ။` : `Locked for ${Math.ceil(rem / 60000)} min.`, 'error');
+        return;
+      }
+      const recCode = (document.getElementById('fr-recovery-code')?.value || '').trim();
+      const p1 = (document.getElementById('fr-new-pass')?.value || '').trim();
+      const p2 = (document.getElementById('fr-confirm-pass')?.value || '').trim();
+      if (p1.length < 8 || p1 !== p2) {
+        notify(isMM() ? 'Password အနည်းဆုံး ၈ လုံး ထားပြီး နှစ်ခုတူအောင် ရိုက်ထည့်ပါ။' : 'Passwords must match and be at least 8 characters.', 'error');
+        return;
+      }
+      const cfg = await loadAdminSecurityConfig();
+      if (!cfg.hasRecoveryCode || !cfg.record) {
+        notify('Recovery Code not configured.', 'error');
+        return;
+      }
+      const okRec = await verifySecretAgainstRecord(recCode, {
+        algo: 'PBKDF2-SHA256',
+        iterations: cfg.record.recoveryIterations || PBKDF2_ITERS,
+        saltHex: cfg.record.recoverySaltHex,
+        hashHex: cfg.record.recoveryHashHex
+      });
+      if (!okRec) {
+        const st = recordFailedAttempt();
+        notify(st.locked
+          ? (isMM() ? 'Recovery Code ၅ ကြိမ် မှားသဖြင့် ၅ မိနစ် ပိတ်လိုက်ပါသည်။' : 'Locked for 5 min.')
+          : (isMM() ? `Recovery Code မှားနေပါသည်။ (${st.left} ကြိမ်ကျန်)` : `Incorrect Recovery Code. (${st.left} left)`), 'error');
+        return;
+      }
+      // Require fresh Google re-authentication with verified Founder account
       try {
         const provider = new firebase.auth.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
         const cred = await fbAuth.signInWithPopup(provider);
-        if (cred && cred.user && cred.user.emailVerified && isAdminEmail(cred.user.email)) {
-          localStorage.removeItem(ADMIN_HASH_KEY);
-          notify(isMM() ? 'Google အတည်ပြုပြီးပါပြီ! Password အသစ် သတ်မှတ်ပါ။' : 'Google re-verified! Set your new Admin Password.', 'success');
-          window.openFounderLoginModal();
-        } else {
+        if (!cred || !cred.user || !cred.user.emailVerified || !isAdminEmail(cred.user.email)) {
           notify('Not authorized Founder Gmail.', 'error');
+          return;
         }
       } catch (err) {
-        notify('Re-verify cancelled or failed: ' + (err.message || err), 'error');
+        notify('Google re-verification cancelled or failed.', 'error');
+        return;
       }
+      const newPwRec = await makePasswordRecord(p1);
+      const saved = await saveAdminSecurityToFirestore({
+        ...newPwRec,
+        recoveryHashHex: cfg.record.recoveryHashHex,
+        recoverySaltHex: cfg.record.recoverySaltHex,
+        recoveryIterations: cfg.record.recoveryIterations || PBKDF2_ITERS
+      });
+      if (!saved.ok) {
+        notify('Failed to update Admin Password: ' + (saved.error || ''), 'error');
+        return;
+      }
+      activateAdminMode(fbAuth.currentUser);
+      notify(isMM() ? '✅ Admin Password အသစ်ကို လုံခြုံစွာ ပြောင်းလဲပြီးပါပြီ။' : '✅ Admin Password updated securely!', 'success');
+    };
+
+    window.openFounderSecurityModal = function () {
+      if (typeof state === 'undefined' || state.role !== 'admin' || !isVerifiedFounderSignedIn()) {
+        notify('Admin access required.', 'error');
+        return;
+      }
+      openModal('🔑 Founder Security Settings', `
+        <form onsubmit="window._rmChangeAdminSecurity(event)" class="space-y-3 text-xs">
+          <div class="p-2.5 rounded-xl bg-med-50 border border-med-200 text-med-800 font-semibold leading-relaxed">
+            ${isMM() ? 'လုံခြုံရေးအရ မူလ Password ကို ရိုက်ထည့်မှသာ Password သို့မဟုတ် Recovery Code ပြောင်းလဲနိုင်ပါမည်။' : 'Enter your current Admin Password to update your password or 6-digit recovery code.'}
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Current Admin Password</label>
+            <input id="fs-curr-code" type="password" required placeholder="Enter current password" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">New Admin Password (leave blank to keep current)</label>
+            <input id="fs-new-code" type="password" minlength="8" autocomplete="new-password" placeholder="Min 8 chars" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">New 6-digit Recovery Code (leave blank to keep current)</label>
+            <input id="fs-new-rec" type="password" pattern="\\d{6}" maxlength="6" inputmode="numeric" placeholder="Optional 6-digit code" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">Update Admin Security</button>
+        </form>
+      `);
+    };
+
+    window._rmChangeAdminSecurity = async function (e) {
+      e.preventDefault();
+      if (!isVerifiedFounderSignedIn()) return;
+      const curr = (document.getElementById('fs-curr-code')?.value || '').trim();
+      const newPw = (document.getElementById('fs-new-code')?.value || '').trim();
+      const newRec = (document.getElementById('fs-new-rec')?.value || '').trim();
+      const ver = await window._rmVerifyAdminPasswordPlain(curr);
+      if (!ver.ok) {
+        notify(ver.reason || 'Current password incorrect.', 'error');
+        return;
+      }
+      if (!newPw && !newRec) {
+        notify(isMM() ? 'ပြောင်းလဲလိုသော အချက်အလက်ကို ထည့်ပါ။' : 'Nothing to update.', 'info');
+        return;
+      }
+      const cfg = await loadAdminSecurityConfig();
+      let payload = {
+        algo: (cfg.record && cfg.record.algo) || 'PBKDF2-SHA256',
+        iterations: (cfg.record && cfg.record.iterations) || PBKDF2_ITERS,
+        saltHex: cfg.record && cfg.record.saltHex,
+        hashHex: cfg.record && cfg.record.hashHex,
+        recoveryHashHex: (cfg.record && cfg.record.recoveryHashHex) || '',
+        recoverySaltHex: (cfg.record && cfg.record.recoverySaltHex) || '',
+        recoveryIterations: (cfg.record && cfg.record.recoveryIterations) || PBKDF2_ITERS
+      };
+      if (newPw) {
+        if (newPw.length < 8) { notify('New password must be at least 8 characters.', 'error'); return; }
+        const pr = await makePasswordRecord(newPw);
+        payload = { ...payload, ...pr };
+      }
+      if (newRec) {
+        if (!/^\d{6}$/.test(newRec)) { notify('Recovery code must be exactly 6 digits.', 'error'); return; }
+        const rr = await makePasswordRecord(newRec);
+        payload.recoveryHashHex = rr.hashHex;
+        payload.recoverySaltHex = rr.saltHex;
+        payload.recoveryIterations = rr.iterations;
+      }
+      const saved = await saveAdminSecurityToFirestore(payload);
+      if (!saved.ok) {
+        notify('Update failed: ' + (saved.error || ''), 'error');
+        return;
+      }
+      if (typeof closeModal === 'function') closeModal();
+      notify(isMM() ? '✅ Admin Security Settings ပြောင်းလဲပြီးပါပြီ။' : '✅ Admin Security Settings updated!', 'success');
     };
   }
 

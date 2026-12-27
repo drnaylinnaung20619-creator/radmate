@@ -1,5 +1,6 @@
 {
   "version": "6.5.3",
+  "revision": "r38",
   "name": "RadMate (Pro) v6.5.3",
-  "notes": "Pro badge on User & Admin mobile/desktop/auth headers; softer transparent Auto Answer watermark; Skull Batch 1 visually verified arrow-pins added (moeller_7 Towne 10 pins + moeller_9 Waters 14 pins -> 10 core views / 161 pins); all R9-R15 fixes included."
+  "notes": "Cloud-locked PBKDF2-SHA256 Admin Password + 6-digit Recovery Confirmation Code + brute-force lockout; hardened security checks & headers; soothing botanical sage green + warm champagne gold + frosted glass UI theme."
 }

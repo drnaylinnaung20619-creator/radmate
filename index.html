@@ -13,7 +13,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RadMate (Pro) — Radiology Learning Platform" />
   <meta name="twitter:description" content="Standalone Web &amp; PWA radiology learning platform offering MCQs, clinical tools, calculators, TNM staging, videos, and reporting resources." />
-  <meta name="theme-color" content="#0f7657" />
+  <meta name="theme-color" content="#356852" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="RadMate (Pro)" />
@@ -34,24 +36,24 @@
         extend: {
           colors: {
             med: {
-              50: '#f1f9f5',
-              100: '#dcf2e7',
-              200: '#bce4d1',
-              500: '#16946c',
-              600: '#0f7657',
-              700: '#0c5e45',
-              800: '#0a4b37',
-              900: '#073b2b',
+              50: '#f2f6f3',
+              100: '#e1ebe5',
+              200: '#c4d8cc',
+              500: '#4b8368',
+              600: '#356852',
+              700: '#295341',
+              800: '#204234',
+              900: '#183328',
             },
             navy: {
               800: '#1e293b',
               900: '#0f172a',
             },
             gold: {
-              100: '#fef3c7',
-              400: '#fbbf24',
-              500: '#d99b00',
-              600: '#b47d00',
+              100: '#faf3e0',
+              400: '#d8b362',
+              500: '#c2963e',
+              600: '#9e7728',
             }
           },
           fontFamily: {
@@ -64,14 +66,29 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
-      background-color: #f1f9f5;
-      color: #0f172a;
+      background: linear-gradient(145deg, #eef4f0 0%, #f6f3eb 52%, #e9f1ec 100%);
+      background-attachment: fixed;
+      color: #16241d;
       -webkit-tap-highlight-color: transparent;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #d9ebe2;
-      box-shadow: 0 4px 18px rgba(15, 118, 87, 0.06);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(194, 150, 62, 0.22);
+      box-shadow: 0 8px 28px rgba(32, 66, 52, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+    body:not(.dark-theme):not(.neon-theme) header,
+    body:not(.dark-theme):not(.neon-theme) aside#desktop-sidebar,
+    body:not(.dark-theme):not(.neon-theme) nav#mobile-bottom-nav,
+    body:not(.dark-theme):not(.neon-theme) #modal-box {
+      background-color: rgba(252, 253, 252, 0.80) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: rgba(194, 150, 62, 0.24) !important;
+    }
+    body:not(.dark-theme):not(.neon-theme) .bg-med-600 {
+      box-shadow: 0 4px 14px rgba(53, 104, 82, 0.20), inset 0 1px 0 rgba(216, 179, 98, 0.25);
     }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -97,8 +114,8 @@
       animation: diamondGlow 3s ease-in-out infinite;
     }
     .frame-free-luxury {
-      background: linear-gradient(135deg, #0f7657, #34d399, #0c5e45);
-      box-shadow: 0 4px 12px rgba(15, 118, 87, 0.22);
+      background: linear-gradient(135deg, #356852, #6fa086, #c2963e);
+      box-shadow: 0 4px 12px rgba(53, 104, 82, 0.22);
     }
     html.dark-theme, body.dark-theme, body.dark-theme #app-shell, body.dark-theme main, body.dark-theme #tab-content-area {
       background-color: #0b1120 !important;
@@ -125,7 +142,7 @@
     body.dark-theme .text-slate-500 { color: #94a3b8 !important; }
     body.dark-theme .bg-white { background-color: #1e293b !important; color: #f1f5f9; }
     body.dark-theme .bg-slate-50 { background-color: #0f172a !important; }
-    body.dark-theme .bg-med-50 { background-color: rgba(15, 118, 87, 0.22) !important; }
+    body.dark-theme .bg-med-50 { background-color: rgba(53, 104, 82, 0.24) !important; }
     body.dark-theme .border-slate-200,
     body.dark-theme .border-slate-100,
     body.dark-theme .border-med-100 { border-color: #334155 !important; }
@@ -9773,29 +9790,12 @@
     }
 
     function openFounderSecurityModal() {
-      if (state.role !== 'admin') return;
-      openModal('🔑 Founder Security Settings', `
-        <form onsubmit="saveFounderSecurity(event)" class="space-y-3 text-xs">
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Authorized Admin Telegram ID</label>
-            <input id="fs-id" type="text" required value="${state.founderConfig.adminTelegramId}" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">New Founder Passcode</label>
-            <input id="fs-code" type="text" required value="${state.founderConfig.passcode}" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-white font-bold">Update Admin Security</button>
-        </form>
-      `);
+      if (typeof showToast === 'function') showToast('Admin Security is protected by Cloud-Locked PBKDF2 verification.', 'info');
     }
 
     function saveFounderSecurity(e) {
-      e.preventDefault();
-      if (state.role !== 'admin') return;
-      state.founderConfig.adminTelegramId = document.getElementById('fs-id').value.trim();
-      state.founderConfig.passcode = document.getElementById('fs-code').value.trim();
-      closeModal();
-      showToast('Admin Security Settings updated!', 'success');
+      if (e && e.preventDefault) e.preventDefault();
+      if (typeof showToast === 'function') showToast('Please use the verified Admin Security modal.', 'error');
     }
 
 
@@ -10036,7 +10036,7 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Temp Password</label>
-              <input id="admin-add-pass" type="text" value="RadMate2026" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+              <input id="admin-add-pass" type="password" required minlength="8" placeholder="Set strong temp password (min 8)" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Location</label>
@@ -10061,7 +10061,7 @@
       const name = document.getElementById('admin-add-name').value.trim();
       const phone = document.getElementById('admin-add-phone').value.trim();
       const email = document.getElementById('admin-add-email').value.trim();
-      const password = document.getElementById('admin-add-pass').value.trim() || 'RadMate2026';
+      const password = document.getElementById('admin-add-pass').value.trim(); if (password.length < 8) { showToast('Password must be at least 8 characters.', 'error'); return; }
       const location = document.getElementById('admin-add-loc').value.trim() || 'Myanmar';
       const verified = document.getElementById('admin-add-verified').checked;
       saveRegisteredUser({
@@ -16397,7 +16397,7 @@
             Admin Sign In
           </button>
           <form id="rm-maint-admin-form" class="hidden space-y-2 text-left pt-1"
-            onsubmit="event.preventDefault(); const inp=document.getElementById('rm-maint-admin-pass'); const code=(inp?inp.value:'').trim(); const expected=(typeof state!=='undefined'&&state.founderConfig&&state.founderConfig.passcode)||''; const err=document.getElementById('rm-maint-admin-err'); if(!expected||code!==expected){ if(err){err.textContent='Incorrect Admin Password.'; err.classList.remove('hidden');} return; } state.role='admin'; if(state.user){state.user.name='Dr. NLA (Founder & Admin)'; state.user.membership='Founder / Admin';} const ov=document.getElementById('rm-maintenance-lock-screen'); if(ov) ov.remove(); if(typeof showToast==='function') showToast('Admin signed in during Maintenance Mode!','success'); if(typeof renderApp==='function') renderApp();">
+            onsubmit="event.preventDefault(); (async()=>{ const inp=document.getElementById('rm-maint-admin-pass'); const code=(inp?inp.value:'').trim(); const err=document.getElementById('rm-maint-admin-err'); if(typeof window._rmVerifyAdminPasswordPlain!=='function'){ if(err){err.textContent='Security module not ready.'; err.classList.remove('hidden');} return; } const res=await window._rmVerifyAdminPasswordPlain(code); if(!res||!res.ok){ if(err){err.textContent=(res&&res.reason)||'Incorrect Admin Password.'; err.classList.remove('hidden');} return; } state.role='admin'; if(state.user){state.user.name='Dr. NLA (Founder & Admin)'; state.user.membership='Founder / Admin'; state.user.isAdmin=true;} const ov=document.getElementById('rm-maintenance-lock-screen'); if(ov) ov.remove(); if(typeof showToast==='function') showToast('Admin signed in during Maintenance Mode!','success'); if(typeof renderApp==='function') renderApp(); })();">
             <input id="rm-maint-admin-pass" type="password" placeholder="Enter Admin Password" required
               class="w-full px-3 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-amber-300" />
             <p id="rm-maint-admin-err" class="hidden text-[11px] font-bold text-rose-300"></p>

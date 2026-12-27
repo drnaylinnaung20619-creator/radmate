@@ -7,8 +7,8 @@
   "scope": "/radmate/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f1f9f5",
-  "theme_color": "#0f7657",
+  "background_color": "#eef4f0",
+  "theme_color": "#356852",
   "icons": [
     {
       "src": "/radmate/icon-192.png?v=619",
