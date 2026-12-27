@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RadMate (Pro) — Radiology Learning Platform" />
   <meta name="twitter:description" content="Standalone Web &amp; PWA radiology learning platform offering MCQs, clinical tools, calculators, TNM staging, videos, and reporting resources." />
-  <meta name="theme-color" content="#416d19" />
+  <meta name="theme-color" content="#0f7b5d" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -36,14 +36,14 @@
         extend: {
           colors: {
             med: {
-              50: '#f3f7ee',
-              100: '#e4edd8',
-              200: '#c9dbb2',
-              500: '#588c27',
-              600: '#416d19',
-              700: '#335713',
-              800: '#27430f',
-              900: '#1d320b',
+              50: '#eef7f4',
+              100: '#d5ece4',
+              200: '#add9ca',
+              500: '#1f9d78',
+              600: '#0f7b5d',
+              700: '#0b634b',
+              800: '#094e3b',
+              900: '#063b2d',
             },
             navy: {
               800: '#1e293b',
@@ -66,33 +66,31 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
-      background: linear-gradient(145deg, rgba(65, 109, 25, 0.16) 0%, #f5f8f0 48%, rgba(212, 175, 55, 0.12) 100%);
-      background-attachment: fixed;
-      color: #17230d;
+      background: #ffffff;
+      color: #0d211b;
       -webkit-tap-highlight-color: transparent;
     }
     .glass-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(65, 109, 25, 0.06));
+      background: rgba(15, 123, 93, 0.055);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.25px solid rgba(212, 175, 55, 0.72);
-      box-shadow: 0 8px 26px rgba(65, 109, 25, 0.10), inset 0 0 0 1px rgba(245, 224, 148, 0.45);
+      border: 1.25px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 8px 26px rgba(15, 123, 93, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
-    body:not(.dark-theme):not(.neon-theme) header,
-    body:not(.dark-theme):not(.neon-theme) aside#desktop-sidebar,
-    body:not(.dark-theme):not(.neon-theme) nav#mobile-bottom-nav,
-    body:not(.dark-theme):not(.neon-theme) #modal-box {
-      background: rgba(65, 109, 25, 0.11) !important;
-      background-color: rgba(246, 250, 240, 0.82) !important;
+    body:not(.dark-theme):not(.neon-theme):not(.sapphire-theme) header,
+    body:not(.dark-theme):not(.neon-theme):not(.sapphire-theme) aside#desktop-sidebar,
+    body:not(.dark-theme):not(.neon-theme):not(.sapphire-theme) nav#mobile-bottom-nav,
+    body:not(.dark-theme):not(.neon-theme):not(.sapphire-theme) #modal-box {
+      background-color: rgba(235, 247, 242, 0.76) !important;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1.25px solid rgba(212, 175, 55, 0.72) !important;
-      box-shadow: 0 6px 22px rgba(65, 109, 25, 0.10), inset 0 0 0 1px rgba(245, 224, 148, 0.35);
+      border: 1.25px solid rgba(212, 175, 55, 0.65) !important;
+      box-shadow: 0 6px 22px rgba(15, 123, 93, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
-    body:not(.dark-theme):not(.neon-theme) .bg-med-600 {
-      background-color: rgba(65, 109, 25, 0.90) !important;
-      border: 1px solid rgba(212, 175, 55, 0.65) !important;
-      box-shadow: 0 4px 14px rgba(65, 109, 25, 0.24), inset 0 1px 0 rgba(245, 224, 148, 0.40);
+    body:not(.dark-theme):not(.neon-theme):not(.sapphire-theme) .bg-med-600 {
+      background-color: rgba(15, 123, 93, 0.88) !important;
+      border: 1px solid rgba(212, 175, 55, 0.58) !important;
+      box-shadow: 0 4px 14px rgba(15, 123, 93, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.30);
     }
     body.dark-theme .glass-card {
       border: 1.25px solid rgba(212, 175, 55, 0.52) !important;
@@ -121,8 +119,8 @@
       animation: diamondGlow 3s ease-in-out infinite;
     }
     .frame-free-luxury {
-      background: linear-gradient(135deg, #416d19, #6ea034, #d4af37);
-      box-shadow: 0 4px 12px rgba(65, 109, 25, 0.28);
+      background: linear-gradient(135deg, #0f7b5d, #34b891, #d4af37);
+      box-shadow: 0 4px 12px rgba(15, 123, 93, 0.25);
     }
     html.dark-theme, body.dark-theme, body.dark-theme #app-shell, body.dark-theme main, body.dark-theme #tab-content-area {
       background-color: #0b1120 !important;
@@ -149,7 +147,7 @@
     body.dark-theme .text-slate-500 { color: #94a3b8 !important; }
     body.dark-theme .bg-white { background-color: #1e293b !important; color: #f1f5f9; }
     body.dark-theme .bg-slate-50 { background-color: #0f172a !important; }
-    body.dark-theme .bg-med-50 { background-color: rgba(65, 109, 25, 0.26) !important; }
+    body.dark-theme .bg-med-50 { background-color: rgba(15, 123, 93, 0.24) !important; }
     body.dark-theme .border-slate-200,
     body.dark-theme .border-slate-100,
     body.dark-theme .border-med-100 { border-color: #334155 !important; }
@@ -198,6 +196,58 @@
     body.neon-theme .bg-med-600 {
       background: linear-gradient(135deg, #06b6d4, #8b5cf6) !important;
       box-shadow: 0 0 12px rgba(34, 211, 238, 0.4) !important;
+    }
+    html.sapphire-theme, body.sapphire-theme {
+      background: linear-gradient(145deg, #071933 0%, #0d2e5c 50%, #081e3f 100%) !important;
+      background-attachment: fixed !important;
+      color: #e6f0ff !important;
+    }
+    body.sapphire-theme #app-shell, body.sapphire-theme main, body.sapphire-theme #tab-content-area {
+      background: transparent !important;
+      background-image: none !important;
+      color: #e6f0ff !important;
+    }
+    body.sapphire-theme .glass-card {
+      background: rgba(19, 64, 116, 0.42) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.25px solid rgba(147, 197, 253, 0.42) !important;
+      box-shadow: 0 8px 28px rgba(4, 16, 36, 0.42), inset 0 1px 0 rgba(219, 234, 254, 0.22) !important;
+    }
+    body.sapphire-theme header,
+    body.sapphire-theme aside#desktop-sidebar,
+    body.sapphire-theme nav#mobile-bottom-nav,
+    body.sapphire-theme #modal-box {
+      background-color: rgba(10, 34, 68, 0.82) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.25px solid rgba(147, 197, 253, 0.38) !important;
+      color: #eef5ff !important;
+      box-shadow: 0 6px 24px rgba(3, 12, 28, 0.45) !important;
+    }
+    body.sapphire-theme .text-navy-900 { color: #dbeafe !important; }
+    body.sapphire-theme .text-slate-800,
+    body.sapphire-theme .text-slate-700 { color: #e0edff !important; }
+    body.sapphire-theme .text-slate-600,
+    body.sapphire-theme .text-slate-500 { color: #93c5fd !important; }
+    body.sapphire-theme .bg-white { background-color: rgba(15, 46, 90, 0.78) !important; color: #eff6ff; }
+    body.sapphire-theme .bg-slate-50 { background-color: rgba(9, 29, 58, 0.72) !important; }
+    body.sapphire-theme .bg-med-50 { background-color: rgba(37, 99, 235, 0.22) !important; }
+    body.sapphire-theme .border-slate-200,
+    body.sapphire-theme .border-slate-100,
+    body.sapphire-theme .border-med-100,
+    body.sapphire-theme .border-med-200 { border-color: rgba(147, 197, 253, 0.30) !important; }
+    body.sapphire-theme input,
+    body.sapphire-theme select,
+    body.sapphire-theme textarea {
+      background-color: rgba(7, 24, 50, 0.88) !important;
+      color: #eff6ff !important;
+      border-color: rgba(96, 165, 250, 0.45) !important;
+    }
+    body.sapphire-theme .bg-med-600 {
+      background: linear-gradient(135deg, #1d4ed8, #0f52ba) !important;
+      border: 1px solid rgba(191, 219, 254, 0.45) !important;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.38) !important;
     }
     body.dark-theme input,
     body.dark-theme select,
@@ -968,8 +1018,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.4',
-        latestVersion: 'v6.5.4',
+        appVersion: 'v6.5.4a',
+        latestVersion: 'v6.5.4a',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -1141,7 +1191,7 @@
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     try {
       const savedTheme = localStorage.getItem('radmate_theme_v1');
-      if (savedTheme === 'dark' || savedTheme === 'neon') state.theme = savedTheme;
+      if (savedTheme === 'dark' || savedTheme === 'neon' || savedTheme === 'sapphire') state.theme = savedTheme;
     } catch (e) {}
     try {
       const urlParams = new URLSearchParams(window.location.search);
@@ -3058,7 +3108,7 @@
     }
 
     function setThemeMode(mode) {
-      state.theme = (mode === 'dark' || mode === 'neon') ? mode : 'light';
+      state.theme = (mode === 'dark' || mode === 'neon' || mode === 'sapphire') ? mode : 'light';
       applyTheme();
       try { localStorage.setItem('radmate_theme_v1', state.theme); } catch (e) {}
       if (state.authScreen === 'app' && state.activeTab === 'profile') {
@@ -3068,21 +3118,25 @@
     }
 
     function toggleTheme() {
-      const next = state.theme === 'light' ? 'dark' : (state.theme === 'dark' ? 'neon' : 'light');
-      setThemeMode(next);
+      const order = ['light', 'dark', 'neon', 'sapphire'];
+      const idx = order.indexOf(state.theme);
+      setThemeMode(order[(idx + 1) % order.length]);
     }
 
     function applyTheme() {
       const isDark = state.theme === 'dark';
       const isNeon = state.theme === 'neon';
+      const isSapphire = state.theme === 'sapphire';
       document.documentElement.classList.toggle('dark-theme', isDark);
       document.documentElement.classList.toggle('neon-theme', isNeon);
+      document.documentElement.classList.toggle('sapphire-theme', isSapphire);
       document.body.classList.toggle('dark-theme', isDark);
       document.body.classList.toggle('neon-theme', isNeon);
+      document.body.classList.toggle('sapphire-theme', isSapphire);
       const b1 = document.getElementById('auth-theme-btn');
       const b2 = document.getElementById('app-theme-btn');
-      if (b1) b1.textContent = isNeon ? '⚡ Neon' : (isDark ? '🌙 Dark' : '☀️ Light');
-      if (b2) b2.textContent = isNeon ? '⚡' : (isDark ? '🌙' : '☀️');
+      if (b1) b1.textContent = isSapphire ? '💎 Sapphire' : (isNeon ? '⚡ Neon' : (isDark ? '🌙 Dark' : '☀️ Light'));
+      if (b2) b2.textContent = isSapphire ? '💎' : (isNeon ? '⚡' : (isDark ? '🌙' : '☀️'));
     }
 
     function getRemainingDaysPillText(u) {
@@ -8967,13 +9021,14 @@
                 </div>
                 <p class="text-slate-600"><strong>Phone:</strong> ${u.phone || 'Not set'} &nbsp;|&nbsp; <strong>Gmail:</strong> ${u.email || 'Not set'}</p>
 
-                <!-- 1. Theme Selector (White / Dark / Neon) -->
+                <!-- 1. Theme Selector (White / Dark / Neon / Sapphire) -->
                 <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
                   <p class="font-bold text-navy-900">🎨 App Theme</p>
-                  <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="setThemeMode('light')" class="py-2 px-3 rounded-xl border font-bold text-xs transition ${state.theme === 'light' ? 'bg-med-600 text-white border-med-600 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200'}">☀️ White</button>
-                    <button type="button" onclick="setThemeMode('dark')" class="py-2 px-3 rounded-xl border font-bold text-xs transition ${state.theme === 'dark' ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200'}">🌙 Dark</button>
-                    <button type="button" onclick="setThemeMode('neon')" class="py-2 px-3 rounded-xl border font-bold text-xs transition ${state.theme === 'neon' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white border-cyan-400 shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200'}">⚡ Neon</button>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button type="button" onclick="setThemeMode('light')" class="py-2 px-2.5 rounded-xl border font-bold text-xs transition ${state.theme === 'light' ? 'bg-med-600 text-white border-med-600 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200'}">🌿 Jade White</button>
+                    <button type="button" onclick="setThemeMode('dark')" class="py-2 px-2.5 rounded-xl border font-bold text-xs transition ${state.theme === 'dark' ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200'}">🌙 Dark</button>
+                    <button type="button" onclick="setThemeMode('neon')" class="py-2 px-2.5 rounded-xl border font-bold text-xs transition ${state.theme === 'neon' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white border-cyan-400 shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200'}">⚡ Neon</button>
+                    <button type="button" onclick="setThemeMode('sapphire')" class="py-2 px-2.5 rounded-xl border font-bold text-xs transition ${state.theme === 'sapphire' ? 'bg-gradient-to-r from-blue-800 to-blue-500 text-white border-blue-300 shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200'}">💎 Sapphire</button>
                   </div>
                 </div>
 
@@ -8996,7 +9051,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4a'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -10871,7 +10926,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.4', 915, 526);
+        ctx.fillText('v6.5.4a', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12288,7 +12343,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4', latestVersion: 'v6.5.4', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4a', latestVersion: 'v6.5.4a', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12319,7 +12374,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.4';
+    window.RADMATE_APP_VERSION = 'v6.5.4a';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12379,7 +12434,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4a'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -14024,7 +14079,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4a'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14766,7 +14821,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.4';
+    const LIVE_VER = 'v6.5.4a';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15093,7 +15148,7 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.4';
+  window.RADMATE_LIVE_VERSION = 'v6.5.4a';
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');

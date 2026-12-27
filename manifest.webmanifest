@@ -7,8 +7,8 @@
   "scope": "/radmate/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f3f7ee",
-  "theme_color": "#416d19",
+  "background_color": "#ffffff",
+  "theme_color": "#0f7b5d",
   "icons": [
     {
       "src": "/radmate/icon-192.png?v=619",
@@ -29,5 +29,5 @@
       "purpose": "maskable"
     }
   ],
-  "version": "6.5.4"
+  "version": "6.5.4a"
 }
