@@ -1,6 +1,6 @@
 {
-  "version": "6.5.4",
+  "version": "6.5.4a",
   "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4",
-  "notes": "Transparent modern Green (#416d19) UI theme with classic gold line borders (#d4af37); includes Cloud-locked PBKDF2 Admin Password security, Anatomy Studio translucent label & pointer ring, and dual-contrast email watermark."
+  "name": "RadMate (Pro) v6.5.4a",
+  "notes": "Pure white background (#ffffff) with Jade Green transparency (#0f7b5d) & gold line borders; new Sapphire Theme (💎 Sapphire); verified Firestore protected module hooks & 101 Radiology Secrets intact."
 }
