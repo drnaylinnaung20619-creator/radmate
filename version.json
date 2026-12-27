@@ -1,6 +1,6 @@
 {
   "version": "6.5.4n",
-  "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4n",
-  "notes": "Fixed Workmate vertical scrolling (overflow-x: clip), fully removed JS pull-down-to-refresh gesture, added Hollow Organs/Ducts/Vessels Calculator with Radiology pearls/references + Full-Screen Back/Close/Reset controls, added Reset/Full-Screen to USG Organ Volume Calculator, added interactive BP Segments, Couinaud Liver Segments, Lymph Node Regions & CNS Blood Supply modules to Sectional Anatomy, made Radiographic Anatomy labels transparent with crisp outlined text & larger viewer images, and fixed drifted Pocket Atlas schematic pins & white margins (moeller_89, moeller_189). Includes all v6.5.4m-e fixes."
+  "revision": "r2",
+  "name": "RadMate (Pro) v6.5.4n (r2)",
+  "notes": "Updated internal appMeta/RADMATE_APP_VERSION/RADMATE_LIVE_VERSION/LIVE_VER to v6.5.4n, added explicit renderHollowOrgansCalc() hook on Calculator tab mount, and bumped Service Worker cache to radmate-pwa-v654n-r2. Includes all v6.5.4n Workmate scroll, pull-to-refresh removal, Hollow Organs & Vessels Calculator, Full-Screen/Reset buttons, Sectional Anatomy modules & transparent Radiographic Anatomy labels."
 }

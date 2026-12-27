@@ -1084,8 +1084,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.4m',
-        latestVersion: 'v6.5.4m',
+        appVersion: 'v6.5.4n',
+        latestVersion: 'v6.5.4n',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -6540,6 +6540,7 @@
         setTimeout(() => {
           computeVolume(); computeContrastProtocol(); computeAdrenalWashout();
           computePSAD(); computeNASCET(); computeVDT(); computeSteatosis(); computeCTR(); computeRI();
+          if (window.renderHollowOrgansCalc) window.renderHollowOrgansCalc();
           if (window.renderUsgOrganVolumeCalculator) window.renderUsgOrganVolumeCalculator();
           if (window._rmInstallRadsFigoHooks) window._rmInstallRadsFigoHooks();
           if (window.renderExtraRadiologyCalculators) window.renderExtraRadiologyCalculators();
@@ -9132,7 +9133,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4m'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4n'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -11007,7 +11008,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.4m', 915, 526);
+        ctx.fillText('v6.5.4n', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12424,7 +12425,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4m', latestVersion: 'v6.5.4m', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4n', latestVersion: 'v6.5.4n', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12455,7 +12456,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.4m';
+    window.RADMATE_APP_VERSION = 'v6.5.4n';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12515,7 +12516,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4m'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4n'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -14161,7 +14162,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4m'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4n'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14903,7 +14904,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.4m';
+    const LIVE_VER = 'v6.5.4n';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15230,8 +15231,8 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.4m';
-  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4m'; state.appMeta.currentVersion = 'v6.5.4m'; } } catch (_) {}
+  window.RADMATE_LIVE_VERSION = 'v6.5.4n';
+  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4n'; state.appMeta.currentVersion = 'v6.5.4n'; } } catch (_) {}
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -17178,7 +17179,7 @@ window.applyMaintAllowedPicker = function (saveNow) {
 </script>
 
 <script>
-    // === v6.1.2 / v6.5.4m Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
+    // === v6.1.2 / v6.5.4n Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
     window.mergeTextbookMcqs = function mergeTextbookMcqs() {
       try {
         if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS)) return;
