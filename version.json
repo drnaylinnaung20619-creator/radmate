@@ -1,6 +1,6 @@
 {
-  "version": "6.5.4c",
+  "version": "6.5.4g",
   "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4c",
-  "notes": "Anatomy Studio auto-selects first pinned label (Pearl box, label popup & left pulsing pointer ring always visible); strict mobile/tablet viewport lock (no pinch/shift); interactive Calculator modal for all Classifications & Staging (incl. TI-RADS, ASPECTS, TNM)."
+  "name": "RadMate (Pro) v6.5.4g",
+  "notes": "Cropped white side/edge border strips across 410 Radiology Sign images (Ho & Eisenberg), 3 Chest/Abdomen sign images, and 327 Pathology Picture Test images. Fixed 580 PDF ligature splits (e.g., 'fi lling' -> 'filling', 'fl uoroscopy' -> 'fluoroscopy'), 64 broken hyphen line-wraps, and 39 mid-word space typos in Radiology Signs."
 }

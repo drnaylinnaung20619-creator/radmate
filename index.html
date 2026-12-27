@@ -1077,8 +1077,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.4c',
-        latestVersion: 'v6.5.4c',
+        appVersion: 'v6.5.4g',
+        latestVersion: 'v6.5.4g',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -9114,7 +9114,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4c'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4g'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -10989,7 +10989,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.4c', 915, 526);
+        ctx.fillText('v6.5.4g', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12406,7 +12406,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4c', latestVersion: 'v6.5.4c', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4g', latestVersion: 'v6.5.4g', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12437,7 +12437,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.4c';
+    window.RADMATE_APP_VERSION = 'v6.5.4g';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12497,7 +12497,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4c'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4g'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -12823,7 +12823,7 @@
     checkCurrentUserEnforcement();
     setInterval(checkDailyMotivationAndUpdates, 60000);
   </script>
-<script src="data/signs_images.js" async onload="if(typeof state!=='undefined' && state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus();"></script>
+<script src="data/signs_images.js?v=6.5.4g" async onload="(function(){try{if(Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN)){window.RADMATE_SIGNS_DATA=window.RADMATE_SIGNS_DATA||[];var _s=new Set(window.RADMATE_SIGNS_DATA.map(function(x){return x&&x.id;}).filter(Boolean));window.RADMATE_SIGNS_CHEST_ABDOMEN.forEach(function(x){if(x&&x.id&&!_s.has(x.id)){window.RADMATE_SIGNS_DATA.push(x);_s.add(x.id);}});}}catch(_){}if(typeof state!=='undefined' && !document.getElementById('rm-sec-anat-modal') && !document.getElementById('rm-auto-quiz-overlay')){if(state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus(); else if(state.activeTab==='learning' && state.learning && state.learning.qType==='Signs in Radiology' && typeof renderTabContent==='function') renderTabContent();}})();"></script>
   <script src="data/pic_test_cases.js" async onload="if(typeof state!=='undefined' && state.activeTab==='learning' && state.learning && state.learning.mode==='picture' && typeof refreshLearningUI==='function') refreshLearningUI();"></script>
 <script>
     // ==================== RADMATE v6.1.2 (Beta) UPGRADES ====================
@@ -13309,7 +13309,18 @@
     function renderUsgMeasurementsTool() {
       const list = window.RADMATE_USG_MEASUREMENTS || [];
       if (list.length === 0) {
-        return `<div class="p-6 text-center text-xs text-slate-500">⏳ Loading USG Measurements (2016 Measurement in US)...</div>`;
+        const _st = window.__RM_PROTECTED_STATUS__ || {};
+        const _msg = _st.code === 'manifest-missing'
+          ? 'Firestore radmate_content/_manifest is not uploaded yet. Upload your data pack in Admin Uploader to sync USG Measurements.'
+          : _st.code === 'permission-denied'
+            ? 'Firestore Rules blocked radmate_content. Please verify your Firestore Rules & verified email.'
+            : _st.code === 'email-unverified'
+              ? 'Please verify your email address to sync protected USG Measurements.'
+              : 'Loading USG Measurements from Cloud Firestore...';
+        return `<div class="p-6 text-center space-y-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-semibold text-slate-600">⏳ ${_msg}</div>
+          <button type="button" onclick="window.reloadProtectedFirestoreData && window.reloadProtectedFirestoreData(true);" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm">🔄 Retry Cloud Sync</button>
+        </div>`;
       }
       const chapters = ['All', ...Array.from(new Set(list.map(x => x.chapter)))];
       const chFilter = window._usgChapterFilter || 'All';
@@ -13383,6 +13394,7 @@
           q1Ans: {}, // signId -> chosenIdx
           q2Ans: {}, // signId -> chosenIdx
           examSubmitted: false,
+          shuffle: false,
           items: []
         };
       }
@@ -13404,10 +13416,13 @@
       };
       let pool = all.filter(s => (ch === 'All' || s.system === ch) && _matchMod(s));
       if (pool.length === 0) pool = all.filter(s => ch === 'All' || s.system === ch);
-      const _builtKey = ch + '|' + mod;
+      const _shuf = !!window._rsQuiz.shuffle;
+      const _builtKey = ch + '|' + mod + '|' + (_shuf ? 'S' : 'O');
       if (window._rsQuiz.items.length === 0 || window._rsQuiz._builtFor !== _builtKey) {
         window._rsQuiz._builtFor = _builtKey;
-        const seeded = [...pool].sort((a, b) => a.page - b.page);
+        const seeded = _shuf
+          ? [...pool].sort(() => Math.random() - 0.5)
+          : [...pool].sort((a, b) => (a.page || 0) - (b.page || 0));
         window._rsQuiz.items = seeded.slice(0, Math.min(window._rsQuiz.setSize, seeded.length)).map((s, idx) => {
           // 5 choices for Q1 (Sign name)
           const sameSys = all.filter(x => x.id !== s.id && x.system === s.system);
@@ -13496,6 +13511,7 @@
                 <option value="100" ${qz.setSize===100?'selected':''}>100 Signs</option>
               </select>
               <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold">📚 ${all.length} Signs in Atlas</span>
+              <button onclick="window._rsQuiz.shuffle=!window._rsQuiz.shuffle;window._rsQuiz.items=[];renderTabContent();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${qz.shuffle ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-amber-300'}">${qz.shuffle ? '🔀 Shuffle: ON' : '📄 Shuffle: OFF'}</button>
               <button onclick="window._rsQuiz.items=[];renderTabContent();" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">🔄 Reset Set</button>
             </div>
           </div>
@@ -13510,7 +13526,11 @@
               </div>
             ` : `
             <div class="rounded-2xl bg-slate-950 p-3 flex items-center justify-center">
-              ${((imgs[s.id] || s.img || (/^yudin_(chest|abdomen)_\d+$/.test(s.id) ? 'images/signs_ca/' + s.id + '.jpg?v=652r5' : ''))) ? `<img src="${imgs[s.id] || s.img || (/^yudin_(chest|abdomen)_\d+$/.test(s.id) ? 'images/signs_ca/' + s.id + '.jpg?v=652r5' : '')}" alt="Radiology Sign" class="max-h-96 w-auto rounded-xl object-contain" onerror="this.style.display='none'" />` : `<div class="p-4 text-left text-slate-100 space-y-1.5 max-w-xl"><div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">${s.system} • ${s.modality} • ${s.source || 'Atlas'}</div><div class="text-xs sm:text-sm leading-relaxed text-slate-100">${s.findings || s.discussion || 'Review the imaging features and identify this classic sign.'}</div></div>`}
+              ${(() => {
+                const _src = imgs[s.id] || s.img || (/^(yudin_(chest|abdomen)_\d+|tm_chest_(2|19|22|24))$/.test(s.id) ? 'images/signs_ca/' + s.id + '.jpg?v=654d' : '');
+                const _fb = `<div class="p-4 text-left text-slate-100 space-y-1.5 max-w-xl"><div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">${s.system} • ${s.modality} • ${s.source || 'Atlas'}</div><div class="text-xs sm:text-sm leading-relaxed text-slate-100">${s.findings || s.discussion || 'Review the imaging features and identify this classic sign.'}</div></div>`;
+                return _src ? `<img src="${_src}" alt="Radiology Sign" class="max-h-96 w-auto rounded-xl object-contain" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';" /><div style="display:none">${_fb}</div>` : _fb;
+              })()}
             </div>
 
             <!-- Question 1: What is this sign? -->
@@ -14142,7 +14162,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4c'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4g'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14884,7 +14904,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.4c';
+    const LIVE_VER = 'v6.5.4g';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15211,8 +15231,8 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.4c';
-  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4c'; state.appMeta.currentVersion = 'v6.5.4c'; } } catch (_) {}
+  window.RADMATE_LIVE_VERSION = 'v6.5.4g';
+  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4g'; state.appMeta.currentVersion = 'v6.5.4g'; } } catch (_) {}
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -15531,7 +15551,7 @@
             <button onclick="closeModal();selectQType('MCQ');setCategoryFilter('all');" class="w-full p-2.5 rounded-xl bg-emerald-600 text-white font-extrabold text-left">📚 All MCQs</button>
             <button onclick="closeModal();selectQType('MCQ');setCategoryFilter('Grainger MCQs');" class="w-full p-2.5 rounded-xl bg-teal-700 text-white font-extrabold text-left">📖 Grainger MCQs</button>
             <button onclick="closeModal();selectQType('MCQ');setCategoryFilter('Dacie MCQs');" class="w-full p-2.5 rounded-xl bg-emerald-800 text-white font-extrabold text-left">📘 Dacie MCQs</button>
-            <button onclick="showToast('Pathology Picture Test — Coming Soon!','info');" class="w-full p-2.5 rounded-xl bg-slate-200 text-slate-600 font-bold text-left">🧪 Pathology Picture Test (Coming Soon)</button>
+            <button onclick="closeModal();window.openPathologyPicTest&&window.openPathologyPicTest();" class="w-full p-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-left flex items-center justify-between"><span>🧪 Pathology Picture Test</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/20">328 Spot Cases</span></button>
             <button onclick="closeModal();selectQType('Differential Diagnosis');" class="w-full p-2.5 rounded-xl bg-violet-600 text-white font-extrabold text-left">🧠 Differential Diagnosis</button>
             <button onclick="closeModal();selectQType('MSQ Pearls');" class="w-full p-2.5 rounded-xl bg-amber-600 text-white font-extrabold text-left">💎 MSQ Pearls</button>
             <button onclick="closeModal();selectQType('Reporting Practice');" class="w-full p-2.5 rounded-xl bg-teal-600 text-white font-extrabold text-left">📝 Reporting Practice</button>
@@ -15679,7 +15699,10 @@
         l.categoryFilter = 'Medical Physics MCQs';
       }
     } else if (track === 'year234') {
-      if (sub === 'path_pic' || sub === 'path_msq') {
+      if (sub === 'path_pic') {
+        l.qType = '__PATHOLOGY_PIC__';
+        if (window._rmPathPic) window._rmPathPic.idx = 0;
+      } else if (sub === 'path_msq') {
         l.qType = '__COMING_SOON__';
       } else if (sub === 'ddx') {
         l.qType = 'Differential Diagnosis';
@@ -15829,7 +15852,7 @@
           ['dacie_mcq', '📘 Dacie (500)'],
           ['others_mcq', '📚 Others (1,645)'],
           ['ddx', 'Differential Diagnosis'],
-          ['path_pic', 'Pathology Picture Test'],
+          ['path_pic', '🧪 Pathology Picture Test (328)'],
           ['path_msq', 'Pathology MSQ Pearls'],
           ['signs', 'Signs in Radiology'],
           ['reporting', 'Reporting Practice']
@@ -15906,6 +15929,9 @@
       const header = _renderTrackHeader(track, sub);
       if (state.learning && state.learning.qType === '__ANATOMY_MSQ__') {
         return `<div class="space-y-3 rm-track-scoped">${header}${window._renderAnatomyMsqModule ? window._renderAnatomyMsqModule() : _renderComingSoon('Anatomy MSQ')}</div>`;
+      }
+      if (state.learning && state.learning.qType === '__PATHOLOGY_PIC__') {
+        return `<div class="space-y-3 rm-track-scoped">${header}${window._renderPathologyPicModule ? window._renderPathologyPicModule() : _renderComingSoon('Pathology Picture Test')}</div>`;
       }
       if (state.learning && state.learning.qType === '__COMING_SOON__') {
         const lbl = sub === 'anatomy_msq' ? 'Anatomy MSQ Pearls (Coming Soon)'
@@ -18382,13 +18408,14 @@ function _renderBontStudyModal() {
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="data/signs_chest_abdomen.js?v=6.5.3r3" defer></script>
+  <script src="data/signs_chest_abdomen.js?v=6.5.4g" defer></script>
+  <script src="data/pathology_pic_cases.js?v=6.5.4g" defer></script>
   <script src="data/pocket_atlas_anatomy.js?v=6.5.3r35" defer></script>
-  <script src="firestore_content_manager.js?v=6.5.3r39"></script>
-  <script src="auto_quiz_mode.js?v=653r3"></script>
+  <script src="firestore_content_manager.js?v=6.5.4g"></script>
+  <script src="auto_quiz_mode.js?v=6.5.4g"></script>
   <script src="radmate_economy_and_admin_tools.js?v=646"></script>
   <script src="radmate_admin_sync.js?v=654b"></script>
-  <script src="sectional_anatomy_studio.js?v=6.5.4c"></script>
+  <script src="sectional_anatomy_studio.js?v=6.5.4g"></script>
 <script src="firebase_auth_bridge.js"></script>
 <script src="content_protection.js?v=6.5.3r39"></script>
 <script id="rm-v654c-upgrades">
@@ -18527,6 +18554,217 @@ function _renderBontStudyModal() {
         <button type="button" onclick="window._rmCopyCalcReport(window._rmLastCalcLine || '')" class="w-full py-2.5 rounded-xl bg-med-600 hover:bg-med-700 text-white font-bold">📋 Copy Report Summary</button>
       </div>
     `);
+  };
+})();
+</script>
+
+
+<script id="rm-pathology-pic-module">
+(function() {
+  window._rmPathPic = window._rmPathPic || {
+    system: 'All',
+    shuffle: false,
+    idx: 0,
+    order: [],
+    answers: {}, // id -> chosen option index
+    score: 0
+  };
+
+  function _esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function _getAllCases() {
+    return Array.isArray(window.RADMATE_PATHOLOGY_PIC_CASES) ? window.RADMATE_PATHOLOGY_PIC_CASES : [];
+  }
+
+  function _getFilteredList() {
+    const st = window._rmPathPic;
+    const all = _getAllCases();
+    const base = (st.system === 'All') ? all : all.filter(c => c.system === st.system);
+    if (!st.shuffle) {
+      return base;
+    }
+    if (st.orderKey !== st.system || st.order.length !== base.length) {
+      const idxs = base.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      st.order = idxs;
+      st.orderKey = st.system;
+    }
+    return st.order.map(i => base[i]).filter(Boolean);
+  }
+
+  function _refreshUI() {
+    if (typeof renderApp === 'function') renderApp();
+    else if (typeof render === 'function') render();
+  }
+
+  window.openPathologyPicTest = function() {
+    try {
+      window._rmActiveLearnTrack = 'year234';
+      window._rmActiveTrackSub = 'path_pic';
+      if (typeof state !== 'undefined' && state.learning) {
+        state.activeTab = 'learn';
+        state.learning.qType = '__PATHOLOGY_PIC__';
+      }
+      window._rmPathPic.idx = 0;
+      _refreshUI();
+    } catch (e) { console.error(e); }
+  };
+
+  window.pathPicSetSystem = function(sys) {
+    const st = window._rmPathPic;
+    st.system = sys || 'All';
+    st.idx = 0;
+    st.order = [];
+    st.orderKey = '';
+    _refreshUI();
+  };
+
+  window.pathPicToggleShuffle = function() {
+    const st = window._rmPathPic;
+    st.shuffle = !st.shuffle;
+    st.idx = 0;
+    st.order = [];
+    st.orderKey = '';
+    _refreshUI();
+  };
+
+  window.pathPicPick = function(caseId, optIdx) {
+    const st = window._rmPathPic;
+    if (st.answers[caseId] !== undefined) return;
+    st.answers[caseId] = optIdx;
+    const all = _getAllCases();
+    const c = all.find(x => x.id === caseId);
+    if (c && optIdx === c.answerIdx) st.score += 1;
+    _refreshUI();
+  };
+
+  window.pathPicNav = function(delta) {
+    const st = window._rmPathPic;
+    const list = _getFilteredList();
+    if (!list.length) return;
+    st.idx = Math.max(0, Math.min(list.length - 1, st.idx + delta));
+    _refreshUI();
+  };
+
+  window.pathPicRestart = function() {
+    const st = window._rmPathPic;
+    st.answers = {};
+    st.score = 0;
+    st.idx = 0;
+    st.order = [];
+    st.orderKey = '';
+    _refreshUI();
+  };
+
+  window._renderPathologyPicModule = function() {
+    const all = _getAllCases();
+    if (!all.length) {
+      return `<div class="glass-card rounded-2xl p-6 text-center border border-slate-200">
+        <div class="text-2xl mb-2">🧪</div>
+        <div class="font-extrabold text-sm text-navy-900">Loading Pathology Picture Test...</div>
+        <p class="text-xs text-slate-500 mt-1">If this stays empty, tap Refresh to reload the spot-diagnosis library.</p>
+      </div>`;
+    }
+
+    const st = window._rmPathPic;
+    const sysCounts = { All: all.length };
+    all.forEach(c => { sysCounts[c.system] = (sysCounts[c.system] || 0) + 1; });
+    const systems = ['All', 'MSK', 'Chest', 'CVS', 'GI & HB', 'GU', 'OB/GYN & Breast', 'Head & Neck / Neuro', 'Scrotum'].filter(s => sysCounts[s] > 0);
+
+    const list = _getFilteredList();
+    if (st.idx >= list.length) st.idx = 0;
+    const c = list[st.idx];
+    const picked = st.answers[c.id];
+    const answered = (picked !== undefined);
+    const totalAnswered = Object.keys(st.answers).length;
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+
+    const pillsHtml = systems.map(s => {
+      const active = (st.system === s);
+      const cls = active
+        ? 'bg-rose-600 text-white border-rose-700 shadow-sm'
+        : 'bg-white text-slate-700 border-slate-200 hover:bg-rose-50 hover:border-rose-300';
+      return `<button type="button" onclick="window.pathPicSetSystem('${_esc(s)}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${cls}">${_esc(s)} (${sysCounts[s]})</button>`;
+    }).join('');
+
+    const optsHtml = (c.options || []).slice(0, 5).map((opt, i) => {
+      const isCorrect = (i === c.answerIdx);
+      const isPicked = (i === picked);
+      let cls = 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50 hover:border-med-400';
+      let badge = '';
+      if (answered) {
+        if (isCorrect) {
+          cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-200';
+          badge = '<span class="ml-auto text-emerald-700 font-extrabold text-xs">✅ Correct Answer</span>';
+        } else if (isPicked && !isCorrect) {
+          cls = 'bg-rose-50 border-rose-500 text-rose-900 ring-2 ring-rose-200';
+          badge = '<span class="ml-auto text-rose-700 font-extrabold text-xs">❌ Your Choice</span>';
+        } else {
+          cls = 'bg-slate-50 border-slate-200 text-slate-400 opacity-80';
+        }
+      }
+      return `<button type="button" ${answered ? 'disabled' : ''} onclick="window.pathPicPick('${_esc(c.id)}', ${i})" class="w-full text-left px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition ${cls}">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-extrabold shrink-0 ${answered && isCorrect ? 'bg-emerald-600 text-white' : (answered && isPicked ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700')}">${letters[i] || (i + 1)}</span>
+        <span class="leading-snug">${_esc(opt)}</span>
+        ${badge}
+      </button>`;
+    }).join('');
+
+    const feedbackHtml = answered ? `
+      <div class="mt-3 p-3.5 rounded-xl border ${picked === c.answerIdx ? 'bg-emerald-50/90 border-emerald-300' : 'bg-amber-50/90 border-amber-300'} space-y-1">
+        <div class="text-xs font-extrabold ${picked === c.answerIdx ? 'text-emerald-800' : 'text-amber-900'}">
+          ${picked === c.answerIdx ? '🎉 Correct!' : '📌 Correct Spot Diagnosis:'} ${_esc(c.diagnosis)}
+        </div>
+        ${c.explanation ? `<p class="text-[11px] sm:text-xs text-slate-700 leading-relaxed">${_esc(c.explanation)}</p>` : ''}
+      </div>` : '';
+
+    return `
+      <div class="glass-card rounded-2xl p-3 sm:p-5 border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="font-extrabold text-sm sm:text-base text-navy-900">🧪 Pathology Picture Test • Spot Diagnosis</h4>
+            <p class="text-[11px] text-slate-500">Choose 1 correct diagnosis out of 5 options (A–E)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">Score: ${st.score} / ${totalAnswered}</span>
+            <button type="button" onclick="window.pathPicToggleShuffle()" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition ${st.shuffle ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">${st.shuffle ? '🔀 Shuffle: ON' : '📄 Shuffle: OFF'}</button>
+            <button type="button" onclick="window.openAutoQuizForPathology&&window.openAutoQuizForPathology(window._rmPathPic.system||'All')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-cyan-600 hover:bg-cyan-700 text-white border border-cyan-700">🎬 Auto Answer</button>
+            <button type="button" onclick="window.pathPicRestart()" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">🔄 Reset</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>
+
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 pt-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200">${_esc(c.system)}</span>
+          <span>Case ${st.idx + 1} of ${list.length}</span>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center p-2 sm:p-3">
+          <img src="${_esc(c.image)}" alt="Pathology Spot Case ${st.idx + 1}" class="max-h-[340px] sm:max-h-[380px] w-auto object-contain rounded-lg select-none" draggable="false" />
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-extrabold text-slate-700">What is the most likely Spot Diagnosis?</div>
+          ${optsHtml}
+        </div>
+
+        ${feedbackHtml}
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+          <button type="button" onclick="window.pathPicNav(-1)" ${st.idx === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-extrabold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40">← Previous</button>
+          <span class="text-[11px] text-slate-500 font-semibold">${st.idx + 1} / ${list.length}</span>
+          <button type="button" onclick="window.pathPicNav(1)" ${st.idx >= list.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-extrabold bg-med-600 hover:bg-med-700 text-white disabled:opacity-40 shadow-sm">Next →</button>
+        </div>
+      </div>
+    `;
   };
 })();
 </script>

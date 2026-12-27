@@ -199,6 +199,7 @@
     const wantAll = (source === 'all');
     const signSystem = (opts && opts.signSystem) || 'All';
     const signModality = (opts && opts.signModality) || 'All';
+    const pathSystem = (opts && opts.pathSystem) || 'All';
 
     // 1. MCQs (All / Grainger / Dacie / Physics / Entrance)
     if (wantAll || source === 'mcq' || source === 'mcq_grainger' || source === 'mcq_dacie' || source === 'mcq_physics' || source === 'mcq_entrance') {
@@ -281,9 +282,31 @@
       }
     }
 
+    // 4b. Pathology Picture Test (window.RADMATE_PATHOLOGY_PIC_CASES — Spot Diagnosis, 5 choices, 1 correct)
+    if (wantAll || source === 'path_pic') {
+      const pathArr = Array.isArray(window.RADMATE_PATHOLOGY_PIC_CASES) ? window.RADMATE_PATHOLOGY_PIC_CASES : [];
+      const filteredPath = (source === 'path_pic' && pathSystem !== 'All')
+        ? pathArr.filter(c => c && c.system === pathSystem)
+        : pathArr;
+      for (const c of filteredPath) {
+        if (!c || typeof c !== 'object' || !Array.isArray(c.options) || c.options.length === 0) continue;
+        out.push({
+          mode: 'sba',
+          kind: `Pathology Picture Test • ${c.system || 'Spot Diagnosis'}`,
+          text: 'What is the most likely Spot Diagnosis?',
+          opts: c.options.slice(0, 5).map(o => String(o)),
+          ansIdx: (typeof c.answerIdx === 'number') ? c.answerIdx : 0,
+          exp: c.explanation ? String(c.explanation) : `Correct Spot Diagnosis: ${c.diagnosis || ''}`,
+          img: String(c.image || '')
+        });
+      }
+    }
+
     // 5. Radiology Signs (with optional System & Modality filter matching original UI)
     if (wantAll || source === 'signs') {
-      const allSigns = getAllSigns();
+      const allPathPics = Array.isArray(window.RADMATE_PATHOLOGY_PIC_CASES) ? window.RADMATE_PATHOLOGY_PIC_CASES : [];
+    const pathSystems = ['All', 'MSK', 'Chest', 'CVS', 'GI & HB', 'GU', 'OB/GYN & Breast', 'Head & Neck / Neuro', 'Scrotum'].filter(s => s === 'All' || allPathPics.some(x => x && x.system === s));
+    const allSigns = getAllSigns();
       const imgsMap = window.RADMATE_SIGNS_IMAGES || {};
       const filtered = (source === 'signs')
         ? allSigns.filter(s => s && (signSystem === 'All' || s.system === signSystem) && matchSignModality(s, signModality))
@@ -424,6 +447,8 @@
 
     const overlay = document.createElement('div');
     overlay.id = 'rm-auto-quiz-overlay';
+    overlay.setAttribute('data-rm-study-lock', '1');
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) e.stopPropagation(); });
     overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483400;background:rgba(15,23,42,0.88);display:flex;align-items:center;justify-content:center;padding:12px;font-family:system-ui,sans-serif;';
     overlay.innerHTML = `
       <div style="background:linear-gradient(160deg,#0f172a,#0e3a46,#0f172a);color:#fff;border:2px solid #22d3ee;border-radius:26px;max-width:560px;width:95vw;padding:26px;box-shadow:0 24px 64px rgba(0,0,0,0.55);max-height:92vh;overflow-y:auto;">
@@ -447,6 +472,7 @@
               <option value="sba">🎯 SBA — Single Best Answer (${cSba})</option>
               <option value="tf">✅ True / False Statements</option>
               <option value="picture">🖼️ Picture Tests (${(window.PIC_TEST_CASES || []).length})</option>
+              <option value="path_pic">🧪 Pathology Picture Test — Spot Diagnosis (${allPathPics.length})</option>
               <option value="signs">🔍 Radiology Signs (${allSigns.length})</option>
               <option value="ddx">🧠 Differential Diagnosis (DDx)</option>
               <option value="cases">📂 Cases (${(window.RADMATE_CASES || []).length})</option>
@@ -463,6 +489,14 @@
               <span style="font-weight:800;color:#67e8f9;font-size:12px;">Signs Modality</span>
               <select id="aq-sign-modality" style="padding:9px 10px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff;font-weight:700;font-size:12.5px;">
                 ${signMods.map(m => `<option value="${escHtml(m)}">${escHtml(m)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <div id="aq-path-filters" style="display:none;padding:10px 12px;border-radius:12px;background:rgba(159,18,57,0.22);border:1px solid rgba(251,113,133,0.45);">
+            <label style="display:grid;gap:5px;">
+              <span style="font-weight:800;color:#fda4af;font-size:12px;">Pathology System Filter</span>
+              <select id="aq-path-system" style="padding:9px 10px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff;font-weight:700;font-size:12.5px;">
+                ${pathSystems.map(s => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join('')}
               </select>
             </label>
           </div>
@@ -493,8 +527,10 @@
 
     const srcEl = document.getElementById('aq-source');
     const signBox = document.getElementById('aq-sign-filters');
+    const pathBox = document.getElementById('aq-path-filters');
     const syncSignBox = () => {
       signBox.style.display = (srcEl.value === 'signs') ? 'grid' : 'none';
+      if (pathBox) pathBox.style.display = (srcEl.value === 'path_pic') ? 'block' : 'none';
     };
     srcEl.onchange = syncSignBox;
     syncSignBox();
@@ -507,8 +543,10 @@
       const doShuffle = document.getElementById('aq-shuffle').checked;
       const signSystem = document.getElementById('aq-sign-system').value || 'All';
       const signModality = document.getElementById('aq-sign-modality').value || 'All';
+      const pathSystemEl = document.getElementById('aq-path-system');
+      const pathSystem = (pathSystemEl && pathSystemEl.value) || 'All';
       _soundOn = document.getElementById('aq-sound').checked;
-      let list = gatherQuestions(src, { signSystem, signModality });
+      let list = gatherQuestions(src, { signSystem, signModality, pathSystem });
       if (list.length === 0) {
         alert(src === 'signs'
           ? 'No Radiology Signs match that System / Modality filter. Try selecting "All".'
@@ -720,4 +758,15 @@
 
   window.openAutoAnswerMode = openAutoQuizSetup;
   setInterval(ensureAutoQuizFab, 1500);
+
+  window.openAutoQuizForPathology = function(sys) {
+    if (typeof window.openAutoQuizSetup === 'function') window.openAutoQuizSetup();
+    else _openAutoQuizSetupUnlocked();
+    setTimeout(() => {
+      const srcEl = document.getElementById('aq-source');
+      if (srcEl) { srcEl.value = 'path_pic'; if (typeof srcEl.onchange === 'function') srcEl.onchange(); }
+      const psEl = document.getElementById('aq-path-system');
+      if (psEl && sys) psEl.value = sys;
+    }, 30);
+  };
 })();

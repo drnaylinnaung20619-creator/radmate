@@ -1,6 +1,6 @@
 {
   "id": "/radmate/",
-  "name": "RadMate (Pro) — Radiology Learning Platform",
+  "name": "RadMate (Pro) \u2014 Radiology Learning Platform",
   "short_name": "RadMate (Pro)",
   "description": "Radiology Learning, Clinical Tools, Theater & Reporting Hub",
   "start_url": "/radmate/?source=pwa",
@@ -29,5 +29,5 @@
       "purpose": "maskable"
     }
   ],
-  "version": "6.5.4c"
+  "version": "6.5.4g"
 }

@@ -149,6 +149,8 @@
     if (ov) ov.remove();
     ov = document.createElement('div');
     ov.id = 'rm-sec-anat-modal';
+    ov.setAttribute('data-rm-study-lock', '1');
+    ov.addEventListener('click', (e) => { if (e.target === ov) { e.stopPropagation(); } });
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483450;background:rgba(2,6,23,0.95);display:flex;align-items:center;justify-content:center;padding:6px;font-family:system-ui,sans-serif;color:#f8fafc;';
     document.body.appendChild(ov);
     if (!document.getElementById('rm-sa-arrow-css')) {
@@ -209,7 +211,8 @@
           <div style="font-size:11px;color:#94a3b8;margin-top:4px;">${isAdmin ? 'Click <strong>➕ Upload Slice</strong> below to add an anonymized image &amp; tap-to-label pins.' : 'Select XR or Special XR to browse the Pocket Atlas!'}</div>
         </div>`;
       } else if (slice.isPocketAtlas) {
-        const showRx = (mode === 'radiograph' || mode === 'dual' || mode === 'quiz');
+        if (mode === 'radiograph' || mode === 'quiz') mode = 'dual';
+        const showRx = (mode === 'dual');
         const showLbl = (mode === 'schematic' || mode === 'dual');
         const filteredLabels = (slice.labels || []).filter(lb => selLayer === 'all' || lb.layer === selLayer);
         const activeLabel = (activeLabelNum != null) ? (slice.labels || []).find(l => l.num === activeLabelNum) : null;
@@ -343,10 +346,8 @@
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
-            <button data-mode="radiograph" class="sa-mode" style="padding:5px 10px;border-radius:8px;border:none;background:${mode==='radiograph'?'#22d3ee':'#1e293b'};color:${mode==='radiograph'?'#0f172a':'#e2e8f0'};font-size:10.5px;font-weight:900;cursor:pointer;">📷 Radiograph Only</button>
             <button data-mode="schematic" class="sa-mode" style="padding:5px 10px;border-radius:8px;border:none;background:${mode==='schematic'?'#22d3ee':'#1e293b'};color:${mode==='schematic'?'#0f172a':'#e2e8f0'};font-size:10.5px;font-weight:900;cursor:pointer;">🗺️ Schematic Only</button>
             <button data-mode="dual" class="sa-mode" style="padding:5px 10px;border-radius:8px;border:none;background:${mode==='dual'?'#22d3ee':'#1e293b'};color:${mode==='dual'?'#0f172a':'#e2e8f0'};font-size:10.5px;font-weight:900;cursor:pointer;">🌓 Side-by-Side</button>
-            <button data-mode="quiz" class="sa-mode" style="padding:5px 10px;border-radius:8px;border:none;background:${mode==='quiz'?'#f59e0b':'#1e293b'};color:${mode==='quiz'?'#0f172a':'#e2e8f0'};font-size:10.5px;font-weight:900;cursor:pointer;">❓ Quiz Mode</button>
           </div>
           ${activeBannerHtml}
           <div style="${imgGridStyle}">${rxImgHtml}${lblImgHtml}</div>
@@ -394,7 +395,6 @@
           <div style="display:flex;gap:5px;margin-bottom:8px;">
             <button data-mode="tap" class="sa-mode" style="padding:5px 9px;border-radius:8px;border:none;background:${mode==='tap'?'#22d3ee':'#1e293b'};color:${mode==='tap'?'#0f172a':'#e2e8f0'};font-size:10px;font-weight:900;cursor:pointer;">👆 Tap</button>
             <button data-mode="labels" class="sa-mode" style="padding:5px 9px;border-radius:8px;border:none;background:${mode==='labels'?'#22d3ee':'#1e293b'};color:${mode==='labels'?'#0f172a':'#e2e8f0'};font-size:10px;font-weight:900;cursor:pointer;">🏷️ All Labels</button>
-            <button data-mode="quiz" class="sa-mode" style="padding:5px 9px;border-radius:8px;border:none;background:${mode==='quiz'?'#22d3ee':'#1e293b'};color:${mode==='quiz'?'#0f172a':'#e2e8f0'};font-size:10px;font-weight:900;cursor:pointer;">❓ Quiz</button>
             ${isAdmin ? `<button data-mode="edit" class="sa-mode" style="padding:5px 9px;border-radius:8px;border:none;background:${mode==='edit'?'#22d3ee':'#1e293b'};color:${mode==='edit'?'#0f172a':'#e2e8f0'};font-size:10px;font-weight:900;cursor:pointer;">✏️ Edit</button>` : ''}
           </div>
           <div id="sa-canvas-wrap" style="position:relative;border-radius:16px;overflow:hidden;border:2px solid #1e293b;background:#000;max-height:60vh;display:flex;align-items:center;justify-content:center;">
@@ -457,7 +457,7 @@
         </div>
       `;
 
-      document.getElementById('sa-close').onclick = () => ov.remove();
+      document.getElementById('sa-close').onclick = (e) => { e.stopPropagation(); ov.remove(); };
       const pinOnlyBtn = document.getElementById('sa-pinned-only');
       if (pinOnlyBtn) pinOnlyBtn.onclick = () => {
         onlyPinned = !onlyPinned;

@@ -1,9 +1,13 @@
-const CACHE_NAME = 'radmate-pwa-v654c-r1';
+const CACHE_NAME = 'radmate-pwa-v654g-r1';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './firebase_auth_bridge.js',
+  './firestore_content_manager.js',
+  './radmate_admin_sync.js',
+  './sectional_anatomy_studio.js',
+  './auto_quiz_mode.js',
   './content_protection.js',
   './favicon.ico',
   './apple-touch-icon.png',
@@ -11,27 +15,8 @@ const PRECACHE_URLS = [
   './icon-512.png',
   './data/avatar_badges.js',
   './data/radmate_daily_pearls.json',
-  './data/usg_measurements.js',
-  './data/rad_calculators_pro.js',
   './data/rads_figo_hub.js',
-  './data/scores_classifiers.js',
-  './data/scores_docx_missing.js',
-  './data/tnm_staging.js',
-  './data/procedure_protocols.js',
-  './data/procedures_data.js',
-  './data/reporting_templates.js',
-  './data/rad_dictionary_cases.js',
-  './data/medical_articles.js',
-  './data/normal_variants.js',
-  './data/anatomy_msq.js',
-  './data/ddx_data.js',
-  './data/grainger_mcqs.js',
-  './data/dacie_mcqs.js',
-  './data/extra_book_mcqs.js',
-  './data/frcr2a_lindsay_sbas.js',
-  './data/sba_modern_notes.js',
-  './data/radiography_techniques.js',
-  './data/bontrager_data.js'
+  './data/signs_chest_abdomen.js'
 ];
 
 self.addEventListener('install', (event) => {

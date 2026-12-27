@@ -117,15 +117,21 @@
     }
   }
 
+  function isStudyOverlayActive() {
+    return !!(document.getElementById('rm-sec-anat-modal') || document.getElementById('rm-auto-quiz-overlay'));
+  }
+
   function triggerAppHooks() {
     try { if (typeof mergeDdxQuizIntoQuestions === 'function') mergeDdxQuizIntoQuestions(); } catch (_) {}
+    if (isStudyOverlayActive()) return;
     try { if (typeof refreshWorkmatePreserveFocus === 'function' && typeof state !== 'undefined' && state.activeTab === 'workmate') refreshWorkmatePreserveFocus(); } catch (_) {}
     try { if (typeof renderTabContent === 'function' && typeof state !== 'undefined' && state.activeTab) renderTabContent(); } catch (_) {}
     try { if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons(); } catch (_) {}
   }
 
-  async function loadProtectedContentFromFirestore() {
-    if (_loadedOnce || _loadingNow) return;
+  async function loadProtectedContentFromFirestore(force) {
+    if (!force && _loadedOnce) return;
+    if (_loadingNow) return;
     _loadingNow = true;
     try {
       const db = firebase.firestore();
@@ -134,7 +140,8 @@
       showPill('🔐 Loading protected study data...', '#0f766e');
       const manifestSnap = await db.collection('radmate_content').doc('_manifest').get();
       if (!manifestSnap.exists) {
-        showPill('⚠️ Firestore data manifest missing', '#b45309');
+        window.__RM_PROTECTED_STATUS__ = { ok: false, code: 'manifest-missing', message: 'Firestore radmate_content/_manifest not uploaded yet.' };
+        showPill('⚠️ Firestore data manifest missing — run Uploader', '#b45309');
         hidePillDelayed(4000);
         return;
       }
@@ -176,6 +183,10 @@
         if (code) {
           execGlobalScript(relPath, code);
           loadedCount++;
+          // Incremental UI refresh so key tools appear immediately instead of waiting for all 22 modules
+          if (/(usg_measurements|rad_calculators_pro|radiography_techniques|bontrager_data|normal_variants|ddx_data|rad_dictionary_cases|frcr2a_lindsay_sbas|anatomy_msq|medical_articles|signs_chest_abdomen|pocket_atlas_anatomy)/.test(relPath)) {
+            triggerAppHooks();
+          }
         }
         if (loadedCount % 4 === 0) {
           showPill(`🔐 Loading protected data (${loadedCount}/${PROTECTED_FILES.length})...`, '#0f766e');
@@ -184,6 +195,7 @@
 
       _loadedOnce = true;
       window.__RADMATE_PROTECTED_LOADED__ = true;
+      window.__RM_PROTECTED_STATUS__ = { ok: true, loadedCount, fromCache, total: PROTECTED_FILES.length };
       triggerAppHooks();
       showPill(
         fromCache === loadedCount
@@ -215,6 +227,10 @@
       setTimeout(watchAuth, 250);
       return;
     }
+    try {
+      const cu = firebase.auth().currentUser;
+      if (cu && cu.emailVerified) loadProtectedContentFromFirestore();
+    } catch (_) {}
     firebase.auth().onAuthStateChanged((user) => {
       if (user && user.emailVerified) {
         loadProtectedContentFromFirestore();
