@@ -309,7 +309,9 @@
       width: 100%;
       overflow-x: hidden !important;
       max-width: 100vw !important;
-      overscroll-behavior-x: none;
+      overscroll-behavior: none !important;
+      overscroll-behavior-y: none !important;
+      overscroll-behavior-x: none !important;
       touch-action: pan-y;
     }
     #app-shell, main, #tab-content-area {
@@ -410,7 +412,7 @@
       color: #e0f2fe !important;
     }
   </style>
-<script src="./data/rads_figo_hub.js?v=6.1.2"></script>
+<script src="./data/rads_figo_hub.js?v=6.5.4m"></script>
 <style id="rm-v524-styles">
   /* Item 4: Hide Google Translate feedback/rating popup & top banner */
   .goog-te-banner-frame.skiptranslate,
@@ -1077,8 +1079,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.4k',
-        latestVersion: 'v6.5.4k',
+        appVersion: 'v6.5.4m',
+        latestVersion: 'v6.5.4m',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -6250,6 +6252,13 @@
               <button type="button" onclick="const inp=document.getElementById('rm-calc-search'); if(inp){inp.value='';window.filterWorkmateCalculators && window.filterWorkmateCalculators('');}" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold">Clear</button>
             </div>
 
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button type="button" onclick="const r=document.getElementById('rm-organ-vol-calc-root'); if(r) r.scrollIntoView({behavior:'smooth',block:'start'});" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold shadow-sm hover:bg-teal-700 transition">📏 Organ Volume (USG)</button>
+              <button type="button" onclick="window._rmOpenRadsFigoQuick && window._rmOpenRadsFigoQuick('rads')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shadow-sm hover:bg-indigo-700 transition">📊 RADS Suite</button>
+              <button type="button" onclick="window._rmOpenRadsFigoQuick && window._rmOpenRadsFigoQuick('figo')" class="px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-extrabold shadow-sm hover:bg-pink-700 transition">🎗️ FIGO Staging</button>
+            </div>
+            <div id="rm-rads-figo-fallback-root"></div>
+            <div id="rm-organ-vol-calc-root"></div>
             <div id="rm-extra-calcs-root"></div>
 
             <div id="rm-core-calcs-source" style="display:none;">
@@ -6524,6 +6533,8 @@
         setTimeout(() => {
           computeVolume(); computeContrastProtocol(); computeAdrenalWashout();
           computePSAD(); computeNASCET(); computeVDT(); computeSteatosis(); computeCTR(); computeRI();
+          if (window.renderUsgOrganVolumeCalculator) window.renderUsgOrganVolumeCalculator();
+          if (window._rmInstallRadsFigoHooks) window._rmInstallRadsFigoHooks();
           if (window.renderExtraRadiologyCalculators) window.renderExtraRadiologyCalculators();
         }, 0);
       } else if (active === 'normal_variants') {
@@ -9114,7 +9125,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4k'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4m'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -10989,7 +11000,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.4k', 915, 526);
+        ctx.fillText('v6.5.4m', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12406,7 +12417,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4k', latestVersion: 'v6.5.4k', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4m', latestVersion: 'v6.5.4m', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12437,7 +12448,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.4k';
+    window.RADMATE_APP_VERSION = 'v6.5.4m';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12497,7 +12508,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4k'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4m'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -12823,7 +12834,7 @@
     checkCurrentUserEnforcement();
     setInterval(checkDailyMotivationAndUpdates, 60000);
   </script>
-<script src="data/signs_images.js?v=6.5.4k" async onload="(function(){try{if(Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN)){window.RADMATE_SIGNS_DATA=window.RADMATE_SIGNS_DATA||[];var _s=new Set(window.RADMATE_SIGNS_DATA.map(function(x){return x&&x.id;}).filter(Boolean));window.RADMATE_SIGNS_CHEST_ABDOMEN.forEach(function(x){if(x&&x.id&&!_s.has(x.id)){window.RADMATE_SIGNS_DATA.push(x);_s.add(x.id);}});}}catch(_){}if(typeof state!=='undefined' && !document.getElementById('rm-sec-anat-modal') && !document.getElementById('rm-auto-quiz-overlay')){if(state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus(); else if(state.activeTab==='learning' && state.learning && state.learning.qType==='Signs in Radiology' && typeof renderTabContent==='function') renderTabContent();}})();"></script>
+<script src="data/signs_images.js?v=6.5.4m" async onload="(function(){try{if(Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN)){window.RADMATE_SIGNS_DATA=window.RADMATE_SIGNS_DATA||[];var _s=new Set(window.RADMATE_SIGNS_DATA.map(function(x){return x&&x.id;}).filter(Boolean));window.RADMATE_SIGNS_CHEST_ABDOMEN.forEach(function(x){if(x&&x.id&&!_s.has(x.id)){window.RADMATE_SIGNS_DATA.push(x);_s.add(x.id);}});}}catch(_){}if(typeof state!=='undefined' && !document.getElementById('rm-sec-anat-modal') && !document.getElementById('rm-auto-quiz-overlay')){if(state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus(); else if(state.activeTab==='learning' && state.learning && state.learning.qType==='Signs in Radiology' && typeof renderTabContent==='function') renderTabContent();}})();"></script>
   <script src="data/pic_test_cases.js" async onload="if(typeof state!=='undefined' && state.activeTab==='learning' && state.learning && state.learning.mode==='picture' && typeof refreshLearningUI==='function') refreshLearningUI();"></script>
 <script>
     // ==================== RADMATE v6.1.2 (Beta) UPGRADES ====================
@@ -14162,7 +14173,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4k'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4m'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14904,7 +14915,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.4k';
+    const LIVE_VER = 'v6.5.4m';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15231,8 +15242,8 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.4k';
-  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4k'; state.appMeta.currentVersion = 'v6.5.4k'; } } catch (_) {}
+  window.RADMATE_LIVE_VERSION = 'v6.5.4m';
+  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4m'; state.appMeta.currentVersion = 'v6.5.4m'; } } catch (_) {}
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -17179,7 +17190,7 @@ window.applyMaintAllowedPicker = function (saveNow) {
 </script>
 
 <script>
-    // === v6.1.2 / v6.5.4k Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
+    // === v6.1.2 / v6.5.4m Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
     window.mergeTextbookMcqs = function mergeTextbookMcqs() {
       try {
         if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS)) return;
@@ -18409,16 +18420,34 @@ function _renderBontStudyModal() {
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="data/signs_chest_abdomen.js?v=6.5.4k" defer></script>
-  <script src="data/pathology_pic_cases.js?v=6.5.4k" defer></script>
-  <script src="data/pocket_atlas_anatomy.js?v=6.5.4k"></script>
-  <script src="firestore_content_manager.js?v=6.5.4k"></script>
-  <script src="auto_quiz_mode.js?v=6.5.4k"></script>
-  <script src="radmate_economy_and_admin_tools.js?v=6.5.4k"></script>
-  <script src="radmate_admin_sync.js?v=6.5.4k"></script>
-  <script src="sectional_anatomy_studio.js?v=6.5.4k"></script>
-<script src="firebase_auth_bridge.js?v=6.5.4k"></script>
-<script src="content_protection.js?v=6.5.4k"></script>
+  <script src="data/signs_chest_abdomen.js?v=6.5.4m" defer></script>
+  <script src="data/pathology_pic_cases.js?v=6.5.4m" defer></script>
+  <script src="data/pocket_atlas_anatomy.js?v=6.5.4m"></script>
+  <script src="firestore_content_manager.js?v=6.5.4m"></script>
+  <script src="auto_quiz_mode.js?v=6.5.4m"></script>
+  <script src="usg_organ_volume_calc.js?v=6.5.4m"></script>
+  <script>
+    window._rmOpenRadsFigoQuick = function(tab) {
+      if (window._rmInstallRadsFigoHooks) window._rmInstallRadsFigoHooks();
+      const fb = document.getElementById("rm-rads-figo-fallback-root");
+      if (tab === "rads" && typeof window.renderRadsHub === "function" && fb) {
+        fb.innerHTML = `<div class="mb-3"><div class="flex justify-end mb-1"><button type="button" onclick="this.closest('#rm-rads-figo-fallback-root').innerHTML=''" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">✕ Close RADS</button></div>${window.renderRadsHub()}</div>`;
+        fb.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (tab === "figo" && typeof window.renderFigoHub === "function" && fb) {
+        fb.innerHTML = `<div class="mb-3"><div class="flex justify-end mb-1"><button type="button" onclick="this.closest('#rm-rads-figo-fallback-root').innerHTML=''" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">✕ Close FIGO</button></div>${window.renderFigoHub()}</div>`;
+        fb.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (typeof window._rmSetHubTab === "function") window._rmSetHubTab(tab);
+    };
+  </script>
+  <script src="radmate_economy_and_admin_tools.js?v=6.5.4m"></script>
+  <script src="radmate_admin_sync.js?v=6.5.4m"></script>
+  <script src="sectional_anatomy_studio.js?v=6.5.4m"></script>
+<script src="firebase_auth_bridge.js?v=6.5.4m"></script>
+<script src="content_protection.js?v=6.5.4m"></script>
 <script id="rm-v654c-upgrades">
 (function () {
   // Prevent accidental pinch-zoom drift on phone/tablet outside scrollable media stages

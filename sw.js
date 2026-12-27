@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radmate-pwa-v654k-r1';
+const CACHE_NAME = 'radmate-pwa-v654m-r1';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   './radmate_admin_sync.js',
   './sectional_anatomy_studio.js',
   './auto_quiz_mode.js',
+  './usg_organ_volume_calc.js',
   './content_protection.js',
   './favicon.ico',
   './apple-touch-icon.png',

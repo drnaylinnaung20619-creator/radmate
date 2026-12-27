@@ -124,6 +124,7 @@
   function triggerAppHooks() {
     try { if (typeof mergeDdxQuizIntoQuestions === 'function') mergeDdxQuizIntoQuestions(); } catch (_) {}
     try { if (typeof window.mergeTextbookMcqs === 'function') window.mergeTextbookMcqs(); } catch (_) {}
+    try { if (typeof window._rmInstallRadsFigoHooks === 'function') window._rmInstallRadsFigoHooks(); } catch (_) {}
     if (isStudyOverlayActive()) return;
     try { if (typeof refreshWorkmatePreserveFocus === 'function' && typeof state !== 'undefined' && state.activeTab === 'workmate') refreshWorkmatePreserveFocus(); } catch (_) {}
     try { if (typeof renderTabContent === 'function' && typeof state !== 'undefined' && state.activeTab) renderTabContent(); } catch (_) {}

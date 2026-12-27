@@ -1,6 +1,6 @@
 {
-  "version": "6.5.4k",
+  "version": "6.5.4m",
   "revision": "r1",
-  "name": "RadMate (Pro) v6.5.4k",
-  "notes": "Added Security Alerts & Logging (radmate_security_logs): logs failed logins, too-many-requests lockouts, watermark tampering, DevTools/view-source/save/print attempts (60s per-type throttle) to Admin Live Inbox with real-time alerts & Mark Seen. Includes all verified v6.5.4j/i/h/g/f/e fixes."
+  "name": "RadMate (Pro) v6.5.4m",
+  "notes": "Deduplicated Grainger (952 -> 476) & Dacie (1000 -> 500) MCQs in Auto Answer Mode by skipping duplicate gr_*/dc_* copies from external Firestore files when UNIFIED_MCQS already contains ga_*/aq_*; added normalized content-key deduplication for both MCQs and SBAs. Includes all v6.5.4l-e fixes."
 }

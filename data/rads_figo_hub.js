@@ -583,11 +583,19 @@
     };
   }
 
+  window._rmInstallRadsFigoHooks = _installHooks;
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', _installHooks);
   } else {
     _installHooks();
   }
+  // Retry until Firestore loads rad_calculators_pro.js defining renderExtraRadiologyCalculators
+  let _rfTries = 0;
+  const _rfTimer = setInterval(() => {
+    _rfTries++;
+    _installHooks();
+    if (window._rmRadsFigoInstalled || _rfTries >= 60) clearInterval(_rfTimer);
+  }, 500);
   window._rmRadsSystems = RADS_SYSTEMS;
   window._rmFigoSites = FIGO_SITES;
 })();

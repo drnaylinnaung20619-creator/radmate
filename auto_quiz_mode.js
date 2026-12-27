@@ -118,8 +118,26 @@
     return m.includes(ml);
   }
 
+  function _rmNormTxt(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function _rmMcqContentKey(q) {
+    const stem = _rmNormTxt(q.stem || q.question || q.title || '').slice(0, 140);
+    const s0 = (Array.isArray(q.stems) && q.stems[0]) ? _rmNormTxt(q.stems[0].text || q.stems[0]) .slice(0, 80) : '';
+    const s1 = (Array.isArray(q.stems) && q.stems[1]) ? _rmNormTxt(q.stems[1].text || q.stems[1]) .slice(0, 80) : '';
+    return stem ? (stem + '|' + s0 + '|' + s1) : '';
+  }
+
+  function _rmSbaContentKey(q) {
+    const stem = _rmNormTxt(q.stem || q.question || q.title || '').slice(0, 160);
+    const o0 = (Array.isArray(q.options) && q.options[0]) ? _rmNormTxt(typeof q.options[0] === 'string' ? q.options[0] : (q.options[0].text || q.options[0].label || '')).slice(0, 80) : '';
+    return stem ? (stem + '|' + o0) : '';
+  }
+
   function collectUniqueMcqs(filterKey) {
-    const seen = new Set();
+    const seenIds = new Set();
+    const seenContent = new Set();
     const result = [];
     const addPool = (arr) => {
       if (!Array.isArray(arr)) return;
@@ -129,8 +147,8 @@
         if (!isMcq) continue;
         const id = String(q.id || '');
         const cat = String(q.category || '');
-        const key = id || String(q.stem || q.question || q.title || '').slice(0, 120);
-        if (!key || seen.has(key)) continue;
+        // Skip duplicate gr_* / dc_* external copies when UNIFIED_MCQS already has ga_* / aq_*
+        if (id.startsWith('gr_') || id.startsWith('dc_')) continue;
 
         let match = true;
         if (filterKey === 'grainger') {
@@ -143,20 +161,46 @@
           match = id.startsWith('msc_') || cat === 'MSC Entrance MCQs';
         }
         if (!match) continue;
-        seen.add(key);
+
+        if (id && seenIds.has(id)) continue;
+        const ckey = _rmMcqContentKey(q);
+        if (ckey && seenContent.has(ckey)) continue;
+
+        if (id) seenIds.add(id);
+        if (ckey) seenContent.add(ckey);
         result.push(q);
       }
     };
     if (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS)) addPool(QUESTIONS);
     if (typeof UNIFIED_MCQS !== 'undefined' && Array.isArray(UNIFIED_MCQS)) addPool(UNIFIED_MCQS);
     addPool(window.EXTRA_BOOK_MCQS);
-    addPool(window.GRAINGER_MCQS);
-    addPool(window.DACIE_MCQS);
+    // Fallback only if UNIFIED_MCQS had no Grainger/Dacie items
+    const hasGa = result.some(q => String(q.id || '').startsWith('ga_'));
+    const hasAq = result.some(q => String(q.id || '').startsWith('aq_'));
+    if (!hasGa && (filterKey === 'all' || filterKey === 'grainger') && Array.isArray(window.GRAINGER_MCQS)) {
+      window.GRAINGER_MCQS.forEach(q => {
+        if (!q || typeof q !== 'object') return;
+        const ckey = _rmMcqContentKey(q);
+        if (ckey && seenContent.has(ckey)) return;
+        if (ckey) seenContent.add(ckey);
+        result.push(q);
+      });
+    }
+    if (!hasAq && (filterKey === 'all' || filterKey === 'dacie') && Array.isArray(window.DACIE_MCQS)) {
+      window.DACIE_MCQS.forEach(q => {
+        if (!q || typeof q !== 'object') return;
+        const ckey = _rmMcqContentKey(q);
+        if (ckey && seenContent.has(ckey)) return;
+        if (ckey) seenContent.add(ckey);
+        result.push(q);
+      });
+    }
     return result;
   }
 
   function collectUniqueSbas() {
-    const seen = new Set();
+    const seenIds = new Set();
+    const seenContent = new Set();
     const result = [];
     const addPool = (arr) => {
       if (!Array.isArray(arr)) return;
@@ -165,9 +209,11 @@
         const isSba = (q.type === 'SBA' || q.qType === 'SBA' || (Array.isArray(q.options) && q.options.length >= 2 && !Array.isArray(q.stems)));
         if (!isSba) continue;
         const id = String(q.id || '');
-        const key = id || String(q.stem || q.question || q.title || '').slice(0, 120);
-        if (!key || seen.has(key)) continue;
-        seen.add(key);
+        if (id && seenIds.has(id)) continue;
+        const ckey = _rmSbaContentKey(q);
+        if (ckey && seenContent.has(ckey)) continue;
+        if (id) seenIds.add(id);
+        if (ckey) seenContent.add(ckey);
         result.push(q);
       }
     };
@@ -317,8 +363,19 @@
           .map(d => String(d || '').trim())
           .filter(d => d && !/^see clinical discussion$/i.test(d));
         const diag = cleanDiag.length ? cleanDiag.join(', ') : firstCleanSentence(s.discussion || s.findings);
-        const prompt = s.findings
-          ? `Identify this Radiology Sign:\n${s.findings}`
+        const safeFindings = (s.findings || '').trim();
+        let maskedFindings = safeFindings;
+        if (maskedFindings && s.name) {
+          try {
+            const baseName = String(s.name).replace(/\s*sign\s*$/i, '').trim();
+            if (baseName.length >= 4) {
+              const escN = baseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              maskedFindings = maskedFindings.replace(new RegExp('\\b' + escN + '\\b', 'gi'), 'this');
+            }
+          } catch (_) {}
+        }
+        const prompt = maskedFindings
+          ? `Identify this Radiology Sign:\n${maskedFindings}`
           : `What Radiology Sign is shown? (${s.modality || 'Imaging'} • ${s.system || ''})`;
         out.push({
           mode: 'reveal_card',
@@ -637,9 +694,9 @@
       }
 
       const whyHtml = (phase === 'answer' && item.exp)
-        ? `<div style="margin-top:12px;padding:10px 13px;border-radius:12px;background:rgba(15,118,110,0.38);border:1px solid #5eead4;color:#ecfeff;font-size:12px;line-height:1.42;">
-            <strong style="color:#67e8f9;display:block;margin-bottom:3px;font-size:12px;letter-spacing:0.04em;">💡 WHY / EXPLANATION</strong>
-            ${escHtml(item.exp).slice(0, 620)}
+        ? `<div style="margin-top:12px;padding:11px 14px;border-radius:12px;background:rgba(15,118,110,0.38);border:1px solid #5eead4;color:#ecfeff;font-size:12.5px;line-height:1.52;word-break:break-word;overflow-wrap:anywhere;">
+            <strong style="color:#67e8f9;display:block;margin-bottom:4px;font-size:12px;letter-spacing:0.04em;">💡 WHY / EXPLANATION</strong>
+            <div style="margin:0;line-height:1.52;">${escHtml(item.exp)}</div>
           </div>`
         : '';
 
@@ -660,8 +717,15 @@
               </div>
             </div>
             ${imgHtml}
-            <div style="background:linear-gradient(90deg,#22d3ee,#06b6d4);color:#0f172a;padding:11px 15px;border-radius:14px;font-size:14.5px;font-weight:800;line-height:1.38;margin-bottom:10px;white-space:pre-line;">
-              ${idx + 1}. ${escHtml(item.text).slice(0, 600)}
+            <div style="background:linear-gradient(90deg,#22d3ee,#06b6d4);color:#0f172a;padding:12px 15px;border-radius:14px;font-size:14px;font-weight:800;line-height:1.5;margin-bottom:10px;word-break:break-word;overflow-wrap:anywhere;">
+              ${(() => {
+                const raw = String(item.text || '');
+                const parts = raw.split('\n');
+                if (parts.length > 1) {
+                  return `<div style="font-weight:900;margin-bottom:4px;line-height:1.4;">${idx + 1}. ${escHtml(parts[0])}</div><div style="font-weight:700;font-size:13.2px;line-height:1.52;">${escHtml(parts.slice(1).join(' '))}</div>`;
+                }
+                return `${idx + 1}. ${escHtml(raw)}`;
+              })()}
             </div>
             <div style="display:grid;gap:9px;">${bodyHtml}</div>
             ${whyHtml}
