@@ -3,7 +3,7 @@
 // Layer 2: Normal sign-in stays non-Admin; tap RadMate logo 6x -> private Admin Password (SHA-256 hash).
 (function () {
   const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyAjLcioEPTAKeWnwZ05YkrT4wAgCFJVbHo",
+    apiKey: "AIzaSyB0Vh4ITmYlWmqZJUzvgXB10wUBuA3R6Js",
     authDomain: "radmate-auth.firebaseapp.com",
     projectId: "radmate-auth",
     storageBucket: "radmate-auth.firebasestorage.app",
