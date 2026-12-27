@@ -36,7 +36,7 @@
         width: 100vw !important;
         height: 100vh !important;
         pointer-events: none !important;
-        z-index: 2147483000 !important;
+        z-index: 2147483640 !important;
         overflow: hidden !important;
         opacity: 1 !important;
         display: block !important;
@@ -80,7 +80,7 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">` +
-      `<text x="50%" y="50%" fill="rgba(15, 23, 42, 0.065)" font-family="sans-serif" font-size="13" font-weight="700" ` +
+      `<text x="50%" y="50%" fill="rgba(148, 163, 184, 0.14)" stroke="rgba(15, 23, 42, 0.06)" stroke-width="0.4" font-family="sans-serif" font-size="13" font-weight="700" ` +
       `text-anchor="middle" dominant-baseline="middle" transform="rotate(-24 160 100)">${safe}</text>` +
       `</svg>`;
     return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';

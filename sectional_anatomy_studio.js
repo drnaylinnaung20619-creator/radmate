@@ -228,30 +228,15 @@
                 : 'left:calc(100% + 8px);top:50%;transform:translateY(-50%);';
               items.push(`<div data-pa-pin="${lb.num}" class="sa-pa-pin-dot" title="#${lb.num} ${escHtml(lb.name)}" style="position:absolute;left:${lb.lblX}%;top:${lb.lblY}%;transform:translate(-50%,-50%);z-index:${isAct?35:20};cursor:pointer;">
                 <div style="width:${isAct?24:19}px;height:${isAct?24:19}px;border-radius:999px;background:${isAct?col:'rgba(15,23,42,0.82)'};color:${isAct?'#0f172a':'#fff'};font-weight:900;font-size:${isAct?11.5:9.5}px;border:2px solid ${isAct?'#fff':col};display:flex;align-items:center;justify-content:center;box-shadow:0 0 ${isAct?16:6}px ${col};transition:all 0.15s ease;">${lb.num}</div>
-                ${isAct ? `<div style="position:absolute;${popStyle}background:rgba(2,6,23,0.96);border:2px solid ${col};color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:9px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,0.75);pointer-events:none;z-index:40;">#${lb.num} ${escHtml(lb.name)}</div>` : ''}
+                ${isAct ? `<div style="position:absolute;${popStyle}background:rgba(15,23,42,0.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1.5px solid ${col};color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:9px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,0.95),0 0 6px rgba(0,0,0,0.85);box-shadow:0 4px 14px rgba(0,0,0,0.45);pointer-events:none;z-index:40;">#${lb.num} ${escHtml(lb.name)}</div>` : ''}
               </div>`);
             });
           } else if (side === 'rx' && hasVer && activeLabel && activeLabel.rxX != null && activeLabel.rxY != null) {
-            // Left-side RADIOGRAPH: crisp animated Color Arrow pointer pointing straight at (rxX%, rxY%)!
+            // Left-side RADIOGRAPH: pulsing pointer ring only (arrow removed for unobstructed XR view)
             const col = layerColor(activeLabel.layer);
             const tx = activeLabel.rxX;
             const ty = activeLabel.rxY;
-            // Start arrow shaft slightly offset toward outer edge/corner for unobstructed view
-            const dx = tx >= 50 ? 15 : -15;
-            const dy = ty >= 50 ? -14 : 14;
-            const sx = Math.max(4, Math.min(96, tx + dx));
-            const sy = Math.max(4, Math.min(96, ty + dy));
-            const arrowId = 'rm-ah-' + activeLabel.num;
-            items.push(`<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:32;color:${col};animation:rmArrowBob 1.6s ease-in-out infinite;">
-              <defs>
-                <marker id="${arrowId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="${col}" stroke="#fff" stroke-width="0.6"/>
-                </marker>
-              </defs>
-              <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="#000" stroke-width="1.9" stroke-linecap="round" opacity="0.6"/>
-              <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="1.15" stroke-linecap="round" marker-end="url(#${arrowId})"/>
-            </svg>
-            <div style="position:absolute;left:${tx}%;top:${ty}%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:999px;border:2.5px solid ${col};background:${col}28;box-shadow:0 0 14px ${col};pointer-events:none;z-index:31;animation:rmPulseRing 1.5s ease-out infinite;"></div>
+            items.push(`<div style="position:absolute;left:${tx}%;top:${ty}%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:999px;border:2.5px solid ${col};background:${col}26;box-shadow:0 0 14px ${col};pointer-events:none;z-index:31;animation:rmPulseRing 1.5s ease-out infinite;"></div>
             <div style="position:absolute;left:${tx}%;top:${ty}%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:999px;background:#fff;border:1.5px solid ${col};pointer-events:none;z-index:33;"></div>`);
           } else {
             // Custom user-dropped pins fallback
@@ -263,7 +248,7 @@
               const isAct = (activeLabelNum === num);
               items.push(`<div data-pa-pin="${num}" class="sa-pa-pin-dot" style="position:absolute;left:${pos.x}%;top:${pos.y}%;transform:translate(-50%,-50%);z-index:${isAct?30:18};cursor:pointer;">
                 <div style="width:${isAct?26:20}px;height:${isAct?26:20}px;border-radius:999px;background:${col};color:#0f172a;font-weight:900;font-size:${isAct?12:10}px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 ${isAct?18:8}px ${col};">${num}</div>
-                ${isAct ? `<div style="position:absolute;left:50%;top:-28px;transform:translateX(-50%);background:rgba(15,23,42,0.96);border:1.5px solid ${col};color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.6);pointer-events:none;">#${num} ${escHtml(lb.name)}</div>` : ''}
+                ${isAct ? `<div style="position:absolute;left:50%;top:-28px;transform:translateX(-50%);background:rgba(15,23,42,0.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1.5px solid ${col};color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:7px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,0.95);box-shadow:0 4px 14px rgba(0,0,0,0.45);pointer-events:none;">#${num} ${escHtml(lb.name)}</div>` : ''}
               </div>`);
             });
           }
@@ -286,7 +271,7 @@
                     <span style="padding:2px 8px;border-radius:999px;background:${layerColor(activeLabel.layer)}28;border:1px solid ${layerColor(activeLabel.layer)};color:${layerColor(activeLabel.layer)};font-size:9.5px;font-weight:900;text-transform:uppercase;">${escHtml(activeLabel.layer)}</span>
                   </div>
                   ${activeLabel.pearl ? `<div style="margin-top:6px;padding:7px 10px;border-radius:10px;background:linear-gradient(90deg,rgba(15,118,110,0.38),rgba(8,47,73,0.55));border-left:3.5px solid ${layerColor(activeLabel.layer)};font-size:11.5px;color:#ecfeff;line-height:1.4;"><strong style="color:#fde047;">💡 Radiology / Anatomy Pearl:</strong> ${escHtml(activeLabel.pearl)}</div>` : ''}
-                  <div style="margin-top:4px;font-size:10px;color:#94a3b8;">${activeLabel.rxX != null ? '🎯 Verified Arrow Pointer active on Radiograph (left) + Label on Schematic (right)!' : (viewPinMap[activeLabel.num] ? '✅ Synced pin shown on both Radiograph & Schematic!' : '📍 Tap that spot on the Schematic or XR image to drop a synced pin!')}</div>
+                  <div style="margin-top:4px;font-size:10px;color:#94a3b8;">${activeLabel.rxX != null ? '🎯 Verified Pointer Ring active on Radiograph (left) + Label on Schematic (right)!' : (viewPinMap[activeLabel.num] ? '✅ Synced pin shown on both Radiograph & Schematic!' : '📍 Tap that spot on the Schematic or XR image to drop a synced pin!')}</div>
                 </div>
               </div>
               <div style="display:flex;gap:5px;">
@@ -299,7 +284,7 @@
                 <span>📍 <strong>Synced on XR & Schematic:</strong> (${tapMarker.x}%, ${tapMarker.y}%) — Tap any numbered label below to bind it & show its Anatomy Pearl!</span>
                 <button id="sa-clear-tap" style="border:none;background:#1e293b;color:#fff;border-radius:7px;padding:3px 8px;font-size:10px;font-weight:800;cursor:pointer;">Clear</button>
               </div>`
-            : `<div style="margin-bottom:6px;font-size:10.5px;color:#94a3b8;text-align:center;">💡 Tap any number on the Schematic to reveal its label, Pearl & XR Arrow pointer.</div>`);
+            : `<div style="margin-bottom:6px;font-size:10.5px;color:#94a3b8;text-align:center;">💡 Tap any number on the Schematic to reveal its label, Pearl & XR Pointer ring.</div>`);
 
         const imgGridStyle = (mode === 'dual')
           ? 'display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;'

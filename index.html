@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RadMate (Pro) — Radiology Learning Platform" />
   <meta name="twitter:description" content="Standalone Web &amp; PWA radiology learning platform offering MCQs, clinical tools, calculators, TNM staging, videos, and reporting resources." />
-  <meta name="theme-color" content="#356852" />
+  <meta name="theme-color" content="#416d19" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -36,24 +36,24 @@
         extend: {
           colors: {
             med: {
-              50: '#f2f6f3',
-              100: '#e1ebe5',
-              200: '#c4d8cc',
-              500: '#4b8368',
-              600: '#356852',
-              700: '#295341',
-              800: '#204234',
-              900: '#183328',
+              50: '#f3f7ee',
+              100: '#e4edd8',
+              200: '#c9dbb2',
+              500: '#588c27',
+              600: '#416d19',
+              700: '#335713',
+              800: '#27430f',
+              900: '#1d320b',
             },
             navy: {
               800: '#1e293b',
               900: '#0f172a',
             },
             gold: {
-              100: '#faf3e0',
-              400: '#d8b362',
-              500: '#c2963e',
-              600: '#9e7728',
+              100: '#fbf2d5',
+              400: '#e5be53',
+              500: '#d4af37',
+              600: '#aa861d',
             }
           },
           fontFamily: {
@@ -66,29 +66,36 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
-      background: linear-gradient(145deg, #eef4f0 0%, #f6f3eb 52%, #e9f1ec 100%);
+      background: linear-gradient(145deg, rgba(65, 109, 25, 0.16) 0%, #f5f8f0 48%, rgba(212, 175, 55, 0.12) 100%);
       background-attachment: fixed;
-      color: #16241d;
+      color: #17230d;
       -webkit-tap-highlight-color: transparent;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.78);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(65, 109, 25, 0.06));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(194, 150, 62, 0.22);
-      box-shadow: 0 8px 28px rgba(32, 66, 52, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      border: 1.25px solid rgba(212, 175, 55, 0.72);
+      box-shadow: 0 8px 26px rgba(65, 109, 25, 0.10), inset 0 0 0 1px rgba(245, 224, 148, 0.45);
     }
     body:not(.dark-theme):not(.neon-theme) header,
     body:not(.dark-theme):not(.neon-theme) aside#desktop-sidebar,
     body:not(.dark-theme):not(.neon-theme) nav#mobile-bottom-nav,
     body:not(.dark-theme):not(.neon-theme) #modal-box {
-      background-color: rgba(252, 253, 252, 0.80) !important;
+      background: rgba(65, 109, 25, 0.11) !important;
+      background-color: rgba(246, 250, 240, 0.82) !important;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-color: rgba(194, 150, 62, 0.24) !important;
+      border: 1.25px solid rgba(212, 175, 55, 0.72) !important;
+      box-shadow: 0 6px 22px rgba(65, 109, 25, 0.10), inset 0 0 0 1px rgba(245, 224, 148, 0.35);
     }
     body:not(.dark-theme):not(.neon-theme) .bg-med-600 {
-      box-shadow: 0 4px 14px rgba(53, 104, 82, 0.20), inset 0 1px 0 rgba(216, 179, 98, 0.25);
+      background-color: rgba(65, 109, 25, 0.90) !important;
+      border: 1px solid rgba(212, 175, 55, 0.65) !important;
+      box-shadow: 0 4px 14px rgba(65, 109, 25, 0.24), inset 0 1px 0 rgba(245, 224, 148, 0.40);
+    }
+    body.dark-theme .glass-card {
+      border: 1.25px solid rgba(212, 175, 55, 0.52) !important;
     }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -114,8 +121,8 @@
       animation: diamondGlow 3s ease-in-out infinite;
     }
     .frame-free-luxury {
-      background: linear-gradient(135deg, #356852, #6fa086, #c2963e);
-      box-shadow: 0 4px 12px rgba(53, 104, 82, 0.22);
+      background: linear-gradient(135deg, #416d19, #6ea034, #d4af37);
+      box-shadow: 0 4px 12px rgba(65, 109, 25, 0.28);
     }
     html.dark-theme, body.dark-theme, body.dark-theme #app-shell, body.dark-theme main, body.dark-theme #tab-content-area {
       background-color: #0b1120 !important;
@@ -142,7 +149,7 @@
     body.dark-theme .text-slate-500 { color: #94a3b8 !important; }
     body.dark-theme .bg-white { background-color: #1e293b !important; color: #f1f5f9; }
     body.dark-theme .bg-slate-50 { background-color: #0f172a !important; }
-    body.dark-theme .bg-med-50 { background-color: rgba(53, 104, 82, 0.24) !important; }
+    body.dark-theme .bg-med-50 { background-color: rgba(65, 109, 25, 0.26) !important; }
     body.dark-theme .border-slate-200,
     body.dark-theme .border-slate-100,
     body.dark-theme .border-med-100 { border-color: #334155 !important; }
@@ -961,8 +968,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.3',
-        latestVersion: 'v6.5.3',
+        appVersion: 'v6.5.4',
+        latestVersion: 'v6.5.4',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -8989,7 +8996,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.3'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -10864,7 +10871,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.3', 915, 526);
+        ctx.fillText('v6.5.4', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12281,7 +12288,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.3', latestVersion: 'v6.5.3', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4', latestVersion: 'v6.5.4', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12312,7 +12319,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.3';
+    window.RADMATE_APP_VERSION = 'v6.5.4';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12372,7 +12379,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.3'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -14017,7 +14024,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.3'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14759,7 +14766,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.3';
+    const LIVE_VER = 'v6.5.4';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15086,7 +15093,7 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.3';
+  window.RADMATE_LIVE_VERSION = 'v6.5.4';
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -18258,12 +18265,12 @@ function _renderBontStudyModal() {
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="data/signs_chest_abdomen.js?v=6.5.3r3" defer></script>
   <script src="data/pocket_atlas_anatomy.js?v=6.5.3r35" defer></script>
-  <script src="firestore_content_manager.js"></script>
+  <script src="firestore_content_manager.js?v=6.5.3r39"></script>
   <script src="auto_quiz_mode.js?v=653r3"></script>
   <script src="radmate_economy_and_admin_tools.js?v=646"></script>
   <script src="radmate_admin_sync.js?v=652r14"></script>
-  <script src="sectional_anatomy_studio.js?v=6.5.3r31"></script>
+  <script src="sectional_anatomy_studio.js?v=6.5.3r39"></script>
 <script src="firebase_auth_bridge.js"></script>
-<script src="content_protection.js"></script>
+<script src="content_protection.js?v=6.5.3r39"></script>
 </body>
 </html>

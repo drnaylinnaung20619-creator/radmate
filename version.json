@@ -1,6 +1,6 @@
 {
-  "version": "6.5.3",
-  "revision": "r38",
-  "name": "RadMate (Pro) v6.5.3",
-  "notes": "Cloud-locked PBKDF2-SHA256 Admin Password + 6-digit Recovery Confirmation Code + brute-force lockout; hardened security checks & headers; soothing botanical sage green + warm champagne gold + frosted glass UI theme."
+  "version": "6.5.4",
+  "revision": "r1",
+  "name": "RadMate (Pro) v6.5.4",
+  "notes": "Transparent modern Green (#416d19) UI theme with classic gold line borders (#d4af37); includes Cloud-locked PBKDF2 Admin Password security, Anatomy Studio translucent label & pointer ring, and dual-contrast email watermark."
 }

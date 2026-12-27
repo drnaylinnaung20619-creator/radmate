@@ -193,9 +193,18 @@
       );
       hidePillDelayed(2500);
     } catch (err) {
-      console.error('Firestore protected content load error:', err);
-      showPill('⚠️ Could not load protected data — please refresh', '#be123c');
-      hidePillDelayed(5000);
+      const code = (err && err.code) ? String(err.code) : '';
+      window.__RM_PROTECTED_STATUS__ = { ok: false, code, message: (err && err.message) || String(err) };
+      console.error('Firestore protected content load error:', code, err);
+      if (code === 'permission-denied') {
+        showPill('⚠️ Firestore Rules blocked radmate_content — check Rules!', '#be123c');
+        hidePillDelayed(10000);
+      } else {
+        showPill('⚠️ Could not load protected data (' + (code || 'network') + ') — tap to retry', '#be123c');
+        const pill = document.getElementById('rm-fs-load-pill');
+        if (pill) { pill.style.cursor = 'pointer'; pill.onclick = () => loadProtectedContentFromFirestore(); }
+        hidePillDelayed(8000);
+      }
     } finally {
       _loadingNow = false;
     }
@@ -209,6 +218,8 @@
     firebase.auth().onAuthStateChanged((user) => {
       if (user && user.emailVerified) {
         loadProtectedContentFromFirestore();
+      } else if (user && !user.emailVerified) {
+        window.__RM_PROTECTED_STATUS__ = { ok: false, code: 'email-unverified', message: 'Verify your email to load study data.' };
       }
     });
   }
