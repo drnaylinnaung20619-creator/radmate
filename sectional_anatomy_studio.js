@@ -184,6 +184,11 @@
     }
 
     function render() {
+      const _prevCard = document.getElementById('sa-modal-card');
+      const _prevScrollTop = _prevCard ? _prevCard.scrollTop : 0;
+      const _prevImgWrap = ov.querySelector('.sa-img-scroll-wrap') || ov.querySelector('[data-sa-img-wrap]');
+      const _prevImgScrollLeft = _prevImgWrap ? _prevImgWrap.scrollLeft : 0;
+      const _prevImgScrollTop = _prevImgWrap ? _prevImgWrap.scrollTop : 0;
       const pool = currentPool();
       if (sliceIdx >= pool.length) sliceIdx = Math.max(0, pool.length - 1);
       const slice = pool[sliceIdx] || null;
@@ -442,7 +447,7 @@
       }
 
       ov.innerHTML = `
-        <div style="background:linear-gradient(170deg,#020617,#0f172a);border:2px solid #1e293b;border-radius:20px;max-width:1360px;width:99vw;max-height:97vh;overflow-y:auto;padding:10px 12px;box-shadow:0 24px 64px rgba(0,0,0,0.75);">
+        <div id="sa-modal-card" style="background:linear-gradient(170deg,#020617,#0f172a);border:2px solid #1e293b;border-radius:20px;max-width:1360px;width:99vw;max-height:97vh;overflow-y:auto;padding:10px 12px;box-shadow:0 24px 64px rgba(0,0,0,0.75);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
             <div>
               <h3 style="margin:0;font-size:15.5px;font-weight:900;color:#67e8f9;">🧠 Interactive Anatomy Studio</h3>
@@ -620,7 +625,22 @@
         tb.onclick = () => { sliceIdx = Number(tb.dataset.ti) || 0; activePinIdx = -1; activeLabelNum = null; tapMarker = null; revealedNums = new Set(); render(); };
       });
       const actThumb = ov.querySelector('.sa-thumb-btn[data-ti="' + sliceIdx + '"]');
-      if (actThumb && actThumb.scrollIntoView) { try { actThumb.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {} }
+      if (actThumb && actThumb.parentElement) {
+        try {
+          const strip = actThumb.parentElement;
+          strip.scrollLeft = Math.max(0, actThumb.offsetLeft - strip.clientWidth / 2 + actThumb.offsetWidth / 2);
+        } catch (_) {}
+      }
+      const _nextCard = document.getElementById('sa-modal-card');
+      if (_nextCard && _prevScrollTop > 0) {
+        _nextCard.scrollTop = _prevScrollTop;
+        requestAnimationFrame(() => { if (document.getElementById('sa-modal-card')) document.getElementById('sa-modal-card').scrollTop = _prevScrollTop; });
+      }
+      const _nextImgWrap = ov.querySelector('.sa-img-scroll-wrap') || ov.querySelector('[data-sa-img-wrap]');
+      if (_nextImgWrap) {
+        if (_prevImgScrollLeft > 0) _nextImgWrap.scrollLeft = _prevImgScrollLeft;
+        if (_prevImgScrollTop > 0) _nextImgWrap.scrollTop = _prevImgScrollTop;
+      }
 
       const delPinBtn = document.getElementById('sa-del-pin');
       if (delPinBtn && slice && !slice.isPocketAtlas) {

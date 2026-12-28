@@ -82,8 +82,6 @@
     body:not(.dark-theme):not(.neon-theme):not(.sapphire-theme) nav#mobile-bottom-nav,
     body:not(.dark-theme):not(.neon-theme):not(.sapphire-theme) #modal-box {
       background-color: rgba(235, 247, 242, 0.76) !important;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1.25px solid rgba(212, 175, 55, 0.65) !important;
       box-shadow: 0 6px 22px rgba(15, 123, 93, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
@@ -112,11 +110,11 @@
     }
     .frame-premium-luxury {
       background: conic-gradient(from 45deg, #b45309, #fde68a, #d97706, #fef08a, #92400e, #fde68a, #b45309);
-      animation: luxuryGlow 3s ease-in-out infinite;
+      box-shadow: 0 0 14px rgba(217, 155, 0, 0.45);
     }
     .frame-honorable-luxury {
       background: conic-gradient(from 0deg, #0284c7, #fde68a, #0f7657, #38bdf8, #f59e0b, #e0f2fe, #0284c7);
-      animation: diamondGlow 3s ease-in-out infinite;
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.45);
     }
     .frame-free-luxury {
       background: linear-gradient(135deg, #0f7b5d, #34b891, #d4af37);
@@ -199,7 +197,6 @@
     }
     html.sapphire-theme, body.sapphire-theme {
       background: linear-gradient(145deg, #071933 0%, #0d2e5c 50%, #081e3f 100%) !important;
-      background-attachment: fixed !important;
       color: #e6f0ff !important;
     }
     body.sapphire-theme #app-shell, body.sapphire-theme main, body.sapphire-theme #tab-content-area {
@@ -208,9 +205,7 @@
       color: #e6f0ff !important;
     }
     body.sapphire-theme .glass-card {
-      background: rgba(19, 64, 116, 0.42) !important;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(14, 42, 84, 0.94) !important;
       border: 1.25px solid rgba(147, 197, 253, 0.42) !important;
       box-shadow: 0 8px 28px rgba(4, 16, 36, 0.42), inset 0 1px 0 rgba(219, 234, 254, 0.22) !important;
     }
@@ -218,9 +213,7 @@
     body.sapphire-theme aside#desktop-sidebar,
     body.sapphire-theme nav#mobile-bottom-nav,
     body.sapphire-theme #modal-box {
-      background-color: rgba(10, 34, 68, 0.82) !important;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background-color: rgba(8, 28, 58, 0.96) !important;
       border: 1.25px solid rgba(147, 197, 253, 0.38) !important;
       color: #eef5ff !important;
       box-shadow: 0 6px 24px rgba(3, 12, 28, 0.45) !important;
@@ -408,7 +401,7 @@
       color: #e0f2fe !important;
     }
   </style>
-<script src="./data/rads_figo_hub.js?v=6.5.4n"></script>
+<script src="./data/rads_figo_hub.js?v=6.5.5"></script>
 <style id="rm-v524-styles">
   /* Item 4: Hide Google Translate feedback/rating popup & top banner */
   .goog-te-banner-frame.skiptranslate,
@@ -592,6 +585,152 @@
     box-sizing: border-box !important;
   }
 </style>
+
+  <style id="radmate-v655-theme-contrast-fix">
+    /* Eliminate theme flicker & ensure GPU compositing stability */
+    body.dark-theme *, body.neon-theme *, body.sapphire-theme * {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    body.dark-theme .animate-fade,
+    body.neon-theme .animate-fade,
+    body.sapphire-theme .animate-fade {
+      animation: none !important;
+    }
+
+    /* Dark Mode: catch ALL Tailwind opacity & pastel gradient card variants */
+    body.dark-theme [class*="bg-white/"],
+    body.dark-theme [class*="bg-slate-50"],
+    body.dark-theme [class*="bg-slate-100"],
+    body.dark-theme [class*="bg-amber-50"],
+    body.dark-theme [class*="bg-emerald-50"],
+    body.dark-theme [class*="bg-teal-50"],
+    body.dark-theme [class*="bg-sky-50"],
+    body.dark-theme [class*="bg-blue-50"],
+    body.dark-theme [class*="bg-indigo-50"],
+    body.dark-theme [class*="bg-violet-50"],
+    body.dark-theme [class*="bg-purple-50"],
+    body.dark-theme [class*="bg-rose-50"],
+    body.dark-theme [class*="bg-pink-50"],
+    body.dark-theme [class*="bg-med-50"],
+    body.dark-theme [class*="bg-cyan-50"],
+    body.dark-theme [class*="bg-yellow-50"] {
+      background-color: #162238 !important;
+      background-image: none !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-theme [class*="from-emerald-50"],
+    body.dark-theme [class*="from-sky-50"],
+    body.dark-theme [class*="from-violet-50"],
+    body.dark-theme [class*="from-purple-50"],
+    body.dark-theme [class*="from-amber-50"],
+    body.dark-theme [class*="from-yellow-50"],
+    body.dark-theme [class*="from-teal-50"],
+    body.dark-theme [class*="from-rose-50"],
+    body.dark-theme [class*="from-pink-50"],
+    body.dark-theme [class*="from-indigo-50"],
+    body.dark-theme [class*="from-blue-50"],
+    body.dark-theme [class*="from-med-50"],
+    body.dark-theme [class*="from-cyan-50"],
+    body.dark-theme [class*="from-white"],
+    body.dark-theme [class*="to-white"] {
+      background-image: linear-gradient(135deg, #16243d 0%, #101b2e 100%) !important;
+      color: #f1f5f9 !important;
+      border-color: #3b4f6e !important;
+    }
+
+    /* Neon Mode: catch ALL Tailwind opacity & pastel gradient card variants */
+    body.neon-theme [class*="bg-white/"],
+    body.neon-theme [class*="bg-slate-50"],
+    body.neon-theme [class*="bg-slate-100"],
+    body.neon-theme [class*="bg-amber-50"],
+    body.neon-theme [class*="bg-emerald-50"],
+    body.neon-theme [class*="bg-teal-50"],
+    body.neon-theme [class*="bg-sky-50"],
+    body.neon-theme [class*="bg-blue-50"],
+    body.neon-theme [class*="bg-indigo-50"],
+    body.neon-theme [class*="bg-violet-50"],
+    body.neon-theme [class*="bg-purple-50"],
+    body.neon-theme [class*="bg-rose-50"],
+    body.neon-theme [class*="bg-pink-50"],
+    body.neon-theme [class*="bg-med-50"],
+    body.neon-theme [class*="bg-cyan-50"],
+    body.neon-theme [class*="bg-yellow-50"] {
+      background-color: #0d1530 !important;
+      background-image: none !important;
+      color: #e0f2fe !important;
+      border-color: rgba(34, 211, 238, 0.42) !important;
+    }
+    body.neon-theme [class*="from-emerald-50"],
+    body.neon-theme [class*="from-sky-50"],
+    body.neon-theme [class*="from-violet-50"],
+    body.neon-theme [class*="from-purple-50"],
+    body.neon-theme [class*="from-amber-50"],
+    body.neon-theme [class*="from-yellow-50"],
+    body.neon-theme [class*="from-teal-50"],
+    body.neon-theme [class*="from-rose-50"],
+    body.neon-theme [class*="from-pink-50"],
+    body.neon-theme [class*="from-indigo-50"],
+    body.neon-theme [class*="from-blue-50"],
+    body.neon-theme [class*="from-med-50"],
+    body.neon-theme [class*="from-cyan-50"],
+    body.neon-theme [class*="from-white"],
+    body.neon-theme [class*="to-white"] {
+      background-image: linear-gradient(135deg, #0d1636 0%, #111940 100%) !important;
+      color: #e0f2fe !important;
+      border-color: rgba(34, 211, 238, 0.45) !important;
+    }
+
+    /* Sapphire Mode: catch ALL Tailwind opacity & pastel gradient card variants */
+    body.sapphire-theme [class*="bg-white/"],
+    body.sapphire-theme [class*="bg-slate-50"],
+    body.sapphire-theme [class*="bg-slate-100"],
+    body.sapphire-theme [class*="bg-amber-50"],
+    body.sapphire-theme [class*="bg-emerald-50"],
+    body.sapphire-theme [class*="bg-teal-50"],
+    body.sapphire-theme [class*="bg-sky-50"],
+    body.sapphire-theme [class*="bg-blue-50"],
+    body.sapphire-theme [class*="bg-indigo-50"],
+    body.sapphire-theme [class*="bg-violet-50"],
+    body.sapphire-theme [class*="bg-purple-50"],
+    body.sapphire-theme [class*="bg-rose-50"],
+    body.sapphire-theme [class*="bg-pink-50"],
+    body.sapphire-theme [class*="bg-med-50"],
+    body.sapphire-theme [class*="bg-cyan-50"],
+    body.sapphire-theme [class*="bg-yellow-50"] {
+      background-color: #102a52 !important;
+      background-image: none !important;
+      color: #eef5ff !important;
+      border-color: rgba(147, 197, 253, 0.42) !important;
+    }
+    body.sapphire-theme [class*="from-emerald-50"],
+    body.sapphire-theme [class*="from-sky-50"],
+    body.sapphire-theme [class*="from-violet-50"],
+    body.sapphire-theme [class*="from-purple-50"],
+    body.sapphire-theme [class*="from-amber-50"],
+    body.sapphire-theme [class*="from-yellow-50"],
+    body.sapphire-theme [class*="from-teal-50"],
+    body.sapphire-theme [class*="from-rose-50"],
+    body.sapphire-theme [class*="from-pink-50"],
+    body.sapphire-theme [class*="from-indigo-50"],
+    body.sapphire-theme [class*="from-blue-50"],
+    body.sapphire-theme [class*="from-med-50"],
+    body.sapphire-theme [class*="from-cyan-50"],
+    body.sapphire-theme [class*="from-white"],
+    body.sapphire-theme [class*="to-white"] {
+      background-image: linear-gradient(135deg, #102d5c 0%, #0b2145 100%) !important;
+      color: #eef5ff !important;
+      border-color: rgba(147, 197, 253, 0.45) !important;
+    }
+
+    /* Crisp label text inside themed Quick Access & Market cards */
+    body.dark-theme .text-emerald-950, body.dark-theme .text-amber-950,
+    body.neon-theme .text-emerald-950, body.neon-theme .text-amber-950,
+    body.sapphire-theme .text-emerald-950, body.sapphire-theme .text-amber-950 {
+      color: #f8fafc !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-med-200 selection:text-navy-900 relative">
   <!-- Main Theme Background: CT Scanner -->
@@ -1076,8 +1215,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.4n',
-        latestVersion: 'v6.5.4n',
+        appVersion: 'v6.5.5',
+        latestVersion: 'v6.5.5',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -1690,7 +1829,7 @@
 
     const QUESTION_TYPES = [
       'MCQ', 'SBA', 'True / False', 'Picture Test', 'Radiology Signs',
-      'Differential Diagnosis', 'MSQ Pearls', 'Reporting Practice'
+      'Differential Diagnosis', 'MSQ Pearls', 'Long Case'
     ];
 
     const MARKET_SLIDES = [
@@ -8205,7 +8344,10 @@
                     ${o.status === 'Pending' ? '⏳ Pending — Admin ၏ စစ်ဆေးမှုကို ခေတ္တစောင့်ဆိုင်းပေးပါ' : o.status === 'Approved' ? '✅ Approved — Activated!' : o.status === 'Draft' ? '💬 Awaiting Slip — ငွေလွှဲ Slip တင်ရန် စောင့်နေပါသည်' : '❌ Not Approved'}
                   </p>
                 </div>
-                <button onclick="viewOrderChat('${o.id}')" class="px-3 py-1 rounded-lg bg-med-600 text-white font-bold">💬 Chat</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="viewOrderChat('${o.id}')" class="px-3 py-1 rounded-lg bg-med-600 text-white font-bold">💬 Chat</button>
+                  ${o.status === 'Draft' ? `<button onclick="cancelDraftOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold" title="Cancel pending request">✕ Cancel</button>` : ''}
+                </div>
               </div>
             `).join('')}
           </div>
@@ -8434,9 +8576,31 @@
     }
 
     // ==================== ADMIN CHAT BOX + KBZPAY + APPROVAL ====================
+    function cancelDraftOrder(orderId) {
+      const idx = (state.orders || []).findIndex(o => o && o.id === orderId && o.status === 'Draft');
+      if (idx === -1) return;
+      if (!confirm('Cancel this pending purchase request?')) return;
+      state.orders.splice(idx, 1);
+      if (typeof saveState === 'function') saveState(true);
+      if (typeof renderTabContent === 'function') renderTabContent();
+      showToast('Pending request cancelled.', 'info');
+    }
+    window.cancelDraftOrder = cancelDraftOrder;
+
     function openAdminChatForPurchase(itemTitle, amount, itemType, itemId, coinAmt) {
       if (state.role === 'guest') {
         showToast('Please Sign in first before purchasing!', 'warning');
+        return;
+      }
+      // Prevent accidental duplicate Draft orders for the same item
+      const existing = (state.orders || []).find(o => o && _isMyOrder(o) && o.status === 'Draft' && o.itemId === itemId);
+      if (existing) {
+        state.activeOrderId = existing.id;
+        showToast('Opening your existing pending request.', 'info');
+        renderOrderChatModal(existing);
+        return;
+      }
+      if (!confirm(`Confirm purchase request:\n\n${itemTitle}\nPrice: ${amount}\n\nPress OK to proceed to payment instructions.`)) {
         return;
       }
       const orderId = 'ORD_' + Date.now();
@@ -9125,7 +9289,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4n'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.5'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -9862,21 +10026,78 @@
       r.readAsText(f);
     }
 
+    function _rmAvatarKey() {
+      const u = (typeof state !== 'undefined' && state.user) || {};
+      const id = String(u.uid || u.email || u.phone || 'default').toLowerCase().trim();
+      return 'rm_user_avatar_v1_' + id;
+    }
+    function _rmSaveAvatarPersistent(dataUrl) {
+      try {
+        if (dataUrl) {
+          localStorage.setItem(_rmAvatarKey(), dataUrl);
+          localStorage.setItem('rm_user_avatar_last_v1', dataUrl);
+        } else {
+          localStorage.removeItem(_rmAvatarKey());
+          localStorage.removeItem('rm_user_avatar_last_v1');
+        }
+      } catch (_) {}
+      try {
+        const fb = window.firebase || window._rmFirebase;
+        const authUser = (fb && fb.auth && fb.auth().currentUser) || null;
+        if (authUser && fb.firestore) {
+          fb.firestore().collection('users').doc(authUser.uid).set({ photoDataUrl: dataUrl || '', avatarUpdatedAt: Date.now() }, { merge: true }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+    function _rmHydrateAvatar() {
+      try {
+        if (typeof state === 'undefined' || !state.user) return;
+        if (!state.user.photoDataUrl) {
+          const saved = localStorage.getItem(_rmAvatarKey()) || localStorage.getItem('rm_user_avatar_last_v1') || '';
+          if (saved) state.user.photoDataUrl = saved;
+        }
+      } catch (_) {}
+    }
+    window._rmHydrateAvatar = _rmHydrateAvatar;
+    setTimeout(_rmHydrateAvatar, 400);
+    setTimeout(() => { _rmHydrateAvatar(); if (typeof renderApp === 'function' && state && state.user && state.user.photoDataUrl) renderApp(); }, 1800);
+
     function handlePhotoUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        state.user.photoDataUrl = ev.target.result;
-        saveState(true);
-        renderApp();
-        showToast('Profile photo updated!', 'success');
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 256;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSide) { h = Math.round(h * maxSide / w); w = maxSide; }
+          else if (h >= w && h > maxSide) { w = Math.round(w * maxSide / h); h = maxSide; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.8);
+          state.user.photoDataUrl = compressed;
+          _rmSaveAvatarPersistent(compressed);
+          saveState(true);
+          renderApp();
+          showToast('Profile photo saved & synced!', 'success');
+        };
+        img.onerror = () => {
+          state.user.photoDataUrl = ev.target.result;
+          _rmSaveAvatarPersistent(ev.target.result);
+          saveState(true);
+          renderApp();
+          showToast('Profile photo updated!', 'success');
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
     function removeUserPhoto() {
       state.user.photoDataUrl = '';
+      _rmSaveAvatarPersistent('');
       saveState(true);
       renderApp();
       showToast('Profile photo reset.', 'info');
@@ -11000,7 +11221,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.4n', 915, 526);
+        ctx.fillText('v6.5.5', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12417,7 +12638,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.4n', latestVersion: 'v6.5.4n', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.5', latestVersion: 'v6.5.5', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12448,7 +12669,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.4n';
+    window.RADMATE_APP_VERSION = 'v6.5.5';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12508,7 +12729,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.4n'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.5'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -12834,7 +13055,7 @@
     checkCurrentUserEnforcement();
     setInterval(checkDailyMotivationAndUpdates, 60000);
   </script>
-<script src="data/signs_images.js?v=6.5.4n" async onload="(function(){try{if(Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN)){window.RADMATE_SIGNS_DATA=window.RADMATE_SIGNS_DATA||[];var _s=new Set(window.RADMATE_SIGNS_DATA.map(function(x){return x&&x.id;}).filter(Boolean));window.RADMATE_SIGNS_CHEST_ABDOMEN.forEach(function(x){if(x&&x.id&&!_s.has(x.id)){window.RADMATE_SIGNS_DATA.push(x);_s.add(x.id);}});}}catch(_){}if(typeof state!=='undefined' && !document.getElementById('rm-sec-anat-modal') && !document.getElementById('rm-auto-quiz-overlay')){if(state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus(); else if(state.activeTab==='learning' && state.learning && state.learning.qType==='Signs in Radiology' && typeof renderTabContent==='function') renderTabContent();}})();"></script>
+<script src="data/signs_images.js?v=6.5.5" async onload="(function(){try{if(Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN)){window.RADMATE_SIGNS_DATA=window.RADMATE_SIGNS_DATA||[];var _s=new Set(window.RADMATE_SIGNS_DATA.map(function(x){return x&&x.id;}).filter(Boolean));window.RADMATE_SIGNS_CHEST_ABDOMEN.forEach(function(x){if(x&&x.id&&!_s.has(x.id)){window.RADMATE_SIGNS_DATA.push(x);_s.add(x.id);}});}}catch(_){}if(typeof state!=='undefined' && !document.getElementById('rm-sec-anat-modal') && !document.getElementById('rm-auto-quiz-overlay')){if(state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus(); else if(state.activeTab==='learning' && state.learning && state.learning.qType==='Signs in Radiology' && typeof renderTabContent==='function') renderTabContent();}})();"></script>
   <script src="data/pic_test_cases.js" async onload="if(typeof state!=='undefined' && state.activeTab==='learning' && state.learning && state.learning.mode==='picture' && typeof refreshLearningUI==='function') refreshLearningUI();"></script>
 <script>
     // ==================== RADMATE v6.1.2 (Beta) UPGRADES ====================
@@ -12864,7 +13085,7 @@
         }
       } catch (e) {}
 
-      // Pull-down-to-refresh gesture disabled in v6.5.4n (manual Update Notification / Refresh button only).
+      // Pull-down-to-refresh gesture disabled in v6.5.5 (manual Update Notification / Refresh button only).
     })();
 
     // Periodic Admin cloud sync for KBZPay Inbox
@@ -14154,7 +14375,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.4n'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.5'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -14896,7 +15117,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.4n';
+    const LIVE_VER = 'v6.5.5';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15174,9 +15395,18 @@
       if (typeof RADIOLOGY_NEWS === 'undefined' || !Array.isArray(RADIOLOGY_NEWS)) return;
       const today = new Date().toISOString().slice(0, 10);
       const id = 'daily_auto_' + today;
+      if (!window._rmPearlLaunchIdx && window._rmPearlLaunchIdx !== 0) {
+        try {
+          const prevIdx = parseInt(localStorage.getItem('rm_pearl_rotate_idx_v1') || '-1', 10);
+          const nextIdx = (isNaN(prevIdx) ? 0 : prevIdx + 1) % DAILY_ROTATION.length;
+          localStorage.setItem('rm_pearl_rotate_idx_v1', String(nextIdx));
+          window._rmPearlLaunchIdx = nextIdx;
+        } catch (_) {
+          window._rmPearlLaunchIdx = Math.floor(Math.random() * DAILY_ROTATION.length);
+        }
+      }
       if (!RADIOLOGY_NEWS.some(n => n.id === id)) {
-        const dayIdx = Math.floor(Date.now() / 86400000) % DAILY_ROTATION.length;
-        const pick = DAILY_ROTATION[dayIdx];
+        const pick = DAILY_ROTATION[window._rmPearlLaunchIdx % DAILY_ROTATION.length];
         RADIOLOGY_NEWS.unshift({
           id,
           type: 'Daily Radiology Knowledge',
@@ -15223,8 +15453,8 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.4n';
-  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.4n'; state.appMeta.currentVersion = 'v6.5.4n'; } } catch (_) {}
+  window.RADMATE_LIVE_VERSION = 'v6.5.5';
+  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.5'; state.appMeta.currentVersion = 'v6.5.5'; } } catch (_) {}
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -15546,7 +15776,7 @@
             <button onclick="closeModal();window.openPathologyPicTest&&window.openPathologyPicTest();" class="w-full p-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-left flex items-center justify-between"><span>🧪 Pathology Picture Test</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/20">328 Spot Cases</span></button>
             <button onclick="closeModal();selectQType('Differential Diagnosis');" class="w-full p-2.5 rounded-xl bg-violet-600 text-white font-extrabold text-left">🧠 Differential Diagnosis</button>
             <button onclick="closeModal();selectQType('MSQ Pearls');" class="w-full p-2.5 rounded-xl bg-amber-600 text-white font-extrabold text-left">💎 MSQ Pearls</button>
-            <button onclick="closeModal();selectQType('Reporting Practice');" class="w-full p-2.5 rounded-xl bg-teal-600 text-white font-extrabold text-left">📝 Reporting Practice</button>
+            <button onclick="closeModal();selectQType('Reporting Practice');" class="w-full p-2.5 rounded-xl bg-teal-600 text-white font-extrabold text-left">📋 Long Case (FRCR 2B)</button>
           </div>
         `);
       } else if (track === 'quiz') {
@@ -15778,7 +16008,7 @@
       return;
     }
     if (sub === 'reporting') {
-      state.learning.qType = '__COMING_SOON__';
+      state.learning.qType = '__LONG_CASE__';
       if (typeof renderTabContent === 'function') renderTabContent();
       return;
     }
@@ -15847,7 +16077,7 @@
           ['path_pic', '🧪 Pathology Picture Test (328)'],
           ['path_msq', 'Pathology MSQ Pearls'],
           ['signs', 'Signs in Radiology'],
-          ['reporting', 'Reporting Practice']
+          ['reporting', '📋 Long Case (FRCR 2B)']
         ]
       },
       quiz: {
@@ -15924,6 +16154,9 @@
       }
       if (state.learning && state.learning.qType === '__PATHOLOGY_PIC__') {
         return `<div class="space-y-3 rm-track-scoped">${header}${window._renderPathologyPicModule ? window._renderPathologyPicModule() : _renderComingSoon('Pathology Picture Test')}</div>`;
+      }
+      if (state.learning && state.learning.qType === '__LONG_CASE__') {
+        return `<div class="space-y-3 rm-track-scoped">${header}${window._renderLongCaseModule ? window._renderLongCaseModule() : _renderComingSoon('Long Case (FRCR 2B)')}</div>`;
       }
       if (state.learning && state.learning.qType === '__COMING_SOON__') {
         const lbl = sub === 'anatomy_msq' ? 'Anatomy MSQ Pearls (Coming Soon)'
@@ -17171,7 +17404,7 @@ window.applyMaintAllowedPicker = function (saveNow) {
 </script>
 
 <script>
-    // === v6.1.2 / v6.5.4n Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
+    // === v6.1.2 / v6.5.5 Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
     window.mergeTextbookMcqs = function mergeTextbookMcqs() {
       try {
         if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS)) return;
@@ -18401,12 +18634,12 @@ function _renderBontStudyModal() {
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="data/signs_chest_abdomen.js?v=6.5.4n" defer></script>
-  <script src="data/pathology_pic_cases.js?v=6.5.4n" defer></script>
-  <script src="data/pocket_atlas_anatomy.js?v=6.5.4n"></script>
-  <script src="firestore_content_manager.js?v=6.5.4n"></script>
-  <script src="auto_quiz_mode.js?v=6.5.4n"></script>
-  <script src="usg_organ_volume_calc.js?v=6.5.4n"></script>
+  <script src="data/signs_chest_abdomen.js?v=6.5.5" defer></script>
+  <script src="data/pathology_pic_cases.js?v=6.5.5" defer></script>
+  <script src="data/pocket_atlas_anatomy.js?v=6.5.5"></script>
+  <script src="firestore_content_manager.js?v=6.5.5"></script>
+  <script src="auto_quiz_mode.js?v=6.5.5"></script>
+  <script src="usg_organ_volume_calc.js?v=6.5.5"></script>
   <script>
     window._rmOpenRadsFigoQuick = function(tab) {
       if (window._rmInstallRadsFigoHooks) window._rmInstallRadsFigoHooks();
@@ -18424,11 +18657,11 @@ function _renderBontStudyModal() {
       if (typeof window._rmSetHubTab === "function") window._rmSetHubTab(tab);
     };
   </script>
-  <script src="radmate_economy_and_admin_tools.js?v=6.5.4n"></script>
-  <script src="radmate_admin_sync.js?v=6.5.4n"></script>
-  <script src="data/sectional_modules.js?v=6.5.4n"></script>
-  <script src="hollow_organs_calc.js?v=6.5.4n"></script>
-  <script src="sectional_anatomy_studio.js?v=6.5.4n"></script>
+  <script src="radmate_economy_and_admin_tools.js?v=6.5.5"></script>
+  <script src="radmate_admin_sync.js?v=6.5.5"></script>
+  <script src="data/sectional_modules.js?v=6.5.5"></script>
+  <script src="hollow_organs_calc.js?v=6.5.5"></script>
+  <script src="sectional_anatomy_studio.js?v=6.5.5"></script>
   <script id="rm-v654n-fullscreen-calc">
   (function () {
     let activeFs = null;
@@ -18492,8 +18725,8 @@ function _renderBontStudyModal() {
     });
   })();
   </script>
-<script src="firebase_auth_bridge.js?v=6.5.4n"></script>
-<script src="content_protection.js?v=6.5.4n"></script>
+<script src="firebase_auth_bridge.js?v=6.5.5"></script>
+<script src="content_protection.js?v=6.5.5"></script>
 <script id="rm-v654c-upgrades">
 (function () {
   // Prevent accidental pinch-zoom drift on phone/tablet outside scrollable media stages
@@ -18845,5 +19078,8 @@ function _renderBontStudyModal() {
 })();
 </script>
 
+
+  <script src="./data/frcr_long_cases.js?v=6.5.5"></script>
+  <script src="./long_case_studio.js?v=6.5.5"></script>
 </body>
 </html>

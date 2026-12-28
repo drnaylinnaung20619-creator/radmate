@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radmate-pwa-v654n-r3';
+const CACHE_NAME = 'radmate-pwa-v655';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const PRECACHE_URLS = [
   './firestore_content_manager.js',
   './radmate_admin_sync.js',
   './sectional_anatomy_studio.js',
+  './long_case_studio.js',
+  './data/frcr_long_cases.js',
   './auto_quiz_mode.js',
   './usg_organ_volume_calc.js',
   './hollow_organs_calc.js',

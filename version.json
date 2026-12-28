@@ -1,6 +1,5 @@
 {
-  "version": "6.5.4n",
-  "revision": "r3",
-  "name": "RadMate (Pro) v6.5.4n (r3)",
-  "notes": "Hotfix: Removed nested overflow-y: auto, position: relative, forced touch-action, and legacy v5.3.1 overflow-x: hidden from html/body so native vertical scrolling works smoothly on every page while keeping pull-to-refresh disabled (overscroll-behavior-y: none + JS gesture removed). Bumped SW cache to radmate-pwa-v654n-r3."
+  "version": "6.5.5",
+  "updatedAt": "2026-12-28T04:05:00Z",
+  "notes": "Dark/Neon/Sapphire contrast & flicker fix, Purchase confirmation & duplicate block, Profile photo sync/persistence, FRCR 2B Long Case (42 cases, Practice & Exam modes), Daily Pearl rotation on launch, Anatomy Studio scroll position lock."
 }
