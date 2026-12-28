@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RadMate — Connection / VPN Notice</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #071933 0%, #0b1220 60%, #0f172a 100%);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Myanmar", sans-serif;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .icon {
+      font-size: 46px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #7dd3fc;
+      line-height: 1.35;
+    }
+    .en {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+    .box {
+      background: rgba(14, 42, 84, 0.6);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .box strong { color: #fde68a; }
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button, a.btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .primary {
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      color: #fff;
+    }
+    .secondary {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+    }
+    .foot {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">📡🔒</div>
+    <h1>RadMate သို့ ချိတ်ဆက်မရသေးပါ</h1>
+    <p class="en">Unable to reach RadMate server right now (DNS / ISP block or no internet).</p>
+    <div class="box">
+      <div><strong>① VPN ဖွင့်ပြီး ပြန်ဝင်ပါ</strong> — ရိုးရိုးအင်တာနက်ဖြင့် ဝင်လို့မရပါက VPN တစ်ခုခု ဖွင့်ပြီး အောက်ပါ Reload ခလုတ်ကို နှိပ်ပါ။</div>
+      <div style="margin-top:8px;"><strong>② Private DNS ပြောင်းသုံးနိုင်ပါသည်</strong> — Phone Settings → Private DNS တွင် <code>one.one.one.one</code> ထည့်ထားပါက ပိုမိုတည်ငြိမ်စွာ ဝင်လို့ရနိုင်ပါသည်။</div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" onclick="location.href='./index.html'">🔄 VPN ဖွင့်ပြီးပြီ — ပြန်စမ်းကြည့်မည်</button>
+      <button class="secondary" onclick="location.reload()">↻ Reload</button>
+    </div>
+    <div class="foot">RadMate Pro • Offline / Connectivity Helper</div>
+  </div>
+</body>
+</html>

@@ -401,7 +401,7 @@
       color: #e0f2fe !important;
     }
   </style>
-<script src="./data/rads_figo_hub.js?v=6.5.5"></script>
+<script src="./data/rads_figo_hub.js?v=6.5.6"></script>
 <style id="rm-v524-styles">
   /* Item 4: Hide Google Translate feedback/rating popup & top banner */
   .goog-te-banner-frame.skiptranslate,
@@ -1215,8 +1215,8 @@
         ]
       },
       appMeta: {
-        appVersion: 'v6.5.5',
-        latestVersion: 'v6.5.5',
+        appVersion: 'v6.5.6',
+        latestVersion: 'v6.5.6',
         releaseNotes: 'Added Notification Center, Daily Motivation Quotes, 15-day Name Change Record & Protected Lecture Shield.'
       },
       notifSettings: {
@@ -9289,7 +9289,7 @@
                 <!-- 3. App Version & Update Status -->
                 <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.5'}</span></p>
+                    <p class="font-bold text-navy-900">📱 App Version: <span class="text-med-700">${(state.appMeta && state.appMeta.appVersion) || 'v6.5.6'}</span></p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
                       ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false))
                         ? `<span class="text-amber-700 font-bold">🆕 New update ${state.appMeta.latestVersion} available. Please scroll down to update or log in again.</span>`
@@ -11221,7 +11221,7 @@
         ctx.fillText('Join on RadMate: https://drnaylinnaung20619-creator.github.io/radmate/', 68, 526);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px system-ui, sans-serif';
-        ctx.fillText('v6.5.5', 915, 526);
+        ctx.fillText('v6.5.6', 915, 526);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -12638,7 +12638,7 @@
 
     function checkDailyMotivationAndUpdates() {
       if (!state.notifSettings) state.notifSettings = { appUpdates: true, morningQuote: true, eveningQuote: true, lastGreetingSlot: '' };
-      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.5', latestVersion: 'v6.5.5', releaseNotes: '' };
+      if (!state.updateMeta) state.updateMeta = { appVersion: 'v6.5.6', latestVersion: 'v6.5.6', releaseNotes: '' };
       const now = new Date();
       const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       const period = getTimeOfDayPeriod(now);
@@ -12669,7 +12669,7 @@
       showToast('Notification preference updated.', 'info');
     }
 
-    window.RADMATE_APP_VERSION = 'v6.5.5';
+    window.RADMATE_APP_VERSION = 'v6.5.6';
     function checkAppUpdateStatus() {
       showToast('🔄 Checking for latest RadMate update...', 'info');
       try {
@@ -12729,7 +12729,7 @@
       openModal('🔔 Notifications & Daily Motivation', `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-med-50 border border-med-200 flex items-center justify-between">
-            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.5'}</span>
+            <span><strong>Current Version:</strong> ${(state.appMeta && state.appMeta.appVersion) || 'v6.5.6'}</span>
             <span class="font-bold ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? 'text-amber-700' : 'text-emerald-700'}">
               ${(state.appMeta && (window._isRadmateVerNewer ? window._isRadmateVerNewer(state.appMeta.latestVersion, state.appMeta.appVersion) : false)) ? '🆕 Update: ' + state.appMeta.latestVersion : '✅ Up to date'}
             </span>
@@ -13055,7 +13055,7 @@
     checkCurrentUserEnforcement();
     setInterval(checkDailyMotivationAndUpdates, 60000);
   </script>
-<script src="data/signs_images.js?v=6.5.5" async onload="(function(){try{if(Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN)){window.RADMATE_SIGNS_DATA=window.RADMATE_SIGNS_DATA||[];var _s=new Set(window.RADMATE_SIGNS_DATA.map(function(x){return x&&x.id;}).filter(Boolean));window.RADMATE_SIGNS_CHEST_ABDOMEN.forEach(function(x){if(x&&x.id&&!_s.has(x.id)){window.RADMATE_SIGNS_DATA.push(x);_s.add(x.id);}});}}catch(_){}if(typeof state!=='undefined' && !document.getElementById('rm-sec-anat-modal') && !document.getElementById('rm-auto-quiz-overlay')){if(state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus(); else if(state.activeTab==='learning' && state.learning && state.learning.qType==='Signs in Radiology' && typeof renderTabContent==='function') renderTabContent();}})();"></script>
+<script src="data/signs_images.js?v=6.5.6" async onload="(function(){try{if(Array.isArray(window.RADMATE_SIGNS_CHEST_ABDOMEN)){window.RADMATE_SIGNS_DATA=window.RADMATE_SIGNS_DATA||[];var _s=new Set(window.RADMATE_SIGNS_DATA.map(function(x){return x&&x.id;}).filter(Boolean));window.RADMATE_SIGNS_CHEST_ABDOMEN.forEach(function(x){if(x&&x.id&&!_s.has(x.id)){window.RADMATE_SIGNS_DATA.push(x);_s.add(x.id);}});}}catch(_){}if(typeof state!=='undefined' && !document.getElementById('rm-sec-anat-modal') && !document.getElementById('rm-auto-quiz-overlay')){if(state.activeTab==='workmate' && state.workmateTool==='signs' && typeof refreshWorkmatePreserveFocus==='function') refreshWorkmatePreserveFocus(); else if(state.activeTab==='learning' && state.learning && state.learning.qType==='Signs in Radiology' && typeof renderTabContent==='function') renderTabContent();}})();"></script>
   <script src="data/pic_test_cases.js" async onload="if(typeof state!=='undefined' && state.activeTab==='learning' && state.learning && state.learning.mode==='picture' && typeof refreshLearningUI==='function') refreshLearningUI();"></script>
 <script>
     // ==================== RADMATE v6.1.2 (Beta) UPGRADES ====================
@@ -13085,7 +13085,7 @@
         }
       } catch (e) {}
 
-      // Pull-down-to-refresh gesture disabled in v6.5.5 (manual Update Notification / Refresh button only).
+      // Pull-down-to-refresh gesture disabled in v6.5.6 (manual Update Notification / Refresh button only).
     })();
 
     // Periodic Admin cloud sync for KBZPay Inbox
@@ -14375,7 +14375,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2"><span>🛡️</span><span>RadMate Admin Control Center</span></h2>
-                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.5'} • Full Developer &amp; User Management</p>
+                <p class="text-xs text-med-200">Version ${state.appMeta?.currentVersion || 'v6.5.6'} • Full Developer &amp; User Management</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-900 text-xs font-extrabold">${users.length} Registered Users</span>
             </div>
@@ -15117,7 +15117,7 @@
 
   // v5.3.1 Force-sync appVersion from live bundle so iPad never stays stuck on cached v5.2.3
   try {
-    const LIVE_VER = 'v6.5.5';
+    const LIVE_VER = 'v6.5.6';
     if (typeof state !== 'undefined' && state) {
       if (!state.appMeta) state.appMeta = {};
       if (state.appMeta.appVersion !== LIVE_VER || state.appMeta.latestVersion !== LIVE_VER) {
@@ -15453,8 +15453,8 @@
 
 <script>
   // ==================== v5.3.1 LIVE SERVER VERSION CHECK & HARD REFRESH (iPad/iOS PWA) ====================
-  window.RADMATE_LIVE_VERSION = 'v6.5.5';
-  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.5'; state.appMeta.currentVersion = 'v6.5.5'; } } catch (_) {}
+  window.RADMATE_LIVE_VERSION = 'v6.5.6';
+  try { if (typeof state !== 'undefined' && state.appMeta) { state.appMeta.appVersion = 'v6.5.6'; state.appMeta.currentVersion = 'v6.5.6'; } } catch (_) {}
   window.radmateHardRefreshApp = async function() {
     try {
       if (typeof showToast === 'function') showToast('🔄 Clearing old cache & loading latest RadMate...', 'info');
@@ -17404,7 +17404,7 @@ window.applyMaintAllowedPicker = function (saveNow) {
 </script>
 
 <script>
-    // === v6.1.2 / v6.5.5 Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
+    // === v6.1.2 / v6.5.6 Merge Textbook MCQs & Lindsay FRCR 2A SBAs (callable after Firestore load) ===
     window.mergeTextbookMcqs = function mergeTextbookMcqs() {
       try {
         if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS)) return;
@@ -18634,12 +18634,12 @@ function _renderBontStudyModal() {
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="data/signs_chest_abdomen.js?v=6.5.5" defer></script>
-  <script src="data/pathology_pic_cases.js?v=6.5.5" defer></script>
-  <script src="data/pocket_atlas_anatomy.js?v=6.5.5"></script>
-  <script src="firestore_content_manager.js?v=6.5.5"></script>
-  <script src="auto_quiz_mode.js?v=6.5.5"></script>
-  <script src="usg_organ_volume_calc.js?v=6.5.5"></script>
+  <script src="data/signs_chest_abdomen.js?v=6.5.6" defer></script>
+  <script src="data/pathology_pic_cases.js?v=6.5.6" defer></script>
+  <script src="data/pocket_atlas_anatomy.js?v=6.5.6"></script>
+  <script src="firestore_content_manager.js?v=6.5.6"></script>
+  <script src="auto_quiz_mode.js?v=6.5.6"></script>
+  <script src="usg_organ_volume_calc.js?v=6.5.6"></script>
   <script>
     window._rmOpenRadsFigoQuick = function(tab) {
       if (window._rmInstallRadsFigoHooks) window._rmInstallRadsFigoHooks();
@@ -18657,11 +18657,11 @@ function _renderBontStudyModal() {
       if (typeof window._rmSetHubTab === "function") window._rmSetHubTab(tab);
     };
   </script>
-  <script src="radmate_economy_and_admin_tools.js?v=6.5.5"></script>
-  <script src="radmate_admin_sync.js?v=6.5.5"></script>
-  <script src="data/sectional_modules.js?v=6.5.5"></script>
-  <script src="hollow_organs_calc.js?v=6.5.5"></script>
-  <script src="sectional_anatomy_studio.js?v=6.5.5"></script>
+  <script src="radmate_economy_and_admin_tools.js?v=6.5.6"></script>
+  <script src="radmate_admin_sync.js?v=6.5.6"></script>
+  <script src="data/sectional_modules.js?v=6.5.6"></script>
+  <script src="hollow_organs_calc.js?v=6.5.6"></script>
+  <script src="sectional_anatomy_studio.js?v=6.5.6"></script>
   <script id="rm-v654n-fullscreen-calc">
   (function () {
     let activeFs = null;
@@ -18725,8 +18725,8 @@ function _renderBontStudyModal() {
     });
   })();
   </script>
-<script src="firebase_auth_bridge.js?v=6.5.5"></script>
-<script src="content_protection.js?v=6.5.5"></script>
+<script src="firebase_auth_bridge.js?v=6.5.6"></script>
+<script src="content_protection.js?v=6.5.6"></script>
 <script id="rm-v654c-upgrades">
 (function () {
   // Prevent accidental pinch-zoom drift on phone/tablet outside scrollable media stages
@@ -19079,7 +19079,7 @@ function _renderBontStudyModal() {
 </script>
 
 
-  <script src="./data/frcr_long_cases.js?v=6.5.5"></script>
-  <script src="./long_case_studio.js?v=6.5.5"></script>
+  <script src="./data/frcr_long_cases.js?v=6.5.6"></script>
+  <script src="./long_case_studio.js?v=6.5.6"></script>
 </body>
 </html>

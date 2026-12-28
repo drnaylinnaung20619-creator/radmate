@@ -1,7 +1,8 @@
-const CACHE_NAME = 'radmate-pwa-v655';
+const CACHE_NAME = 'radmate-pwa-v656';
 const PRECACHE_URLS = [
   './',
   './index.html',
+  './offline.html',
   './manifest.webmanifest',
   './firebase_auth_bridge.js',
   './firestore_content_manager.js',
@@ -53,7 +54,7 @@ function fetchWithTimeout(req, ms) {
 }
 
 function offlineFallbackResponse() {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RadMate Offline</title></head><body style="font-family:sans-serif;max-width:420px;margin:72px auto;padding:20px;text-align:center;color:#0f172a"><h2>Connection issue</h2><p style="color:#475569;font-size:14px">Could not load RadMate right now. Please check your internet connection or VPN, then try again.</p><button onclick="location.reload()" style="margin-top:12px;padding:10px 20px;border:0;border-radius:10px;background:#0f7657;color:#fff;font-weight:700;cursor:pointer">Retry</button></body></html>`;
+  const html = `<!doctype html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RadMate — VPN / Offline</title></head><body style="font-family:system-ui,sans-serif;background:#071933;color:#f1f5f9;max-width:440px;margin:60px auto;padding:22px;text-align:center"><div style="background:#0f172a;border:1.5px solid #38bdf8;border-radius:18px;padding:22px"><div style="font-size:40px">📡🔒</div><h2 style="color:#7dd3fc;margin:8px 0">RadMate သို့ ချိတ်ဆက်မရသေးပါ</h2><p style="color:#cbd5e1;font-size:13.5px;line-height:1.6">ရိုးရိုးအင်တာနက်ဖြင့် ဝင်လို့မရပါက <b>VPN</b> ဖွင့်ပြီး (သို့မဟုတ် Phone Settings → Private DNS တွင် <code>one.one.one.one</code> ထည့်ပြီး) ပြန်ဖွင့်ပေးပါ။</p><button onclick="location.reload()" style="margin-top:12px;padding:11px 22px;border:0;border-radius:12px;background:#0284c7;color:#fff;font-weight:800;font-size:14px;cursor:pointer">🔄 ပြန်စမ်းကြည့်မည် (Reload)</button></div></body></html>`;
   return new Response(html, {
     status: 503,
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
@@ -79,14 +80,16 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.status === 200) {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html',
+  './offline.html', clone));
           }
           return res;
         })
         .catch(() =>
-          caches.match('./index.html', { ignoreSearch: true })
+          caches.match('./index.html',
+  './offline.html', { ignoreSearch: true })
             .then((r) => r || caches.match('./', { ignoreSearch: true }))
-            .then((r) => r || offlineFallbackResponse())
+            .then((r) => r || caches.match('./offline.html', { ignoreSearch: true }) || offlineFallbackResponse())
         )
     );
     return;

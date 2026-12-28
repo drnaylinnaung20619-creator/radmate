@@ -1,5 +1,5 @@
 {
-  "version": "6.5.5",
-  "updatedAt": "2026-12-28T04:05:00Z",
-  "notes": "Dark/Neon/Sapphire contrast & flicker fix, Purchase confirmation & duplicate block, Profile photo sync/persistence, FRCR 2B Long Case (42 cases, Practice & Exam modes), Daily Pearl rotation on launch, Anatomy Studio scroll position lock."
+  "version": "6.5.6",
+  "updatedAt": "2026-12-28T13:52:00Z",
+  "notes": "Burmese VPN/DNS offline fallback (offline.html + sw.js), tightly cropped Long Case images (93/93, zero white borders/headers/footers), white-margin trimmed Radiography images (167/285), and upgraded original Anatomy Studio diagrams (Lymph node stations, Lung segments, Prostate zones, Axillary lymph nodes)."
 }

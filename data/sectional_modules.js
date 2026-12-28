@@ -108,4 +108,45 @@ window.SECTIONAL_ANATOMY_MODULES = [
       { num: 8, name: 'Thalamus & Splenium (PCA Perforators)', layer: 'vessels', lblX: 56, lblY: 54, rxX: 56, rxY: 54, pearl: 'Bilateral thalamic infarcts suggest occlusion of the Artery of Percheron (rare single trunk arising from P1 segment of PCA).' }
     ]
   }
+  ,
+  {
+    id: 'sec_prostate_zones',
+    isPocketAtlas: true,
+    isSectionalModule: true,
+    modality: 'MRI',
+    section: 'Prostate Zones (McNeal Anatomy)',
+    plane: 'Axial / Sagittal / Coronal',
+    bookPage: 'mpMRI PI-RADS',
+    title: 'Prostate Zonal Anatomy — PZ, TZ, CZ & AFS',
+    imageRx: 'images/sectional/prostate_zones.jpg',
+    imageLbl: 'images/sectional/prostate_zones.jpg',
+    hasVerifiedPins: true,
+    labels: [
+      { num: 1, name: 'Peripheral Zone (PZ)', layer: 'soft', lblX: 11, lblY: 50, rxX: 11, rxY: 50, pearl: '70% of prostate volume; normally T2-hyperintense. ~70–75% of prostate cancers arise in PZ. Dominant sequence on PI-RADS v2.1: DWI/ADC.' },
+      { num: 2, name: 'Transition Zone (TZ)', layer: 'soft', lblX: 15, lblY: 50, rxX: 15, rxY: 50, pearl: 'Surrounds proximal urethra; site of Benign Prostatic Hyperplasia (BPH) and ~20–25% of cancers. Dominant sequence on PI-RADS v2.1: T2W.' },
+      { num: 3, name: 'Central Zone (CZ)', layer: 'soft', lblX: 50, lblY: 60, rxX: 50, rxY: 60, pearl: 'Cone-shaped zone around ejaculatory ducts at prostate base; normally T2-hypointense (beware mimicking cancer). ~5% of prostate cancers.' },
+      { num: 4, name: 'Anterior Fibromuscular Stroma (AFS)', layer: 'soft', lblX: 20, lblY: 36, rxX: 20, rxY: 36, pearl: 'Non-glandular smooth muscle/fibrous band anteriorly; uniformly dark on T2W and DWI.' },
+      { num: 5, name: 'Prostatic Urethra & Verumontanum', layer: 'soft', lblX: 51, lblY: 54, rxX: 51, rxY: 54, pearl: 'Central landmark separating TZ/PZ from apex to bladder neck; ejaculatory ducts enter at the verumontanum.' }
+    ]
+  },
+  {
+    id: 'sec_axillary_nodes',
+    isPocketAtlas: true,
+    isSectionalModule: true,
+    modality: 'CT',
+    section: 'Axillary Lymph Node Levels',
+    plane: 'Coronal / Anterior',
+    bookPage: 'Breast Imaging / CT / USG',
+    title: 'Axillary Lymph Node Levels I, II, III & Rotter Nodes',
+    imageRx: 'images/sectional/axillary_lymph_nodes.jpg',
+    imageLbl: 'images/sectional/axillary_lymph_nodes.jpg',
+    hasVerifiedPins: true,
+    labels: [
+      { num: 1, name: 'Level I — Lateral / Inferior', layer: 'soft', lblX: 40, lblY: 60, rxX: 40, rxY: 60, pearl: 'Located lateral and inferior to the lateral border of pectoralis minor muscle. First station for breast lymphatic drainage (sentinel nodes).' },
+      { num: 2, name: 'Level II — Posterior / Deep', layer: 'soft', lblX: 52, lblY: 56, rxX: 52, rxY: 56, pearl: 'Located posterior (deep) to pectoralis minor muscle, including central axillary nodes.' },
+      { num: 3, name: 'Level III — Apical / Medial', layer: 'soft', lblX: 53, lblY: 40, rxX: 53, rxY: 40, pearl: 'Located medial and superior to the medial border of pectoralis minor (infraclavicular); poorer prognosis when involved.' },
+      { num: 4, name: 'Rotter Nodes (Interpectoral)', layer: 'soft', lblX: 41, lblY: 49, rxX: 41, rxY: 49, pearl: 'Small lymph node group between pectoralis major and pectoralis minor muscles.' },
+      { num: 5, name: 'Pectoralis Minor Muscle (Key Landmark)', layer: 'soft', lblX: 47, lblY: 52, rxX: 47, rxY: 52, pearl: 'The single anatomical landmark dividing axillary lymph nodes into Levels I (lateral), II (deep/behind), and III (medial/superior).' }
+    ]
+  }
 ];

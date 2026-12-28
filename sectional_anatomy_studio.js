@@ -461,6 +461,8 @@
             <button type="button" data-sec-jump="sec_liver_couinaud" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #14b8a6;background:#042f2e;color:#99f6e4;font-size:10.5px;font-weight:800;cursor:pointer;">🫀 Liver Segments</button>
             <button type="button" data-sec-jump="sec_lymph_nodes" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #a855f7;background:#2e1065;color:#e9d5ff;font-size:10.5px;font-weight:800;cursor:pointer;">🟣 Lymph Nodes</button>
             <button type="button" data-sec-jump="sec_cns_blood" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #f59e0b;background:#451a03;color:#fde68a;font-size:10.5px;font-weight:800;cursor:pointer;">🧠 CNS Blood Supply</button>
+            <button type="button" data-sec-jump="sec_prostate_zones" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #06b6d4;background:#083344;color:#a5f3fc;font-size:10.5px;font-weight:800;cursor:pointer;">🫁 Prostate Zones</button>
+            <button type="button" data-sec-jump="sec_axillary_nodes" class="sa-sec-jump" style="padding:4px 9px;border-radius:8px;border:1px solid #ec4899;background:#500724;color:#fbcfe8;font-size:10.5px;font-weight:800;cursor:pointer;">🎀 Axillary Nodes</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
             <select id="sa-section-sel" style="padding:4px 9px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:11px;font-weight:700;">${secOpts}</select>
