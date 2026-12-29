@@ -1,5 +1,5 @@
 {
-  "version": "6.5.6",
-  "updatedAt": "2026-12-28T13:52:00Z",
-  "notes": "Burmese VPN/DNS offline fallback (offline.html + sw.js), tightly cropped Long Case images (93/93, zero white borders/headers/footers), white-margin trimmed Radiography images (167/285), and upgraded original Anatomy Studio diagrams (Lymph node stations, Lung segments, Prostate zones, Axillary lymph nodes)."
+  "version": "6.5.8",
+  "updatedAt": "2026-12-28T18:20:00Z",
+  "notes": "Selectable Contrast dose multiplier (1.0/1.2/1.5 default/1.8/2.0 mL/kg) in CT/MRI Contrast Calculator."
 }
